@@ -26,6 +26,7 @@ Edit the files and push to `main`. GitHub Pages redeploys automatically in about
 ## Good to know
 
 - Progress (completed lessons, quiz answers) is saved in each person's browser only.
+- Every lesson has its own link. Use **🔗 Copy link** at the top of a lesson to send a teammate straight to it.
 - Equations render with KaTeX, loaded from cdnjs. Everything else ships with the site.
 - Video titles come from YouTube search results, so skim a video before sharing it widely.
 - The page asks search engines not to index it (`noindex`). Anyone with the link can still open it.

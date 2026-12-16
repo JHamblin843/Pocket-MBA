@@ -93,6 +93,9 @@ h3{font-size:18px;margin:0 0 8px}
 .flash .term-big{font-size:22px;font-weight:700;color:var(--head)}
 /* chapter */
 .sec{margin-top:36px;padding-top:6px}
+.linkbtn{margin-left:auto;align-self:center;border:1px solid var(--line);background:var(--surface);color:var(--text2);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+.linkbtn:hover,.linkbtn:focus-visible{color:var(--accent);border-color:var(--accent)}
+.linkbtn.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
 .sec-h{display:flex;align-items:flex-start;gap:14px;border-bottom:3px solid var(--g1);padding-bottom:8px;margin-bottom:14px}
 .sec-h .sid{background:var(--g1);color:#fff;border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;margin-top:2px;white-space:nowrap}
 .sec-h h2{margin:0;flex:1}
@@ -180,6 +183,25 @@ figcaption{font-size:12px;color:var(--text2);margin-top:4px}
 .vid{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit}
 .vid a{text-decoration:none}.vid a:hover b{text-decoration:underline}
 .vjump{display:inline-block;margin-top:8px;font-size:13px;font-weight:700}
+.nucall{border:1px solid var(--line);border-left:6px solid var(--g1);border-radius:var(--r);background:linear-gradient(90deg,var(--soft),var(--surface) 70%);padding:18px 20px;margin:20px 0 22px;box-shadow:var(--shadow);font-size:15.5px}
+.nucall h3{margin:2px 0 6px;font-size:21px;color:var(--head)}
+.nucall p{margin:0 0 8px}
+.nucall h4{border:0;padding:0;margin:18px 0 8px;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.plaque{display:grid;grid-template-columns:1.05fr 1fr;border-radius:14px;overflow:hidden;border:1px solid #9aa3a0;background:linear-gradient(135deg,#eef0ef 0%,#d6dbd9 38%,#f4f5f4 58%,#cdd3d1 100%);color:#1d2b26;margin:12px 0 8px;box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(0,0,0,.14)}
+[data-theme=dark] .plaque{filter:brightness(.92)}
+.plaque .ptag{grid-column:1/-1;justify-self:center;background:#006325;color:#fff;font-weight:800;letter-spacing:.12em;padding:7px 34px;font-size:15px;border-radius:0 0 6px 6px}
+.plaque .pl{padding:12px 16px 20px;border-right:1px solid #9aa3a0;text-align:center;font-weight:800;color:#006325;line-height:1.08;font-size:clamp(14px,1.7vw,17px);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.plaque .pr{padding:8px 18px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px;color:#4b5552;line-height:1.35}
+.plaque .pr div{padding:8px 0;border-bottom:1px solid #b5bdba}
+.plaque .pr div:last-child{border-bottom:0}
+.plaque .pr b{color:#006325;font-weight:800}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.nucall .pubv{margin-top:14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:14.5px;background:var(--surface)}
+.nucall .pubv .q{color:var(--accent);font-weight:800}
+.nucall .discuss{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}
+.nucall .srcs{font-size:12.5px;color:var(--text2);margin-top:10px}
+.nucall .srcs a{color:var(--blue)}
+@media(max-width:720px){.plaque{grid-template-columns:1fr}.plaque .pl{border-right:0;border-bottom:1px solid #9aa3a0}}
 .vinline{display:flex;gap:12px;align-items:center;margin:2px 0 16px;padding:10px 14px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--bl);border-left:5px solid #c4302b;text-decoration:none;color:var(--text);transition:transform .12s,box-shadow .12s}
 .vinline:hover{transform:translateX(3px);box-shadow:var(--shadow)}
 .vinline .vplay{flex:none;width:44px;height:31px;border-radius:8px;background:#c4302b;color:#fff;display:grid;place-items:center;font-size:14px}
@@ -362,7 +384,9 @@ document.addEventListener('keydown',e=>{
 });
 /* ---------- progress helpers ---------- */
 const secKey=(n,id)=>n+'|'+id;
-function chProgress(n){const s=CH[n].sections;const d=s.filter(x=>S.done[secKey(n,x.id)]).length;return {d,t:s.length,p:Math.round(100*d/s.length)}}
+// chapter overviews (x.0) have no "complete" button, so only real lessons count toward progress
+const lessons=n=>CH[n].sections.filter(x=>!x.id.endsWith('.0'));
+function chProgress(n){const s=lessons(n);const d=s.filter(x=>S.done[secKey(n,x.id)]).length;return {d,t:s.length,p:s.length?Math.round(100*d/s.length):0}}
 function qStats(){
   let tot=0,ans=0,ok=0;
   CHN.forEach(n=>CH[n].sections.forEach(s=>{
@@ -386,16 +410,37 @@ function renderSide(){
 }
 $('#side').addEventListener('click',e=>{
   const a=e.target.closest('a[data-sec]');
-  if(a){e.preventDefault();scrollToSec(a.dataset.sec.split('|')[1]);document.body.classList.remove('nav-open')}
+  if(a){e.preventDefault();const [sn,sid]=a.dataset.sec.split('|');goSec(+sn,sid);document.body.classList.remove('nav-open')}
   else if(e.target.closest('a'))document.body.classList.remove('nav-open');
 });
-function scrollToSec(id){const el=document.getElementById('sec-'+id);if(el)el.scrollIntoView({behavior:'smooth'})}
+let userScrolled=false,secTimers=[];['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{userScrolled=true},{passive:true}));
+function scrollToSec(id){const el=document.getElementById('sec-'+id);if(!el)return;userScrolled=false;
+  secTimers.forEach(clearTimeout);secTimers=[]; // a new jump cancels re-checks left over from the previous one
+  const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+  const far=Math.abs(el.getBoundingClientRect().top-pad)>innerHeight*1.5; // long jumps are instant; short hops glide
+  el.scrollIntoView({behavior:far?'instant':'smooth',block:'start'});
+  // late layout shifts (equations, images) can move the target: re-check a few times, unless the reader has started scrolling
+  secTimers=[700,1500,2600].map(ms=>setTimeout(()=>{if(userScrolled||!el.isConnected)return;const r=el.getBoundingClientRect();
+    if(Math.abs(r.top-pad)>24&&(innerHeight+scrollY)<document.documentElement.scrollHeight-4)el.scrollIntoView({behavior:'instant',block:'start'})},ms))}
+/* shareable lesson links: #chapter-1/1.2 */
+const secHash=(n,id)=>'#chapter-'+n+(id&&!String(id).endsWith('.0')?'/'+id:'');
+const onCh=n=>route==='chapter'&&curCh===+n;
+function goSec(n,id){scrollToSec(id);if(history.replaceState)history.replaceState(null,'',secHash(n,id))}
+function copyLink(n,id,btn){
+  const url=location.href.split('#')[0]+secHash(n,id);
+  if(history.replaceState)history.replaceState(null,'',secHash(n,id));
+  const ok=()=>{btn.textContent='✓ Link copied';btn.classList.add('ok');setTimeout(()=>{btn.textContent='🔗 Copy link';btn.classList.remove('ok')},1800)};
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){}ta.remove();if(done)ok();else window.prompt('Copy this link to the lesson:',url)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(ok,fallback);else fallback();
+}
 /* ---------- router ---------- */
 let route='home',glFilter='';
 function go(){
   const h=(location.hash||'#home').slice(1);
   hidePop(true);
-  const m=h.match(/^chapter-(\d)$/);
+  const m=h.match(/^chapter-(\d)(?:\/(\d+\.\d+))?$/);
+  // a lesson link within the chapter already on screen: just scroll, no re-render
+  if(m&&CH[m[1]]&&m[2]&&onCh(m[1])&&document.getElementById('sec-'+m[2])){scrollToSec(m[2]);return}
   if(m&&CH[m[1]]){route='chapter';curCh=+m[1];renderChapter(curCh)}
   else if(h==='glossary'){route='glossary';curCh=null;renderGlossary()}
   else if(h==='videos'){route='videos';curCh=null;renderVideos()}
@@ -404,6 +449,7 @@ function go(){
   window.scrollTo(0,0);
   if(window.katex)typeset();else setTimeout(typeset,800);
   if(pendingVid&&route==='chapter'){const id=pendingVid;pendingVid=null;setTimeout(()=>jumpVid(id),350)}
+  else if(m&&m[2]&&route==='chapter')setTimeout(()=>scrollToSec(m[2]),350);
 }
 window.addEventListener('hashchange',go);
 function typeset(){
@@ -417,12 +463,12 @@ function typeset(){
 const flashPool=GL.filter(g=>g.def.length<260);
 let flashI=Math.floor(Math.random()*flashPool.length);
 function renderHome(){
-  const q=qStats();const tsec=CHN.reduce((a,n)=>a+CH[n].sections.length,0);
-  const dsec=Object.keys(S.done).filter(k=>S.done[k]).length;
-  const overall=Math.round(100*dsec/tsec);
+  const q=qStats();const tsec=CHN.reduce((a,n)=>a+lessons(n).length,0);
+  const dsec=CHN.reduce((a,n)=>a+chProgress(n).d,0);
+  const overall=tsec?Math.round(100*dsec/tsec):0;
   let h='<div class="hero"><div class="eyebrow">Nucor team edition · built by JH</div><h1>The Pocket MBA, made practical.</h1><p>Seven chapters. Every lesson opens with what you will learn, highlights the vocabulary that matters, tests you as you go, and ties the ideas back to how Nucor does business.</p>';
   const last=S.last&&CH[S.last.n]?S.last:null;
-  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" style="background:#A1CEAD;color:#10201a" href="#chapter-'+(last?last.n:1)+'" data-resume="'+(last?last.id:'')+'">'+(last?'▶ Continue: '+last.n+'.'+(last.id.split('.')[1]||'0')+' '+esc(last.title):'▶ Start Chapter 1')+'</a><a class="btn ghost" style="color:#fff;border-color:#ffffff88" href="#glossary">Browse glossary</a></div></div>';
+  h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" style="background:#A1CEAD;color:#10201a" href="'+(last?secHash(last.n,last.id):'#chapter-1')+'">'+(last?'▶ Continue: '+last.n+'.'+(last.id.split('.')[1]||'0')+' '+esc(last.title):'▶ Start Chapter 1')+'</a><a class="btn ghost" style="color:#fff;border-color:#ffffff88" href="#glossary">Browse glossary</a></div></div>';
   h+='<div class="stats"><div class="stat"><b>'+overall+'%</b><span>course complete</span><div class="bar" style="margin-top:8px"><i style="width:'+overall+'%"></i></div></div><div class="stat"><b>'+dsec+' / '+tsec+'</b><span>lessons finished</span></div><div class="stat"><b>'+q.ans+' / '+q.tot+'</b><span>knowledge checks answered</span></div><div class="stat"><b>'+(q.ans?Math.round(100*q.ok/q.ans)+'%':'—')+'</b><span>accuracy so far</span></div></div>';
   h+='<h2>Chapters</h2><div class="grid g3">'+CHN.map(n=>{const c=CH[n],p=chProgress(n);return '<a class="card chcard" href="#chapter-'+n+'"><div class="num">'+String(n).padStart(2,'0')+'</div><h3 style="margin:0">'+esc(c.title)+'</h3><div class="muted" style="font-size:14px">'+esc(c.tagline||'')+'</div><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="muted" style="font-size:12px">'+p.d+' of '+p.t+' lessons · '+c.sections.reduce((a,s)=>a+s.check.length+s.quizzes.reduce((x,y)=>x+y.questions.length,0),0)+' knowledge checks</div></a>'}).join('')+'</div>';
   h+='<h2 style="margin-top:32px">Vocabulary flashcard</h2><div class="card flash" id="flash" tabindex="0" role="button" aria-label="Flip flashcard"></div><div style="margin-top:8px"><button class="btn ghost sm" id="nextflash">Next card →</button></div>';
@@ -434,7 +480,6 @@ function renderHome(){
   const flip=()=>{const g=flashPool[flashI];$('#fdef').textContent=g.def;$('#fdef').style.color='var(--text)'};
   $('#flash').onclick=flip;$('#flash').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
   $('#nextflash').onclick=()=>{flashI=(flashI+1+Math.floor(Math.random()*20))%flashPool.length;fl()};
-  const rs=$('[data-resume]');if(rs&&rs.dataset.resume)rs.addEventListener('click',()=>{setTimeout(()=>scrollToSec(rs.dataset.resume),400)});
 }
 /* ---------- chapter ---------- */
 function renderBlock(b,ctx){
@@ -456,6 +501,16 @@ function renderBlock(b,ctx){
       return h+'</table></div>';}
     case 'vid':{const v=VIDS[b.id];if(!v)return '';
       return '<a class="vinline" id="'+b.id+'" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: '+esc(v.title)+'"><span class="vplay" aria-hidden="true">▶</span><span><span class="vlabel">'+(v.nucor?'Nucor spotlight · video':'Watch · video on this concept')+(v.beyond?'<span class="beyond">goes beyond the book</span>':'')+'</span><b>'+esc(v.title)+'</b><span class="vwhy">'+esc(v.why||'')+(v.length?' · '+esc(v.length):'')+' · opens YouTube ↗</span></span></a>';}
+    case 'nuc':{ // Nucor callout inside the reading (e.g. the mission plaque in 1.1)
+      const B=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+      const L=o=>o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer">'+esc(o.label)+' ↗</a>':esc(o.label);
+      let h='<aside class="nucall" id="'+esc(b.id||'')+'" aria-label="'+esc(b.title)+'"><div class="eyebrow">⚙ '+esc(b.eyebrow)+'</div><h3>'+esc(b.title)+'</h3>'+(b.lead?'<p>'+esc(b.lead)+'</p>':'');
+      if(b.headline)h+='<div class="plaque"><div class="ptag">MISSION</div><div class="pl"><span class="vh">'+esc(b.plain)+'</span>'+b.headline.map(l=>'<span aria-hidden="true" style="font-size:'+(+l[1]||1)+'em">'+esc(l[0])+'</span>').join('')+'</div><div class="pr">'+(b.commitments||[]).map(c=>'<div>'+B(c)+'</div>').join('')+'</div></div>';
+      if(b.rows)h+='<h4>Test it against the reading</h4><div class="tbwrap"><table class="t"><tr><th>The reading says a mission should…</th><th>How Nucor’s mission measures up</th></tr>'+b.rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></div>';
+      if(b.public)h+='<div class="pubv"><b>You may also see:</b> '+esc(b.public.text)+' <span class="q">“'+esc(b.public.quote)+'”</span> '+esc(b.public.after||'')+'</div>';
+      if(b.discuss)h+='<div class="discuss">💬 '+esc(b.discuss)+'</div>';
+      if(b.sources)h+='<div class="srcs">Sources: '+b.sources.map(L).join(' · ')+(b.asof?'. '+esc(b.asof):'')+'</div>';
+      return h+'</aside>';}
     case 'fig':return '<figure><img loading="lazy" src="'+esc(b.src)+'" alt="Figure from the book, page '+b.pg+'" width="'+b.w+'" height="'+b.h+'"><figcaption>Figure from the book (p. '+b.pg+')</figcaption></figure>';
   }return '';
 }
@@ -520,7 +575,7 @@ function renderChapter(n){
   h+='<div class="toc">'+c.sections.map(s=>'<a href="#" data-sec="'+s.id+'">'+(s.id.endsWith('.0')?'Overview':s.id+' '+esc(s.title))+'</a>').join('')+'</div>';
   c.sections.forEach((s,si)=>{
     const ctx={idx,seen:new Set()};
-    h+='<section class="sec" id="sec-'+s.id+'" data-sid="'+s.id+'"><div class="sec-h"><span class="sid">'+(s.id.endsWith('.0')?'Start':s.id)+'</span><h2>'+esc(s.id.endsWith('.0')?'Chapter overview & learning objectives':s.title)+'</h2></div>';
+    h+='<section class="sec" id="sec-'+s.id+'" data-sid="'+s.id+'"><div class="sec-h"><span class="sid">'+(s.id.endsWith('.0')?'Start':s.id)+'</span><h2>'+esc(s.id.endsWith('.0')?'Chapter overview & learning objectives':s.title)+'</h2>'+(s.id.endsWith('.0')?'':'<button class="linkbtn" data-link="'+s.id+'" title="Copy a link to this lesson to share with a teammate" aria-label="Copy a link to lesson '+s.id+'">🔗 Copy link</button>')+'</div>';
     if(s.takeaways.length)h+='<div class="stage"><h4>In this lesson you will learn</h4><ul>'+s.takeaways.map(t=>'<li>'+safe(t)+'</li>').join('')+'</ul></div>';
     h+='<div class="read">'+s.blocks.map(b=>renderBlock(b,ctx)).join('')+'</div>';
     if(s.equations&&s.equations.length)h+='<div class="panel formula"><h4>∑ Formula lab</h4>'+s.equations.map(e=>'<div style="margin-bottom:14px"><b>'+esc(e.name)+'</b><div class="eqn" data-latex="'+esc(e.latex)+'"></div><div class="muted">'+safe(e.explain)+'</div>'+(e.example?'<div style="margin-top:6px"><b>Worked example:</b> '+safe(e.example)+'</div>':'')+'</div>').join('')+'</div>';
@@ -537,7 +592,8 @@ function renderChapter(n){
   $('#main').innerHTML=h;
   $('#tg-hl').onchange=e=>{S.hl=e.target.checked;save();renderChapter(n)};
   $('#tg-all').onchange=e=>{S.allOcc=e.target.checked;save();renderChapter(n)};
-  document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();scrollToSec(a.dataset.sec)});
+  document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec(n,a.dataset.sec)});
+  document.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>copyLink(n,b.dataset.link,b));
   document.querySelectorAll('[data-vjump]').forEach(b=>b.onclick=()=>jumpVid(b.dataset.vjump));
   document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=secKey(n,b.dataset.done);S.done[k]=!S.done[k];save();b.className='btn'+(S.done[k]?'':' ghost');b.textContent=S.done[k]?'✓ Lesson complete':'Mark lesson complete';renderSide()});
   // track current section
@@ -554,7 +610,7 @@ function jumpVid(id){const el=document.getElementById(id);if(!el)return;
   let tries=0;const fix=()=>{const r=el.getBoundingClientRect();if((r.top<70||r.bottom>innerHeight)&&tries++<4){el.scrollIntoView({behavior:'instant',block:'center'});setTimeout(fix,400)}else{el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}};
   setTimeout(fix,900)}
 let pendingVid=null;
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-vgo]');if(a){pendingVid=a.dataset.vgo;if(location.hash==='#chapter-'+VIDS[pendingVid].ch){e.preventDefault();const id=pendingVid;pendingVid=null;jumpVid(id)}}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-vgo]');if(a){pendingVid=a.dataset.vgo;if(onCh(VIDS[pendingVid].ch)){e.preventDefault();const id=pendingVid;pendingVid=null;jumpVid(id)}}});
 function vidCard(id){const v=VIDS[id];if(!v)return '';
   const where=v.sec.endsWith('.0')?'Chapter '+v.ch+' overview':v.sec+' '+secTitle(v.ch,v.sec);
   return '<div class="card vid"><span class="play">▶</span><span><a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer"><b>'+esc(v.title)+'</b></a><div class="muted" style="font-size:13px">'+(v.channel?esc(v.channel)+' · ':'')+(v.length?esc(v.length)+' · ':'')+'opens YouTube ↗'+(v.beyond?' · goes beyond the book':'')+'</div><div style="font-size:13px;margin-top:4px">'+esc(v.why||'')+'</div><a class="vjump" href="#chapter-'+v.ch+'" data-vgo="'+id+'">📖 See it in the reading: '+esc(where)+' →</a></span></div>';
@@ -590,7 +646,7 @@ let sidx=null;
 function buildSearch(){
   sidx=[];
   CHN.forEach(n=>CH[n].sections.forEach(s=>{
-    const txt=s.blocks.map(b=>b.x||(b.items?b.items.map(i=>i[2]).join(' '):'')||'').join(' ');
+    const txt=s.blocks.map(b=>b.x||(b.items?b.items.map(i=>i[2]).join(' '):'')||(b.t==='nuc'?[b.title,b.plain].concat(b.commitments||[]).join(' ').replace(/\*\*/g,''):'')||'').join(' ');
     sidx.push({n,id:s.id,title:s.title,txt});
   }));
 }
@@ -604,14 +660,14 @@ $('#q').addEventListener('input',e=>{
   ss.sort((a,b)=>b.t-a.t);
   let h='';
   if(gl.length)h+='<h6>Glossary</h6>'+gl.map(g=>'<a href="#glossary" data-gq="'+esc(g.term)+'"><b>'+esc(g.term)+'</b><em>'+esc(g.def.slice(0,110))+'…</em></a>').join('');
-  if(ss.length)h+='<h6>In the readings</h6>'+ss.slice(0,8).map(o=>{const s=o.s;let sn='';if(o.i>=0){const a=Math.max(0,o.i-50);sn='…'+esc(s.txt.slice(a,o.i))+'<mark>'+esc(s.txt.slice(o.i,o.i+q.length))+'</mark>'+esc(s.txt.slice(o.i+q.length,o.i+q.length+70))+'…'}return '<a href="#chapter-'+s.n+'" data-go="'+s.n+'|'+s.id+'"><b>'+s.id+' '+esc(s.title)+'</b><em>'+sn+'</em></a>'}).join('');
+  if(ss.length)h+='<h6>In the readings</h6>'+ss.slice(0,8).map(o=>{const s=o.s;let sn='';if(o.i>=0){const a=Math.max(0,o.i-50);sn='…'+esc(s.txt.slice(a,o.i))+'<mark>'+esc(s.txt.slice(o.i,o.i+q.length))+'</mark>'+esc(s.txt.slice(o.i+q.length,o.i+q.length+70))+'…'}return '<a href="'+secHash(s.n,s.id)+'" data-go="'+s.n+'|'+s.id+'"><b>'+s.id+' '+esc(s.title)+'</b><em>'+sn+'</em></a>'}).join('');
   box.innerHTML=h||'<h6>No matches</h6>';box.classList.add('on');
 });
 $('#sres').addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   $('#sres').classList.remove('on');
   if(a.dataset.gq){glFilter=a.dataset.gq}
-  if(a.dataset.go){const [n,id]=a.dataset.go.split('|');if(location.hash==='#chapter-'+n){e.preventDefault();scrollToSec(id)}else setTimeout(()=>scrollToSec(id),500)}
+  if(a.dataset.go){const [n,id]=a.dataset.go.split('|');if(onCh(n)){e.preventDefault();goSec(+n,id)}}
   if(a.dataset.gq&&location.hash==='#glossary'){e.preventDefault();renderGlossary()}
 });
 /* start */
