@@ -187,21 +187,19 @@ figcaption{font-size:12px;color:var(--text2);margin-top:4px}
 .nucall h3{margin:2px 0 6px;font-size:21px;color:var(--head)}
 .nucall p{margin:0 0 8px}
 .nucall h4{border:0;padding:0;margin:18px 0 8px;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
-.plaque{display:grid;grid-template-columns:1.05fr 1fr;border-radius:14px;overflow:hidden;border:1px solid #9aa3a0;background:linear-gradient(135deg,#eef0ef 0%,#d6dbd9 38%,#f4f5f4 58%,#cdd3d1 100%);color:#1d2b26;margin:12px 0 8px;box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(0,0,0,.14)}
-[data-theme=dark] .plaque{filter:brightness(.92)}
-.plaque .ptag{grid-column:1/-1;justify-self:center;background:#006325;color:#fff;font-weight:800;letter-spacing:.12em;padding:7px 34px;font-size:15px;border-radius:0 0 6px 6px}
-.plaque .pl{padding:12px 16px 20px;border-right:1px solid #9aa3a0;text-align:center;font-weight:800;color:#006325;line-height:1.08;font-size:clamp(14px,1.7vw,17px);display:flex;flex-direction:column;justify-content:center;gap:2px}
-.plaque .pr{padding:8px 18px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:14px;color:#4b5552;line-height:1.35}
-.plaque .pr div{padding:8px 0;border-bottom:1px solid #b5bdba}
-.plaque .pr div:last-child{border-bottom:0}
-.plaque .pr b{color:#006325;font-weight:800}
+.plaque{max-width:500px;margin:14px auto 10px;border:9px solid #006325;border-radius:8px;padding:20px 20px 22px;text-align:center;text-transform:uppercase;color:#fff;line-height:1.12;text-shadow:0 1px 2px rgba(0,0,0,.5);background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(160deg,#4a5551 0%,#6a7572 24%,#47524e 48%,#646f6c 72%,#424d49 100%);box-shadow:0 0 0 1px #00451a,inset 0 0 0 1px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.22)}
+.plaque div{text-wrap:balance}
+.plaque .p-label{font-weight:800;font-size:15px;letter-spacing:.08em;margin-bottom:10px}
+.plaque .p-head{font-weight:900;font-size:clamp(25px,4.4vw,34px);letter-spacing:.01em}
+.plaque .p-head2{font-weight:900;font-size:clamp(21px,3.6vw,28px);margin-bottom:6px}
+.plaque .p-lead{font-size:13px;letter-spacing:.04em;margin-top:12px}
+.plaque .p-strong{font-weight:900;font-size:clamp(14px,2.3vw,17px);margin-top:2px}
+.plaque .p-big{font-weight:900;font-size:clamp(18px,3vw,22px);letter-spacing:.03em;margin-top:2px}
+.plaque .p-tail{font-size:13px;letter-spacing:.03em;margin-top:2px;line-height:1.3}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.nucall .pubv{margin-top:14px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:14.5px;background:var(--surface)}
-.nucall .pubv .q{color:var(--accent);font-weight:800}
 .nucall .discuss{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:14.5px;margin-top:12px}
 .nucall .srcs{font-size:12.5px;color:var(--text2);margin-top:10px}
 .nucall .srcs a{color:var(--blue)}
-@media(max-width:720px){.plaque{grid-template-columns:1fr}.plaque .pl{border-right:0;border-bottom:1px solid #9aa3a0}}
 .vinline{display:flex;gap:12px;align-items:center;margin:2px 0 16px;padding:10px 14px;border-radius:12px;background:var(--blue-soft);border:1px solid var(--bl);border-left:5px solid #c4302b;text-decoration:none;color:var(--text);transition:transform .12s,box-shadow .12s}
 .vinline:hover{transform:translateX(3px);box-shadow:var(--shadow)}
 .vinline .vplay{flex:none;width:44px;height:31px;border-radius:8px;background:#c4302b;color:#fff;display:grid;place-items:center;font-size:14px}
@@ -390,7 +388,7 @@ function chProgress(n){const s=lessons(n);const d=s.filter(x=>S.done[secKey(n,x.
 function qStats(){
   let tot=0,ans=0,ok=0;
   CHN.forEach(n=>CH[n].sections.forEach(s=>{
-    s.check.forEach((q,i)=>{tot++;const a=S.ans['c:'+n+'.'+s.id+'.'+i];if(a!=null){ans++;if(a==q.answer)ok++}});
+    s.check.forEach((q,i)=>{tot++;const a=S.ans['c:'+n+'.'+s.id+'.'+i+(q.v?'v'+q.v:'')];if(a!=null){ans++;if(a==q.answer)ok++}});
     s.quizzes.forEach(qq=>qq.questions.forEach(q=>{tot++;const a=S.ans['s:'+n+'.'+s.id+'.'+qq.set+'.'+q.n];if(a!=null){ans++;if(a===q.correct)ok++}}));
   }));
   return {tot,ans,ok};
@@ -501,13 +499,12 @@ function renderBlock(b,ctx){
       return h+'</table></div>';}
     case 'vid':{const v=VIDS[b.id];if(!v)return '';
       return '<a class="vinline" id="'+b.id+'" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: '+esc(v.title)+'"><span class="vplay" aria-hidden="true">▶</span><span><span class="vlabel">'+(v.nucor?'Nucor spotlight · video':'Watch · video on this concept')+(v.beyond?'<span class="beyond">goes beyond the book</span>':'')+'</span><b>'+esc(v.title)+'</b><span class="vwhy">'+esc(v.why||'')+(v.length?' · '+esc(v.length):'')+' · opens YouTube ↗</span></span></a>';}
-    case 'nuc':{ // Nucor callout inside the reading (e.g. the mission plaque in 1.1)
+    case 'nuc':{ // Nucor callout inside the reading (e.g. the mission sign in 1.1)
       const B=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
       const L=o=>o.url?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer">'+esc(o.label)+' ↗</a>':esc(o.label);
       let h='<aside class="nucall" id="'+esc(b.id||'')+'" aria-label="'+esc(b.title)+'"><div class="eyebrow">⚙ '+esc(b.eyebrow)+'</div><h3>'+esc(b.title)+'</h3>'+(b.lead?'<p>'+esc(b.lead)+'</p>':'');
-      if(b.headline)h+='<div class="plaque"><div class="ptag">MISSION</div><div class="pl"><span class="vh">'+esc(b.plain)+'</span>'+b.headline.map(l=>'<span aria-hidden="true" style="font-size:'+(+l[1]||1)+'em">'+esc(l[0])+'</span>').join('')+'</div><div class="pr">'+(b.commitments||[]).map(c=>'<div>'+B(c)+'</div>').join('')+'</div></div>';
+      if(b.sign)h+='<div class="plaque">'+b.sign.map(l=>'<div class="p-'+esc(l[1])+'">'+esc(l[0])+'</div>').join('')+'</div>';
       if(b.rows)h+='<h4>Test it against the reading</h4><div class="tbwrap"><table class="t"><tr><th>The reading says a mission should…</th><th>How Nucor’s mission measures up</th></tr>'+b.rows.map(r=>'<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></div>';
-      if(b.public)h+='<div class="pubv"><b>You may also see:</b> '+esc(b.public.text)+' <span class="q">“'+esc(b.public.quote)+'”</span> '+esc(b.public.after||'')+'</div>';
       if(b.discuss)h+='<div class="discuss">💬 '+esc(b.discuss)+'</div>';
       if(b.sources)h+='<div class="srcs">Sources: '+b.sources.map(L).join(' · ')+(b.asof?'. '+esc(b.asof):'')+'</div>';
       return h+'</aside>';}
@@ -542,7 +539,7 @@ function wireQuiz(id,opts){
 }
 function checkCard(n,s){
   if(!s.check.length)return '';
-  return quizCard({title:'🧠 Quick check — test what you just read',items:s.check.map((q,i)=>({key:'c:'+n+'.'+s.id+'.'+i,q:q.q,correct:q.answer,opts:q.opts.map((t,k)=>({k:k,l:'ABCDEF'[k],t})),fb:()=>safe(q.why)}))});
+  return quizCard({title:'🧠 Quick check — test what you just read',items:s.check.map((q,i)=>({key:'c:'+n+'.'+s.id+'.'+i+(q.v?'v'+q.v:''),q:q.q,correct:q.answer,opts:q.opts.map((t,k)=>({k:k,l:'ABCDEF'[k],t})),fb:()=>safe(q.why)}))});
 }
 function srcQuiz(n,s,qq){
   const items=qq.questions.map(q=>{
