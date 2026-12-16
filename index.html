@@ -323,6 +323,74 @@ a.chip{text-decoration:none}
 .capcard .capstat{font-size:13px;color:var(--text2);margin:10px 0 12px}
 #captries{margin-top:22px}
 #capres:empty,#capmodelwrap:empty,#captries:empty{display:none}
+/* review plan & final assessment */
+.hero .chips{margin-top:12px}
+.hero .chip{background:#ffffff1f;color:#fff;border-color:#ffffff55}
+.nav-a .cnt{margin-left:auto;font-size:11.5px;font-weight:800;background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:1px 8px}
+.nextgrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.nextcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;border-left:6px solid var(--g1)}
+.nextcard h3{margin:0}
+.nextcard .capstat{font-size:13px;color:var(--text2)}
+.nextcard .btn{align-self:flex-start;margin-top:auto}
+.rvtop{display:flex;flex-wrap:wrap;gap:6px}
+.rvtop .chip{font-size:12px;font-weight:600}
+.rvfilter{margin:0 0 18px}
+.rvfilter .chip{text-decoration:none}
+.rvfilter .chip.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+[data-theme=dark] .rvfilter .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rvtip{font-size:14.5px}
+.rvgroup{margin:16px 0;border-left:6px solid var(--warn)}
+.rvhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.rvhead h3{margin:4px 0 10px}
+.rvcount{flex:none;background:var(--warn-soft);color:var(--warn)}
+.rvcount.done{background:var(--ok-soft);color:var(--ok)}
+.rvterms{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.rvterms .chip{font-size:12.5px;cursor:pointer}
+.rvlinks{align-items:center;margin:0 0 4px}
+.rvq{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.rvq .rvsrc{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);font-weight:700;margin-bottom:4px}
+.rvq .qt{font-weight:700;margin-bottom:8px}
+.rvq.fixed .rvsrc::after{content:' · ✓ off your plan';color:var(--ok)}
+.rvq .rvlinks{margin-top:10px}
+.rvempty{text-align:center;padding:28px 20px}
+.rvempty .big{font-size:40px;line-height:1}
+.rvempty .capactions{justify-content:center}
+.wrapcard{margin-top:40px;text-align:center}
+.wrapmiss{margin:14px 0 4px}
+.wrapmiss .chips{justify-content:center;margin:8px 0 12px}
+.wrapok{margin:12px 0 0;color:var(--ok);font-weight:700}
+.wrapnext{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fincho{display:flex;flex-direction:column;gap:6px}
+.fincho h3{margin:0}
+.fincho .btn{align-self:flex-start;margin-top:8px}
+.finhow li{margin:6px 0}
+.finexam{max-width:760px}
+.finbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:14.5px}
+.finq{margin:14px 0}
+.finq .qt{font-size:18px;font-weight:700;margin:6px 0 12px;color:var(--head);outline:none}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.finnav{display:flex;justify-content:space-between;gap:10px}
+.findots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+.findots button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--text2);font-weight:700;font-size:13px;cursor:pointer;padding:0}
+.findots button.a{background:var(--soft);color:var(--head);border-color:var(--g2)}
+.findots button.cur{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue);color:var(--head)}
+.findots button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.finfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fintip{font-size:12.5px}
+@media(hover:none){.fintip{display:none}}
+.chrows{display:grid;gap:8px;margin:10px 0 18px}
+.chrow{display:grid;grid-template-columns:minmax(150px,1.3fr) 2fr 52px 86px;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.chrow .nm{font-weight:700;color:var(--head);font-size:14.5px}
+.chrow .sc{font-weight:800;font-size:14.5px;text-align:right;color:var(--text)}
+.chrow .st{font-size:13px;font-weight:800}
+.chrow .st.ok{color:var(--ok)}.chrow .st.warn{color:var(--warn)}
+@media(max-width:560px){.chrow{grid-template-columns:1fr auto auto}.chrow .bar{grid-column:1/-1;grid-row:2}}
+.finlist .rvq:first-child{border-top:0;margin-top:0;padding-top:0}
+.ansl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 8px;font-size:14.5px}
+.ansl .y{color:var(--bad);font-weight:700}.ansl .c{color:var(--ok);font-weight:700}
+.finright{margin-top:18px}
+.finright .finlist{margin-top:10px}
 </style>
 </head>
 <body>
@@ -467,14 +535,28 @@ const secKey=(n,id)=>n+'|'+id;
 // chapter overviews (x.0) have no "complete" button, so only real lessons count toward progress
 const lessons=n=>CH[n].sections.filter(x=>!x.id.endsWith('.0'));
 function chProgress(n){const s=lessons(n);const d=s.filter(x=>S.done[secKey(n,x.id)]).length;return {d,t:s.length,p:s.length?Math.round(100*d/s.length):0}}
-function qStats(){
-  let tot=0,ans=0,ok=0;
-  CHN.forEach(n=>CH[n].sections.forEach(s=>{
-    s.check.forEach((q,i)=>{tot++;const a=S.ans['c:'+n+'.'+s.id+'.'+i+(q.v?'v'+q.v:'')];if(a!=null){ans++;if(a==q.answer)ok++}});
-    s.quizzes.forEach(qq=>qq.questions.forEach(q=>{tot++;const a=S.ans['s:'+n+'.'+s.id+'.'+qq.set+'.'+q.n];if(a!=null){ans++;if(a===q.correct)ok++}}));
-  }));
-  return {tot,ans,ok};
+/* ---------- question bank: every quick check and book review question in one list ---------- */
+function ckItem(n,s,q,i){return {key:'c:'+n+'.'+s.id+'.'+i+(q.v?'v'+q.v:''),ch:n,sid:s.id,at:[s.id],kind:'c',q:q.q,correct:String(q.answer),opts:q.opts.map((t,k)=>({k:String(k),l:'ABCDEF'[k],t})),why:q.why,tf:false,fb:()=>safe(q.why)}}
+function bqItem(n,s,qq,q){
+  const tf=!q.opts.length;
+  const opts=tf?[{k:'True',l:'T',t:'True'},{k:'False',l:'F',t:'False'}]:q.opts.map(o=>({k:o[0],l:o[0],t:o[1]}));
+  // "at" = the lesson(s) that teach the concept; the questions themselves sit at the end of a group of lessons
+  return {key:'s:'+n+'.'+s.id+'.'+qq.set+'.'+q.n,n:q.n,ch:n,sid:s.id,at:q.lessons&&q.lessons.length?q.lessons:[s.id],kind:'s',set:qq.set,q:q.q,correct:q.correct,opts,tf,ex:q.expl||null,fb:ch=>{
+    if(tf)return (q.expl||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+    const e=q.expl||{};let o='';
+    if(e[ch]&&ch!==q.correct)o+='<p><b>'+esc(ch)+':</b> '+esc(e[ch])+'</p>';
+    if(e[q.correct])o+='<p><b>'+esc(q.correct)+' (correct):</b> '+esc(e[q.correct])+'</p>';
+    return o;}};
 }
+const QB=[],QI={};
+CHN.forEach(n=>CH[n].sections.forEach(s=>{
+  s.check.forEach((q,i)=>QB.push(ckItem(n,s,q,i)));
+  s.quizzes.forEach(qq=>qq.questions.forEach(q=>QB.push(bqItem(n,s,qq,q))));
+}));
+QB.forEach(it=>{QI[it.key]=it});
+// the latest answer wins, wherever it was given (reading, review plan or final assessment)
+const qst=it=>{const v=S.ans[it.key];return v==null?0:String(v)===String(it.correct)?1:-1}; // 0 unanswered · 1 right · -1 wrong
+function qStats(){let ans=0,ok=0;QB.forEach(it=>{const s=qst(it);if(s){ans++;if(s>0)ok++}});return {tot:QB.length,ans,ok}}
 /* ---------- sidebar ---------- */
 let curCh=null,curSec=null;
 function renderSide(){
@@ -485,6 +567,8 @@ function renderSide(){
     h+='<a class="nav-a'+(open?' on':'')+'" href="#chapter-'+n+'"><span class="n">'+n+'</span><span>'+esc(c.title.replace(/\s*\(IT\)/,''))+'</span><span class="pg">'+p.p+'%</span></a>';
     if(open){h+='<div class="nav-secs">'+c.sections.filter(s=>!s.id.endsWith('.0')).map(s=>'<a href="#" data-sec="'+n+'|'+s.id+'" class="'+(S.done[secKey(n,s.id)]?'done ':'')+(curSec===s.id?'cur':'')+'"><span>'+esc(s.id)+'</span> '+esc(s.title)+'</a>').join('')+'</div>';}
   });
+  const nm=misses().length;
+  h+='<h5>Check yourself</h5><a class="nav-a'+(route==='review'?' on':'')+'" href="#review"><span class="n">📋</span><span>Review plan</span>'+(nm?'<span class="cnt" title="'+plural(nm,'question','questions')+' to review">'+nm+'</span>':'')+'</a><a class="nav-a'+(route==='final'?' on':'')+'" href="#final"><span class="n">🎓</span><span>Final assessment</span></a>';
   if(CAP)h+='<h5>Apply it</h5><a class="nav-a'+(route==='capstone'?' on':'')+'" href="#capstone"><span class="n">🏁</span>Capstone: rush order</a>';
   h+='<h5>Resources</h5><a class="nav-a'+(route==='glossary'?' on':'')+'" href="#glossary"><span class="n">Aa</span>Glossary</a><a class="nav-a'+(route==='videos'?' on':'')+'" href="#videos"><span class="n">▶</span>Video library</a>';
   $('#side').innerHTML=h;
@@ -525,6 +609,8 @@ function go(){
   if(m&&CH[m[1]]){route='chapter';curCh=+m[1];renderChapter(curCh)}
   else if(h==='glossary'){route='glossary';curCh=null;renderGlossary()}
   else if(h==='videos'){route='videos';curCh=null;renderVideos()}
+  else if(/^review(\/\d)?$/.test(h)){route='review';curCh=null;renderReview(+(h.split('/')[1]||0))}
+  else if(h==='final'||h==='final/last'){route='final';curCh=null;renderFinal(h==='final/last')}
   else if(h==='capstone'&&CAP){route='capstone';curCh=null;renderCapstone()}
   else{route='home';curCh=null;renderHome()}
   renderSide();document.body.classList.remove('nav-open');
@@ -552,10 +638,13 @@ function renderHome(){
   const last=S.last&&CH[S.last.n]?S.last:null;
   h+='<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn" style="background:#A1CEAD;color:#10201a" href="'+(last?secHash(last.n,last.id):'#chapter-1')+'">'+(last?'▶ Continue: '+last.n+'.'+(last.id.split('.')[1]||'0')+' '+esc(last.title):'▶ Start Chapter 1')+'</a><a class="btn ghost" style="color:#fff;border-color:#ffffff88" href="#glossary">Browse glossary</a></div></div>';
   h+='<div class="stats"><div class="stat"><b>'+overall+'%</b><span>course complete</span><div class="bar" style="margin-top:8px"><i style="width:'+overall+'%"></i></div></div><div class="stat"><b>'+dsec+' / '+tsec+'</b><span>lessons finished</span></div><div class="stat"><b>'+q.ans+' / '+q.tot+'</b><span>knowledge checks answered</span></div><div class="stat"><b>'+(q.ans?Math.round(100*q.ok/q.ans)+'%':'—')+'</b><span>accuracy so far</span></div></div>';
-  h+='<h2>Chapters</h2><div class="grid g3">'+CHN.map(n=>{const c=CH[n],p=chProgress(n);return '<a class="card chcard" href="#chapter-'+n+'"><div class="num">'+String(n).padStart(2,'0')+'</div><h3 style="margin:0">'+esc(c.title)+'</h3><div class="muted" style="font-size:14px">'+esc(c.tagline||'')+'</div><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="muted" style="font-size:12px">'+p.d+' of '+p.t+' lessons · '+c.sections.reduce((a,s)=>a+s.check.length+s.quizzes.reduce((x,y)=>x+y.questions.length,0),0)+' knowledge checks</div></a>'}).join('')+'</div>';
+  const early=q.ans>0||finS().hist.length>0||!!finCur(),chk=mt=>'<h2'+(mt?' style="margin-top:32px"':'')+'>Check yourself</h2><div class="grid nextgrid">'+reviewCard()+finCard()+'</div>';
+  if(early)h+=chk(false); // returning learners see their next step first
+  h+='<h2'+(early?' style="margin-top:32px"':'')+'>Chapters</h2><div class="grid g3">'+CHN.map(n=>{const c=CH[n],p=chProgress(n);return '<a class="card chcard" href="#chapter-'+n+'"><div class="num">'+String(n).padStart(2,'0')+'</div><h3 style="margin:0">'+esc(c.title)+'</h3><div class="muted" style="font-size:14px">'+esc(c.tagline||'')+'</div><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="muted" style="font-size:12px">'+p.d+' of '+p.t+' lessons · '+c.sections.reduce((a,s)=>a+s.check.length+s.quizzes.reduce((x,y)=>x+y.questions.length,0),0)+' knowledge checks</div></a>'}).join('')+'</div>';
+  if(!early)h+=chk(true);
   if(CAP)h+='<h2 style="margin-top:32px">Capstone</h2><div class="grid g2">'+capCard()+'</div>';
   h+='<h2 style="margin-top:32px">Vocabulary flashcard</h2><div class="card flash" id="flash" tabindex="0" role="button" aria-label="Flip flashcard"></div><div style="margin-top:8px"><button class="btn ghost sm" id="nextflash">Next card →</button></div>';
-  h+='<h2 style="margin-top:32px">How to use this guide</h2><div class="grid g2">'+[['1 · Set the stage','Read the takeaways at the top of each lesson so you know what to look for.'],['2 · Read with the glossary','Hover (or tap) any highlighted term for its definition. Bold green terms are the crucial ones.'],['3 · Test yourself','Knowledge checks sit inside every lesson, plus the textbook’s own review questions with full explanations.'],['4 · Watch and connect','Click the red ▶ video cards inside the reading when a concept needs another angle, and look for the green “Nucor lens” boxes.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
+  h+='<h2 style="margin-top:32px">How to use this guide</h2><div class="grid g2">'+[['1 · Set the stage','Read the takeaways at the top of each lesson so you know what to look for.'],['2 · Read with the glossary','Hover (or tap) any highlighted term for its definition. Bold green terms are the crucial ones.'],['3 · Test yourself','Knowledge checks sit inside every lesson, plus the textbook’s own review questions. Anything you miss lands in your review plan.'],['4 · Watch and connect','Click the red ▶ video cards inside the reading when a concept needs another angle, and look for the green “Nucor lens” boxes.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
   h+='<footer>Source: <i>Pocket MBA</i> (pp. 1–300 as supplied). Reading text, tables, figures, glossary definitions and review questions are reproduced from the supplied book; takeaways, Nucor lens examples, quick checks, equations and diagrams are added study aids. Illustrative numbers are not Nucor data. Your progress is saved in this browser only.</footer>';
   $('#main').innerHTML=h;
   const fl=()=>{const g=flashPool[flashI];$('#flash').innerHTML='<div class="eyebrow">Term</div><div class="term-big">'+esc(g.term)+'</div><div class="muted" style="margin-top:8px" id="fdef">Tap to reveal the definition</div>';$('#flash').dataset.open=''};
@@ -616,27 +705,18 @@ function wireQuiz(id,opts){
   };
   opts.items.forEach((it,qi)=>{
     const qEl=root.querySelectorAll('.q')[qi];
-    qEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[it.key]=b.dataset.o;save();show(qEl,it,b.dataset.o);upd()});
+    qEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.ans[it.key]=b.dataset.o;save();show(qEl,it,b.dataset.o);upd();refreshProgress()});
     if(S.ans[it.key]!=null)show(qEl,it,S.ans[it.key]);
   });
-  root.querySelector('[data-reset]').onclick=()=>{opts.items.forEach(it=>delete S.ans[it.key]);save();root.querySelectorAll('.q').forEach(q=>{q.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.className='opt'});const f=q.querySelector('.fb');f.hidden=true});upd();renderSide()};
+  root.querySelector('[data-reset]').onclick=()=>{opts.items.forEach(it=>delete S.ans[it.key]);save();root.querySelectorAll('.q').forEach(q=>{q.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.className='opt'});const f=q.querySelector('.fb');f.hidden=true});upd();refreshProgress()};
   upd();
 }
 function checkCard(n,s){
   if(!s.check.length)return '';
-  return quizCard({title:'🧠 Quick check — test what you just read',items:s.check.map((q,i)=>({key:'c:'+n+'.'+s.id+'.'+i+(q.v?'v'+q.v:''),q:q.q,correct:q.answer,opts:q.opts.map((t,k)=>({k:k,l:'ABCDEF'[k],t})),fb:()=>safe(q.why)}))});
+  return quizCard({title:'🧠 Quick check — test what you just read',items:QB.filter(it=>it.kind==='c'&&it.ch===n&&it.sid===s.id)});
 }
 function srcQuiz(n,s,qq){
-  const items=qq.questions.map(q=>{
-    const tf=!q.opts.length;
-    const opts=tf?[{k:'True',l:'T',t:'True'},{k:'False',l:'F',t:'False'}]:q.opts.map(o=>({k:o[0],l:o[0],t:o[1]}));
-    return {key:'s:'+n+'.'+s.id+'.'+qq.set+'.'+q.n,n:q.n,q:q.q,correct:q.correct,opts,fb:ch=>{
-      if(tf)return (q.expl||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
-      const e=q.expl||{};let o='';
-      if(e[ch]&&ch!==q.correct)o+='<p><b>'+esc(ch)+':</b> '+esc(e[ch])+'</p>';
-      if(e[q.correct])o+='<p><b>'+esc(q.correct)+' (correct):</b> '+esc(e[q.correct])+'</p>';
-      return o;}};
-  });
+  const items=QB.filter(it=>it.kind==='s'&&it.ch===n&&it.sid===s.id&&it.set===qq.set);
   return quizCard({title:'📝 Book review questions · Set '+qq.set+' <span class="pill">'+items.length+' questions</span>',cls:'src',items});
 }
 function renderChapter(n){
@@ -669,15 +749,14 @@ function renderChapter(n){
     if(!s.id.endsWith('.0'))h+='<div class="donebar"><button class="btn'+(S.done[secKey(n,s.id)]?'':' ghost')+'" data-done="'+s.id+'">'+(S.done[secKey(n,s.id)]?'✓ Lesson complete':'Mark lesson complete')+'</button></div>';
     h+='</section>';
   });
-  const nx=CH[n+1];
-  h+='<div class="card" style="margin-top:40px;text-align:center"><h3>Chapter '+n+' wrapped</h3><div class="muted" style="margin-bottom:12px">Progress: '+chProgress(n).p+'% of lessons marked complete.</div>'+(nx?'<a class="btn" href="#chapter-'+(n+1)+'">Next: Chapter '+(n+1)+' — '+esc(nx.title)+' →</a>':'<a class="btn" href="#home">Back to dashboard</a>')+'</div>';
+  h+=wrapCard(n);
   $('#main').innerHTML=h;
   $('#tg-hl').onchange=e=>{S.hl=e.target.checked;save();renderChapter(n)};
   $('#tg-all').onchange=e=>{S.allOcc=e.target.checked;save();renderChapter(n)};
   document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();goSec(n,a.dataset.sec)});
   document.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>copyLink(n,b.dataset.link,b));
   document.querySelectorAll('[data-vjump]').forEach(b=>b.onclick=()=>jumpVid(b.dataset.vjump));
-  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=secKey(n,b.dataset.done);S.done[k]=!S.done[k];save();b.className='btn'+(S.done[k]?'':' ghost');b.textContent=S.done[k]?'✓ Lesson complete':'Mark lesson complete';renderSide()});
+  document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{const k=secKey(n,b.dataset.done);S.done[k]=!S.done[k];save();b.className='btn'+(S.done[k]?'':' ghost');b.textContent=S.done[k]?'✓ Lesson complete':'Mark lesson complete';refreshProgress()});
   // track current section
   const obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.dataset.sid;curSec=id;const s=c.sections.find(x=>x.id===id);if(s){S.last={n,id,title:s.title};save()}document.querySelectorAll('.nav-secs a').forEach(a=>a.classList.toggle('cur',a.dataset.sec===n+'|'+id))}})},{rootMargin:'-20% 0px -70% 0px'});
   document.querySelectorAll('.sec').forEach(el=>obs.observe(el));
@@ -867,6 +946,213 @@ function capCard(){
   const st=capS(),n=st.tries.length,best=n?Math.max(...st.tries.map(x=>x.margin)):0;
   return '<a class="card capcard" href="#capstone"><div class="eyebrow">'+esc(CAP.eyebrow)+'</div><h3>🏁 '+esc(CAP.title)+'</h3><div class="muted">'+esc(CAP.card)+'</div><div class="capstat">'+(n?'Tried '+n+(n===1?' time':' times')+' · best expected margin '+money(best)+(st.seen?' · model reviewed':''):'Not started yet · '+esc(CAP.time))+'</div><span class="btn sm">'+(n?'Open the capstone →':'Start the capstone →')+'</span></a>';
 }
+/* ---------- review plan & final assessment ---------- */
+const PASS=0.8;
+const FIN={quick:{label:'Quick mix',per:2,mins:'about 10 minutes'},full:{label:'Full final',per:5,mins:'about 25 minutes'}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const plural=(k,one,many)=>k+' '+(k===1?one:many);
+const optText=(it,k)=>{const o=it.opts.find(x=>String(x.k)===String(k));return o?o.t:String(k)};
+const chName=n=>CH[n].title.replace(/\s*\(IT\)/,'');
+const secName=(n,sid)=>String(sid).endsWith('.0')?'Chapter overview':secTitle(n,sid);
+const secPos=(n,sid)=>CH[n].sections.findIndex(s=>s.id===sid);
+const fmtDate=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+function misses(ch){return QB.filter(it=>(!ch||it.ch===ch)&&qst(it)<0)}
+function missGroups(list){ // one group per lesson that teaches the missed concept
+  const m=new Map();
+  list.forEach(it=>{const k=it.ch+'|'+it.at[0];if(!m.has(k))m.set(k,{ch:it.ch,sid:it.at[0],items:[]});m.get(k).items.push(it)});
+  return [...m.values()].sort((a,b)=>b.items.length-a.items.length||a.ch-b.ch||secPos(a.ch,a.sid)-secPos(b.ch,b.sid));
+}
+// explanations by answer text, not letter: the review plan and final shuffle the options
+function whyHtml(it,ch){
+  if(it.kind==='c')return '<p>'+safe(it.why)+'</p>';
+  if(it.tf)return (it.ex||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+  const e=it.ex||{};let h='';
+  if(ch!=null&&String(ch)!==String(it.correct)&&e[ch])h+='<p><b>Why not “'+esc(optText(it,ch))+'”:</b> '+esc(e[ch])+'</p>';
+  if(e[it.correct])h+='<p><b>Why “'+esc(optText(it,it.correct))+'”:</b> '+esc(e[it.correct])+'</p>';
+  return h;
+}
+function lessonChips(it){return '<div class="chips rvlinks">'+it.at.map(id=>'<a class="chip" href="'+secHash(it.ch,id)+'">📖 Re-read '+esc(id.endsWith('.0')?'':id+' ')+esc(secName(it.ch,id))+'</a>').join('')+'</div>'}
+function termChips(n,texts,max){
+  const idx=buildIndex(n),seen=new Set(),out=[];
+  texts.forEach(t=>find(idx,String(t)).forEach(o=>{const e=o.en;if(!seen.has(e.id)&&out.length<max){seen.add(e.id);POP[e.id]=e;out.push(e)}}));
+  return out.map(e=>'<button class="chip term" data-t="'+esc(e.id)+'">'+esc(e.term)+'</button>').join('');
+}
+function refreshProgress(){renderSide();const w=$('#wrap');if(w&&route==='chapter'&&curCh)w.outerHTML=wrapCard(curCh)}
+/* end-of-chapter card: progress, this chapter's misses, next step */
+function wrapCard(n){
+  const its=QB.filter(it=>it.ch===n),ans=its.filter(it=>qst(it)).length,ok=its.filter(it=>qst(it)>0).length,m=its.filter(it=>qst(it)<0),g=missGroups(m),nx=CH[n+1];
+  let h='<div class="card wrapcard" id="wrap"><h3>Chapter '+n+' wrapped</h3><div class="muted">'+chProgress(n).p+'% of lessons marked complete · '+ans+' of '+its.length+' questions answered'+(ans?', '+ok+' correct':'')+'</div>';
+  if(m.length)h+='<div class="wrapmiss"><b>To review from this chapter</b><div class="chips">'+g.map(x=>'<a class="chip" href="'+secHash(n,x.sid)+'">'+esc(x.sid.endsWith('.0')?'':x.sid+' ')+esc(secName(n,x.sid))+' · '+x.items.length+'</a>').join('')+'</div><a class="btn ghost sm" href="#review/'+n+'">Retry your '+plural(m.length,'miss','misses')+' from this chapter →</a></div>';
+  else if(its.length&&ans===its.length)h+='<div class="wrapok">✓ Every question in this chapter answered correctly.</div>';
+  h+='<div class="wrapnext">'+(nx?'<a class="btn" href="#chapter-'+(n+1)+'">Next: Chapter '+(n+1)+' — '+esc(nx.title)+' →</a>':'<a class="btn" href="#final">Take the final assessment →</a><a class="btn ghost" href="#home">Back to dashboard</a>')+'</div></div>';
+  return h;
+}
+/* dashboard cards */
+function reviewCard(){
+  const m=misses(),q=qStats(),g=missGroups(m);
+  const sub=m.length?plural(m.length,'question','questions')+' to review across '+plural(g.length,'lesson','lessons')+'.':q.ans?'Nothing to review right now. Every question you’ve answered is correct.':'Your plan builds itself: every question you miss lands here with the right answer and the lesson to re-read.';
+  return '<a class="card nextcard" href="#review"><div class="eyebrow">Review plan</div><h3>📋 Review what you missed</h3><div class="muted">'+sub+'</div>'+(m.length?'<div class="rvtop">'+g.slice(0,3).map(x=>'<span class="chip">'+esc(x.sid.endsWith('.0')?'':x.sid+' ')+esc(secName(x.ch,x.sid))+' · '+x.items.length+'</span>').join('')+(g.length>3?'<span class="chip">+'+(g.length-3)+' more</span>':'')+'</div>':'')+'<span class="btn sm">'+(m.length?'Start reviewing →':'Open your review plan →')+'</span></a>';
+}
+function finCard(){
+  const F=finS(),hs=F.hist,c=finCur(),best=hs.length?Math.max(...hs.map(x=>x.tot?x.ok/x.tot:0)):0;
+  const st=c?'In progress: '+c.keys.filter(k=>c.a[k]!=null).length+' of '+c.keys.length+' answered':hs.length?'Best score '+Math.round(best*100)+'% · '+plural(hs.length,'attempt','attempts')+(best>=PASS?' · ✓ mastery':''):'Not taken yet · '+FIN.quick.per*CHN.length+' or '+FIN.full.per*CHN.length+' questions';
+  return '<a class="card nextcard" href="#final"><div class="eyebrow">Final assessment</div><h3>🎓 Prove it</h3><div class="muted">A mixed test from all '+CHN.length+' chapters, scored by chapter. Anything you miss goes into your review plan.</div><div class="capstat">'+st+'</div><span class="btn sm">'+(c?'Resume →':hs.length?'Take a new mix →':'Take the final →')+'</span></a>';
+}
+/* review plan page: #review or #review/N */
+function rvStats(){const q=qStats(),m=misses(),g=missGroups(m);return '<div class="stat"><b>'+m.length+'</b><span>'+(m.length===1?'question':'questions')+' to review</span></div><div class="stat"><b>'+g.length+'</b><span>'+(g.length===1?'lesson':'lessons')+' to revisit</span></div><div class="stat"><b>'+q.ans+' / '+q.tot+'</b><span>questions answered</span></div><div class="stat"><b>'+(q.ans?Math.round(100*q.ok/q.ans)+'%':'—')+'</b><span>accuracy so far</span></div>'}
+function rvItem(it,ctx){
+  const ord=it.tf?['True','False']:shuffle(it.opts.map(o=>o.k));
+  return '<div class="rvq" data-k="'+esc(it.key)+'"><div class="rvsrc">'+(it.kind==='c'?'Quick check · '+esc(it.sid):'Book review question · set '+esc(it.set)+', no. '+esc(it.n))+'</div><div class="qt">'+hl(it.q,ctx)+'</div>'+ord.map((k,j)=>{const o=it.opts.find(x=>x.k===k);return '<button class="opt" data-o="'+esc(k)+'"><b>'+(it.tf?o.l:'ABCDEF'[j])+'</b><span>'+esc(o.t)+'</span></button>'}).join('')+'<div class="fb" hidden></div></div>';
+}
+function renderReview(chf){
+  if(chf&&!CH[chf])chf=0;
+  const all=misses(),list=chf?all.filter(it=>it.ch===chf):all,groups=missGroups(list),q=qStats();
+  let h='<div class="hero"><div class="eyebrow">Review plan'+(chf?' · Chapter '+chf:'')+'</div><h1>Review what you missed</h1><p>Every question you’ve missed, in the reading or the final assessment, grouped by the lesson that teaches it. Re-read the lesson, then answer again. Get it right and it comes off your plan.</p></div>';
+  h+='<div class="stats" id="rvstats">'+rvStats()+'</div>';
+  if(all.length)h+='<div class="chips rvfilter" role="navigation" aria-label="Filter by chapter"><a class="chip'+(chf?'':' on')+'" href="#review"'+(chf?'':' aria-current="page"')+'>All · '+all.length+'</a>'+CHN.map(n=>[n,all.filter(it=>it.ch===n).length]).filter(x=>x[1]).map(([n,k])=>'<a class="chip'+(chf===n?' on':'')+'" href="#review/'+n+'" title="Chapter '+n+': '+esc(chName(n))+'" aria-label="Chapter '+n+', '+esc(chName(n))+': '+plural(k,'question','questions')+'"'+(chf===n?' aria-current="page"':'')+'>Ch '+n+' · '+k+'</a>').join('')+'</div>';
+  if(!list.length){
+    const ttl=chf&&all.length?'Nothing to review in Chapter '+chf:q.ans?'Nothing to review':'Nothing to review yet';
+    const txt=q.ans?'Every question you’ve answered'+(chf?' in this chapter':'')+' is correct.'+(chf?'':' Ready to prove it across all seven chapters?'):'Answer the quick checks and book review questions as you read. Anything you miss lands here with the right answer and the lesson to re-read.';
+    h+='<div class="card rvempty"><div class="big">'+(q.ans?'🎉':'📋')+'</div><h3>'+esc(ttl)+'</h3><p class="muted">'+txt+'</p><div class="capactions">'+(chf&&all.length?'<a class="btn ghost" href="#review">See all '+all.length+' →</a>':'')+(q.ans?'<a class="btn" href="#final">Take the final assessment →</a>':'<a class="btn" href="#chapter-1">Start Chapter 1 →</a>')+'</div></div>';
+  }else{
+    h+='<div class="panel rvtip"><b>How this works:</b> your earlier answer stays hidden and the options are shuffled, so each retry is a real test. A correct answer takes the question off your plan; a wrong one keeps it here for another try.</div>';
+    h+=groups.map(g=>{
+      const ctx={idx:buildIndex(g.ch),seen:new Set()};
+      const also=[...new Set(g.items.flatMap(it=>it.at.slice(1)))].filter(id=>id!==g.sid);
+      const terms=termChips(g.ch,g.items.flatMap(it=>[it.q,optText(it,it.correct)]),6);
+      return '<section class="card rvgroup"><div class="rvhead"><div><div class="eyebrow">Chapter '+g.ch+' · '+esc(chName(g.ch))+'</div><h3>'+esc(g.sid.endsWith('.0')?'':g.sid+' ')+esc(secName(g.ch,g.sid))+'</h3></div><span class="pill rvcount">'+g.items.length+' to review</span></div>'
+        +(terms?'<div class="rvterms"><span class="muted">Key terms:</span>'+terms+'</div>':'')
+        +'<div class="chips rvlinks"><a class="btn ghost sm" href="'+secHash(g.ch,g.sid)+'">📖 Re-read '+esc(g.sid.endsWith('.0')?'the overview':g.sid)+'</a>'+also.map(id=>'<a class="chip" href="'+secHash(g.ch,id)+'">Also: '+esc(id)+' '+esc(secName(g.ch,id))+'</a>').join('')+'</div>'
+        +g.items.map(it=>rvItem(it,ctx)).join('')+'</section>';
+    }).join('');
+  }
+  h+='<footer>Built from the answers saved in this browser. Answering a question again, here or in the reading, replaces your earlier answer.</footer>';
+  $('#main').innerHTML=h;
+  $('#main').querySelectorAll('.rvq .opt').forEach(b=>b.onclick=()=>rvAnswer(b));
+}
+function rvAnswer(b){
+  const qEl=b.closest('.rvq'),it=QI[qEl.dataset.k];if(!it)return;
+  const prev=S.ans[it.key],v=b.dataset.o,ok=String(v)===String(it.correct);
+  S.ans[it.key]=String(v);save();
+  qEl.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(String(x.dataset.o)===String(it.correct))x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  const fb=qEl.querySelector('.fb');fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML='<b>'+(ok?'✓ Correct. It’s off your plan.':'✗ Not quite. It stays on your plan for another try.')+'</b>'+(ok?'':'<p><b>Correct answer:</b> '+esc(optText(it,it.correct))+'</p>')+whyHtml(it,v)+(prev!=null&&String(prev)!==String(v)?'<p class="muted">Last time you chose: '+esc(optText(it,prev))+'</p>':'');
+  qEl.classList.add(ok?'fixed':'again');
+  const g=qEl.closest('.rvgroup');if(g){const left=g.querySelectorAll('.rvq:not(.fixed)').length,p=g.querySelector('.rvcount');p.textContent=left?left+' to review':'✓ All fixed';p.classList.toggle('done',!left)}
+  const st=$('#rvstats');if(st)st.innerHTML=rvStats();
+  refreshProgress();
+}
+/* final assessment: #final (start or resume) and #final/last (latest results) */
+let finConf=null;
+function finS(){if(!S.fin||typeof S.fin!=='object')S.fin={cur:null,hist:[]};if(!Array.isArray(S.fin.hist))S.fin.hist=[];return S.fin}
+function finCur(){
+  const F=finS(),c=F.cur;if(!c)return null;
+  c.keys=(c.keys||[]).filter(k=>QI[k]);c.a=c.a||{};c.order=c.order||{};
+  if(!c.keys.length||!FIN[c.size]){F.cur=null;save();return null}
+  c.i=Math.min(Math.max(0,c.i|0),c.keys.length-1);return c;
+}
+function finPick(per){ // per chapter: unseen questions first, then others, then last attempt's; spread across lessons
+  const F=finS(),lastKeys=new Set(F.hist.length?F.hist[F.hist.length-1].keys:[]),out=[];
+  CHN.forEach(n=>{
+    const tier=it=>qst(it)===0?0:lastKeys.has(it.key)?2:1;
+    const pool=shuffle(QB.filter(it=>it.ch===n)).sort((a,b)=>tier(a)-tier(b)),pick=[],used=new Set();
+    const take=ok=>{for(const it of pool){if(pick.length>=per)return;if(pick.indexOf(it)<0&&ok(it)){pick.push(it);used.add(it.at[0])}}};
+    take(it=>tier(it)<2&&!used.has(it.at[0]));take(it=>tier(it)<2);take(()=>true);
+    out.push(...pick);
+  });
+  return shuffle(out);
+}
+const finOrd=(c,it)=>{const o=c.order[it.key];return o&&o.length===it.opts.length&&o.every(k=>it.opts.some(x=>x.k===k))?o:it.opts.map(x=>x.k)};
+function finStart(size){
+  const f=FIN[size];if(!f)return;
+  const picks=finPick(f.per),order={};
+  picks.forEach(it=>{order[it.key]=it.tf?['True','False']:shuffle(it.opts.map(o=>o.k))});
+  finS().cur={t:Date.now(),size,keys:picks.map(it=>it.key),order,a:{},i:0};finConf=null;save();
+  if(location.hash!=='#final'&&history.replaceState)history.replaceState(null,'','#final');
+  renderSide();renderFinQ('q');window.scrollTo(0,0);
+}
+function finAnswer(k){const c=finCur();if(!c)return;c.a[c.keys[c.i]]=String(k);finConf=null;save();renderFinQ('opt')}
+function finMove(j){const c=finCur();if(!c||j<0||j>=c.keys.length)return;c.i=j;finConf=null;save();renderFinQ('q');const f=$('.finexam');if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})}
+function finConfHtml(c){
+  if(finConf==='submit'){const left=c.keys.filter(k=>c.a[k]==null).length;return '<div class="capverdict warn"><span class="ic">!</span><div><b>'+plural(left,'question is','questions are')+' still unanswered.</b> Unanswered questions count as missed.<div class="capactions"><button class="btn sm" data-fconf="submit">Submit anyway</button><button class="btn ghost sm" data-fconf="first">Go to the first unanswered</button></div></div></div>'}
+  if(finConf==='quit')return '<div class="capverdict bad"><span class="ic">!</span><div><b>Quit this attempt?</b> Your answers so far are discarded and nothing is scored.<div class="capactions"><button class="btn sm" data-fconf="quit">Yes, quit</button><button class="btn ghost sm" data-fconf="cancel">Keep going</button></div></div></div>';
+  return '';
+}
+function finShowConf(kind){const c=finCur();if(!c)return;finConf=kind;const el=$('#finconf');el.innerHTML=finConfHtml(c);
+  el.querySelectorAll('[data-fconf]').forEach(b=>b.onclick=()=>{const a=b.dataset.fconf;finConf=null;
+    if(a==='submit')finSubmit();
+    else if(a==='quit'){finS().cur=null;save();renderSide();renderFinStart();window.scrollTo(0,0)}
+    else if(a==='first'){const cc=finCur();if(cc){const j=cc.keys.findIndex(k=>cc.a[k]==null);finMove(j<0?cc.i:j)}}
+    else el.innerHTML=''});
+  const first=el.querySelector('button');if(first)first.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});
+}
+function finTrySubmit(){const c=finCur();if(!c)return;if(c.keys.some(k=>c.a[k]==null))finShowConf('submit');else finSubmit()}
+function finSubmit(){
+  const F=finS(),c=finCur();if(!c)return;
+  let ok=0;
+  c.keys.forEach(k=>{const v=c.a[k];if(v==null)return;if(String(v)===String(QI[k].correct))ok++;S.ans[k]=String(v)});
+  F.hist.push({t:Date.now(),size:c.size,keys:c.keys.slice(),a:Object.assign({},c.a),ok,tot:c.keys.length});
+  if(F.hist.length>20)F.hist.splice(0,F.hist.length-20);
+  F.cur=null;finConf=null;save();
+  if(location.hash==='#final/last')go();else location.hash='#final/last';
+}
+function renderFinal(showLast){const F=finS();if(finCur()){finConf=null;renderFinQ(null);return}if(showLast&&F.hist.length){renderFinRes(F.hist[F.hist.length-1]);return}renderFinStart()}
+function renderFinStart(){
+  const F=finS(),hist=F.hist.slice().reverse(),best=F.hist.length?Math.max(...F.hist.map(x=>x.tot?x.ok/x.tot:0)):0;
+  let h='<div class="hero"><div class="eyebrow">Final assessment · all '+CHN.length+' chapters</div><h1>Prove it: the final assessment</h1><p>A mixed test drawn from every chapter. Nothing is marked until you submit. Then you get your score by chapter, and anything you miss goes straight into your review plan.</p><div class="chips"><span class="chip">🎯 '+Math.round(PASS*100)+'% or higher = mastery</span><span class="chip">🔀 A new mix every attempt</span><span class="chip">💾 Saves your place if you leave</span></div></div>';
+  h+='<h2>Choose your test</h2><div class="grid g2">'+Object.keys(FIN).map(k=>{const f=FIN[k];return '<div class="card fincho"><div class="eyebrow">'+esc(f.label)+'</div><h3>'+f.per*CHN.length+' questions</h3><div class="muted">'+f.per+' from each chapter · '+esc(f.mins)+'</div><button class="btn" data-fstart="'+k+'">Start the '+esc(f.label.toLowerCase())+' →</button></div>'}).join('')+'</div>';
+  h+='<h2 style="margin-top:28px">How it works</h2><ul class="finhow"><li>Questions come from the lessons’ quick checks and the book’s own review questions, mixed across all seven chapters.</li><li>Each attempt draws a new mix and favors questions you haven’t answered yet. The answer options are shuffled too.</li><li>Move with Back and Next, or jump with the numbered buttons. Unanswered questions count as missed.</li><li>Your answers update your <a href="#review">review plan</a>, so every miss shows up there with the lesson to re-read.</li></ul>';
+  if(hist.length)h+='<h2 style="margin-top:28px">Your attempts</h2><p class="muted" style="margin-top:-4px">Best score: <b>'+Math.round(best*100)+'%</b>'+(best>=PASS?' · ✓ mastery':'')+'</p><div class="tbwrap"><table class="t"><tr><th>Date</th><th>Test</th><th>Score</th><th>Result</th></tr>'+hist.slice(0,10).map((a,i)=>{const p=a.tot?a.ok/a.tot:0;return '<tr><td>'+esc(fmtDate(a.t))+'</td><td>'+esc((FIN[a.size]||{label:String(a.size)}).label)+'</td><td><b>'+a.ok+' / '+a.tot+'</b> ('+Math.round(p*100)+'%)</td><td>'+(p>=PASS?'✓ Mastery':'! Keep going')+(i===0?' · <a href="#final/last">See results</a>':'')+'</td></tr>'}).join('')+'</table></div>';
+  h+='<footer>Scores are saved in this browser only.</footer>';
+  $('#main').innerHTML=h;
+  $('#main').querySelectorAll('[data-fstart]').forEach(b=>b.onclick=()=>finStart(b.dataset.fstart));
+}
+function renderFinQ(focus){
+  const c=finCur();if(!c){renderFinStart();return}
+  const N=c.keys.length,i=c.i,it=QI[c.keys[i]],done=c.keys.filter(k=>c.a[k]!=null).length,last=i===N-1,ord=finOrd(c,it);
+  let h='<div class="finexam"><div class="finbar"><span><b>'+esc(FIN[c.size].label)+'</b> · Question '+(i+1)+' of '+N+'</span><span class="muted">'+done+' of '+N+' answered</span></div><div class="bar" aria-hidden="true"><i style="width:'+Math.round(100*done/N)+'%"></i></div>';
+  h+='<div class="card finq" role="group" aria-labelledby="finqt"><div class="eyebrow">Chapter '+it.ch+' · '+esc(chName(it.ch))+'</div><div class="qt" id="finqt" tabindex="-1">'+esc(it.q)+'</div>'+ord.map((k,j)=>{const o=it.opts.find(x=>x.k===k),sel=c.a[it.key]!=null&&String(c.a[it.key])===String(k);return '<button class="opt'+(sel?' sel':'')+'" data-fk="'+esc(k)+'" aria-pressed="'+sel+'"><b>'+(it.tf?o.l:'ABCDEF'[j])+'</b><span>'+esc(o.t)+'</span></button>'}).join('')+'</div>';
+  h+='<div class="finnav"><button class="btn ghost" data-fmove="'+(i-1)+'"'+(i?'':' disabled')+'>← Back</button>'+(last?'<button class="btn" data-fsubmit>Submit answers</button>':'<button class="btn" data-fmove="'+(i+1)+'">Next →</button>')+'</div>';
+  h+='<div class="findots" role="navigation" aria-label="Jump to a question">'+c.keys.map((k,j)=>'<button class="'+(c.a[k]!=null?'a':'')+(j===i?' cur':'')+'" data-fmove="'+j+'" aria-label="Question '+(j+1)+(c.a[k]!=null?', answered':', not answered')+'"'+(j===i?' aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</div>';
+  h+='<div id="finconf" aria-live="polite">'+finConfHtml(c)+'</div><div class="finfoot">'+(last?'':'<button class="btn ghost sm" data-fsubmit>Submit now ('+done+' of '+N+' answered)</button>')+'<button class="btn ghost sm" data-fquit>Quit this attempt</button><span class="muted fintip">Tip: press '+(it.tf?'T or F':'A–'+'ABCDEF'[ord.length-1])+' to answer, ← → to move.</span></div></div>';
+  $('#main').innerHTML=h;
+  const m=$('#main');
+  m.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>finAnswer(b.dataset.fk));
+  m.querySelectorAll('[data-fmove]').forEach(b=>b.onclick=()=>finMove(+b.dataset.fmove));
+  m.querySelectorAll('[data-fsubmit]').forEach(b=>b.onclick=finTrySubmit);
+  m.querySelectorAll('[data-fquit]').forEach(b=>b.onclick=()=>finShowConf('quit'));
+  if(finConf)finShowConf(finConf);
+  if(focus==='opt'){const s=m.querySelector('.opt.sel');if(s)s.focus({preventScroll:true})}
+  else if(focus==='q'){const q=$('#finqt');if(q)q.focus({preventScroll:true})}
+}
+function resItem(it,ch){
+  const ctx={idx:buildIndex(it.ch),seen:new Set()},right=ch!=null&&String(ch)===String(it.correct);
+  return '<div class="rvq res"><div class="rvsrc">Chapter '+it.ch+' · '+(it.kind==='c'?'quick check':'book review question')+'</div><div class="qt">'+hl(it.q,ctx)+'</div><div class="ansl">'+(right?'<span class="c">✓ '+esc(optText(it,ch))+'</span>':'<span class="y">✗ '+(ch==null?'Not answered':'Your answer: '+esc(optText(it,ch)))+'</span><span class="c">✓ Correct: '+esc(optText(it,it.correct))+'</span>')+'</div>'+(right?'':'<div class="fb">'+whyHtml(it,ch)+'</div>'+lessonChips(it))+'</div>';
+}
+function renderFinRes(a){
+  const keys=a.keys.filter(k=>QI[k]),tot=keys.length,got=k=>a.a[k]!=null&&String(a.a[k])===String(QI[k].correct);
+  const ok=keys.filter(got).length,p=tot?ok/tot:0,miss=keys.filter(k=>!got(k)),right=keys.filter(got),m=misses().length,bar=Math.round(PASS*100)+'%';
+  const v=p>=PASS?['ok','✓','Mastery. You passed.','You cleared the '+bar+' bar. Keep it fresh with a new mix, or try the '+(a.size==='quick'?'full final':'quick mix')+'.']:p>=0.6?['warn','!','Almost there.','Mastery is '+bar+'. Work through your review plan, then take a new mix.']:['bad','✗','Keep studying.','Start with your review plan and re-read the lessons it points to, then take a new mix.'];
+  let h='<div class="hero"><div class="eyebrow">Final assessment · '+esc((FIN[a.size]||{label:''}).label)+' · '+esc(fmtDate(a.t))+'</div><h1>You scored '+ok+' of '+tot+' ('+Math.round(p*100)+'%)</h1><p>'+esc(v[3])+'</p></div>';
+  h+='<div class="capverdict '+v[0]+'"><span class="ic">'+v[1]+'</span><div><b>'+esc(v[2])+'</b> '+(miss.length?'Learn from the '+plural(miss.length,'question','questions')+' you missed below.':'You answered every question correctly.')+'</div></div>';
+  h+='<h2>Score by chapter</h2><div class="chrows">'+CHN.map(n=>{const ks=keys.filter(k=>QI[k].ch===n);if(!ks.length)return '';const o=ks.filter(got).length,r=o/ks.length,good=r>=PASS;return '<div class="chrow"><span class="nm">'+n+' · '+esc(chName(n))+'</span><div class="bar" aria-hidden="true"><i style="width:'+Math.round(r*100)+'%"></i></div><span class="sc">'+o+' / '+ks.length+'</span><span class="st '+(good?'ok':'warn')+'">'+(good?'✓ Strong':'! Review')+'</span></div>'}).join('')+'</div>';
+  h+='<div class="capactions">'+(m?'<a class="btn" href="#review">Open your review plan ('+m+') →</a>':'')+'<button class="btn'+(m?' ghost':'')+'" data-fagain>Take a new mix</button><a class="btn ghost" href="#home">Dashboard</a></div>';
+  if(miss.length)h+='<h2 style="margin-top:28px">What you missed</h2><div class="card finlist">'+miss.map(k=>resItem(QI[k],a.a[k])).join('')+'</div>';
+  if(right.length)h+='<details class="pdata finright"><summary>Show the '+plural(right.length,'question','questions')+' you got right</summary><div class="card finlist">'+right.map(k=>resItem(QI[k],a.a[k])).join('')+'</div></details>';
+  h+='<footer>Answers from this attempt are now your latest answers, in the review plan and in the reading.</footer>';
+  $('#main').innerHTML=h;
+  const ag=$('[data-fagain]');if(ag)ag.onclick=()=>finStart(a.size);
+}
+document.addEventListener('keydown',e=>{
+  if(route!=='final'||e.ctrlKey||e.metaKey||e.altKey||!$('.finexam'))return;
+  const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  const c=finCur();if(!c)return;
+  const it=QI[c.keys[c.i]],ord=finOrd(c,it),k=e.key.toLowerCase();let j=-1;
+  if(it.tf){if(k==='t'||k==='1')j=ord.indexOf('True');else if(k==='f'||k==='2')j=ord.indexOf('False')}
+  else if(/^[a-f]$/.test(k))j=k.charCodeAt(0)-97;else if(/^[1-6]$/.test(k))j=+k-1;
+  if(j>=0&&j<ord.length){e.preventDefault();finAnswer(ord[j]);return}
+  if(e.key==='ArrowRight'){e.preventDefault();finMove(c.i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();finMove(c.i-1)}
+});
 /* ---------- videos ---------- */
 function renderVideos(){
   let h='<div class="eyebrow">Resources</div><h1>Video library</h1><p class="muted">Every video also appears inside the reading, right where its concept is explained. Use “See it in the reading” to jump there. Links open YouTube in a new tab. Titles come from search results, so give any video a quick skim before sharing it widely.</p>';
