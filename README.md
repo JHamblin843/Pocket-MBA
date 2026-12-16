@@ -21,12 +21,14 @@ Edit the files and push to `main`. GitHub Pages redeploys automatically in about
 | `data/ch1.js` … `data/ch7.js` | Chapter content: reading, takeaways, quizzes, examples and video placements |
 | `data/glossary.js` | Glossary terms and definitions |
 | `data/videos.js` | Video links and descriptions |
+| `data/capstone.js` | The capstone case: scenario text, numbers, decisions and the model answer |
 | `assets/` | JH logo and the book's figures |
 
 ## Good to know
 
 - Progress (completed lessons, quiz answers) is saved in each person's browser only.
 - Every lesson has its own link. Use **🔗 Copy link** at the top of a lesson to send a teammate straight to it.
+- The capstone, *The rush plate order* (`#capstone`), puts Chapters 1, 2 and 4 to work on one decision. Its numbers are illustrative, not Nucor data, prices or policy, so have someone in sales or operations sanity-check the model answer before relying on it.
 - Equations render with KaTeX, loaded from cdnjs. Everything else ships with the site.
 - Video titles come from YouTube search results, so skim a video before sharing it widely.
 - The page asks search engines not to index it (`noindex`). Anyone with the link can still open it.
