@@ -761,7 +761,8 @@ function capDrivers(r){
   if(A&&B)L.push('Split: Mill B’s open capacity carries half the order, so Mill A needs only '+A.days+' days of extended shifts.');
   if(A)L.push(d.fix==='fix'?'You changed Mill A’s rolls first. It costs a day of output, and the plate is made in statistical control.':'You ran Mill A while its p-chart is out of control. That adds an expected $60 a ton in rejects and claims ('+money(A.t*P.quality.extra)+' here) and puts about '+tonsTxt(r.exposed)+' of other customers’ plate on the same worn rolls.');
   L.push(d.mode==='rail'?'Rail is the cheapest way to ship, but 40% of loads run one or two days late.':'Truck is fast and reliable, but it costs more than rail: $12 a ton more from Mill A and $42 more from Mill B.');
-  L.push('If nothing slips, your last share arrives Day '+r.latest+'. Critical ratio for Day '+P.need+': '+P.need+' ÷ '+r.latest+' = '+r.cr.toFixed(2)+(r.cr>=1.15?', so you have some slack.':r.cr>=1?': no slack, so any delay makes you late.':': behind schedule before you start.'));
+  const sl=P.need-r.latest;
+  L.push('If nothing slips, your last share arrives Day '+r.latest+'. Critical ratio for Day '+P.need+': '+P.need+' ÷ '+r.latest+' = '+r.cr.toFixed(2)+(sl>1?', so you have '+sl+' days of slack.':sl===1?', so you have one day of slack.':sl===0?': no slack, so any delay makes you late.':': behind schedule before you start.'));
   L.push('Against your Day '+d.promise+' promise, the chance that every ton arrives on time is '+pct0(r.ontime)+(r.ld>.5?', and expected late penalties are '+money(r.ld)+'.':', so you expect no late penalties.'));
   return L;
 }
