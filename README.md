@@ -22,7 +22,7 @@ Edit the files and push to `main`. GitHub Pages redeploys automatically in about
 | `data/glossary.js` | Glossary terms and definitions |
 | `data/videos.js` | Video links and descriptions |
 | `data/capstone.js` | The capstone case: scenario text, numbers, decisions and the model answer |
-| `assets/` | JH logo and the book's figures |
+| `assets/` | JH logo, the book's figures, and the math display styles and fonts in `assets/katex/` (KaTeX, MIT license). Formulas are pre-rendered, so the site needs no outside scripts. |
 
 ## Good to know
 

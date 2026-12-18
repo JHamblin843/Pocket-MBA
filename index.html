@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pocket MBA Academy · Nucor Team Study Guide</title>
 <meta name="claude:search" content="An interactive, Nucor-branded MBA study guide with seven chapters (strategy and operations, management, marketing, business law, economics, international finance, IT). Readers get key takeaways, hover-and-click vocabulary, knowledge checks, equations, diagrams, Nucor business examples and curated video links. Dark and light themes, a searchable glossary and a progress dashboard.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
 :root{--font:Arial,Helvetica,sans-serif;--r:14px;--top:#213B34}
 [data-theme=light]{--bg:#F5F4F0;--surface:#fff;--surface2:#EEF4F1;--line:#D3DED8;--text:#1d2b26;--head:#213B34;--text2:#506861;--accent:#006325;--accent-ink:#fff;--soft:#D9E8E2;--blue:#2c7ba8;--blue-soft:#BFE2F6;--warn:#8a5a00;--warn-soft:#FBEFD0;--bad:#a12a2a;--bad-soft:#F8DEDE;--ok:#006325;--ok-soft:#DDF0E3;--shadow:0 1px 2px rgba(33,59,52,.08),0 4px 14px rgba(33,59,52,.06);--g1:#006325;--g2:#A1CEAD;--g3:#D9E8E2;--bl:#7CC5EB;--wn:#F2C75C;--top:#213B34}
@@ -126,6 +126,114 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums}
 figure{margin:0 0 18px;text-align:center}
 figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
 figcaption{font-size:12px;color:var(--text2);margin-top:4px}
+figure img[data-zoom]{cursor:zoom-in}
+/* curated book tables */
+.tblfig{margin:8px 0 24px;text-align:left}
+.tcap{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px;font-size:15px;line-height:1.35;color:var(--head);font-weight:700}
+.tcap .tlab{background:var(--g1);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;letter-spacing:.04em;white-space:nowrap;align-self:center}
+.tcap .tsubt{color:var(--text2)}
+.tcap .ttl+.tsubt::before{content:"· "}
+.tcap .pgref{margin-left:auto;font-size:12px;font-weight:400;color:var(--text2);white-space:nowrap}
+.tsub{font-size:14px;color:var(--text2);margin:-2px 0 8px}
+.tblfig .tbwrap{margin:0;box-shadow:var(--shadow)}
+.tbwrap:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+table.tx{font-size:14.5px;line-height:1.4}
+table.tx th,table.tx td{padding:8px 12px;vertical-align:middle;border-bottom:1px solid var(--line)}
+table.tx thead th{background:var(--g1);color:#fff;font-size:13px;font-weight:700;border-right:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.3)}
+table.tx thead th:last-child{border-right:0}
+table.tx thead tr:not(:last-child) th[colspan]{background:var(--top)}
+table.tx tbody tr>*{background:var(--surface)}
+table.tx tbody tr:nth-child(even)>*{background:var(--surface2)}
+table.tx tbody th{color:var(--head);font-size:14.5px;font-weight:700}
+table.tx tfoot tr>*{background:var(--soft);color:var(--head);font-weight:700;border-top:2px solid var(--g1);border-bottom:0}
+table.tx td{font-variant-numeric:tabular-nums}
+table.tx tbody th[scope=row],table.tx tfoot th[scope=row],table.tx tbody th[scope=rowgroup]{position:sticky;left:0;z-index:3}
+table.tx.rh thead tr:first-child th:first-child{position:sticky;left:0;z-index:4}
+[data-theme=dark] table.tx thead tr:not(:last-child) th[colspan]{background:#173f2c}
+table.tx .a-l{text-align:left}table.tx .a-c{text-align:center}table.tx .a-r{text-align:right}
+table.tx tbody .c-hl,table.tx tfoot .c-hl{background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--accent);font-weight:700;color:var(--head)}
+table.tx .c-err{text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+table.tx .c-err::after{content:"⚠";display:inline-block;margin-left:4px;font-size:.8em;color:var(--bad);text-decoration:none}
+table.tx sub,table.tx sup{font-size:.72em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.15}
+.frac .fn{border-bottom:1px solid currentColor;padding:0 3px}
+.frac .fd{padding:0 3px}
+.tnote{font-size:13px;color:var(--text2);margin:8px 2px 0}
+.tstudy{margin:8px 0 0;background:var(--warn-soft);border-left:4px solid var(--wn);border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.5;color:var(--text);text-align:left}
+.tstudy>b:first-child{color:var(--warn);margin-right:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tstudy ul{margin:4px 0 0;padding-left:18px}.tstudy li{margin:2px 0}
+.tbl-dense table.tx{font-size:13.5px}
+.tbl-dense table.tx th,.tbl-dense table.tx td{padding:6px 9px}
+.tbl-kv .tbwrap{display:inline-block;max-width:100%}
+.tbl-kv table.tx{width:auto;min-width:min(100%,420px)}
+.tbl-text table.tx th,.tbl-text table.tx td{vertical-align:top;line-height:1.45}
+.tbl-text table.tx{font-size:14px}
+.tbl-text table.tx tbody th[scope=row],.tbl-text table.tx.rh thead th,.tbl-bars table.tx.rh thead th{position:static}
+.tbl-compare table.tx td{width:50%;vertical-align:top}
+.tbl-compare table.tx td+td{border-left:3px solid var(--g2)}
+.tbl-split3 table.tx td:nth-child(4),.tbl-split3 table.tx th:nth-child(4){border-left:3px solid var(--g1)}
+.tbl-matrix table.tx tbody td:first-child{font-weight:700;color:var(--head)}
+table.tx tr.r-first>*{border-top:2px solid var(--g2)}
+table.tx tr.r-fxg1>*,table.tx tr.r-bg1>*{background:var(--surface2)}
+table.tx tr.r-fxg0>*,table.tx tr.r-bg0>*,table.tx tr.r-bg2>*{background:var(--surface)}
+table.tx tbody .c-grp{background:var(--soft);color:var(--head);font-weight:700}
+table.tx tr.r-sect>*{background:var(--soft);color:var(--head);font-weight:700}
+/* MRP: deadline and start chips on a week grid, lead time as a band */
+.tbl-mrp table.tx td{padding:7px 3px;min-width:48px;text-align:center}
+.tbl-mrp tbody tr:nth-child(4n+1)>*,.tbl-mrp tbody tr:nth-child(4n+2)>*{background:var(--surface2)}
+.tbl-mrp tbody tr:nth-child(4n+3)>*,.tbl-mrp tbody tr:nth-child(4n)>*{background:var(--surface)}
+.tbl-mrp tbody tr.r-g1>*{border-bottom:0;padding-bottom:3px}
+.tbl-mrp tbody tr.r-g2>*{padding-top:3px}
+.tbl-mrp tbody th.c-mrp-lab{white-space:nowrap;text-align:left}
+.tbl-mrp tbody th.c-mrp-sub{white-space:nowrap;text-align:left;font-weight:400;color:var(--text2);font-size:13px;padding-left:24px}
+.chip{display:inline-block;min-width:46px;padding:3px 8px;border-radius:999px;font-size:13px;font-weight:700;font-style:normal;line-height:1.3;text-align:center;position:relative;z-index:1}
+.c-dl .chip,.chip.dl{background:var(--g1);color:#fff}
+.c-st .chip,.chip.st{background:var(--surface);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.tbl-mrp td.c-st,.tbl-mrp td.c-band{position:relative}
+.tbl-mrp td.c-st.c-run::before,.tbl-mrp td.c-band .band{content:"";position:absolute;top:50%;height:8px;margin-top:-4px;background:var(--g2)}
+.tbl-mrp td.c-st.c-run::before{left:50%;right:0}
+.tbl-mrp td.c-band .band{left:0;right:0;display:block}
+.tbl-mrp td.c-band.c-end .band{right:12px;border-radius:0 6px 6px 0}
+.mrpkey{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 2px 0;font-size:13px;color:var(--text2);align-items:center}
+.mrpkey span{display:inline-flex;align-items:center;gap:6px}
+.mrpkey .chip{min-width:34px;font-size:12px;padding:1px 6px}
+.bandk{display:inline-block;width:34px;height:8px;border-radius:0 6px 6px 0;background:var(--g2)}
+/* BARS rating scale */
+.tbl-bars table.tx th,.tbl-bars table.tx td{vertical-align:middle}
+.tbl-bars table.tx tbody th.c-bars-lab{width:30%;font-weight:400;background:var(--soft);position:static}
+.tbl-bars table.tx tbody th.c-bars-lab b{display:block;color:var(--head);font-size:15px;margin-bottom:2px}
+.tbl-bars .c-bars-desc{width:40%;font-size:14px;line-height:1.45}
+.tbl-bars .c-bars-v{font-weight:700;width:72px}
+.tbl-bars .c-chk{width:56px}
+.box{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid var(--text2);border-radius:4px;font-size:13px;font-weight:700;line-height:1;vertical-align:middle}
+.c-on .box{background:var(--g1);border-color:var(--g1);color:#fff}
+/* marketing mix cards */
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mixc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--g1);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.mixc h5{margin:0 0 6px;font-size:16px;color:var(--head)}
+.mixc ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.45}.mixc li{margin:3px 0}
+.mix1{border-top-color:var(--bl)}.mix2{border-top-color:var(--wn)}.mix3{border-top-color:var(--g2)}
+/* redrawn figures */
+.svgfig{margin:8px 0 24px;text-align:left}
+.svgfig .svgwrap{margin:0}
+.figmeta{font-size:12px;color:var(--text2);margin:6px 2px 0}
+.linklike{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer}
+/* typeset formulas */
+.fx{margin:2px 0 14px;padding:8px 16px;background:var(--surface2);border-left:4px solid var(--g2);border-radius:8px;overflow-x:auto;color:var(--text)}
+.fx .katex-display{margin:6px 0;text-align:left}
+.fx .katex-display>.katex{text-align:left}
+.fx .katex{font-size:1.1em}
+.fx:has(+.fx){margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:2px}
+.fx+.fx{border-top-left-radius:0;border-top-right-radius:0;padding-top:2px}
+.fx .tstudy{margin:6px 0 8px}
+.eqn .katex-display{margin:6px 0}
+/* lightbox */
+.zoom{position:fixed;inset:0;z-index:95;background:rgba(8,16,13,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:56px 16px 20px}
+.zoom[hidden]{display:none}
+.zoom img{width:min(96vw,1100px);height:auto;max-height:82vh;object-fit:contain;background:#fff;border-radius:8px;padding:8px}
+.zoom .zc{color:#eef0ea;font-size:14px;text-align:center;max-width:900px}
+.zoom .zx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff66;background:#ffffff1a;color:#fff;font-size:20px}
+body.zooming{overflow:hidden}
 /* terms */
 .term{border-bottom:2px dotted var(--accent);cursor:help;border-radius:2px}
 .term.k{background:linear-gradient(transparent 55%,#A1CEAD99 55%);border-bottom:2px solid var(--g1);font-weight:700}
@@ -420,7 +528,6 @@ a.chip{text-decoration:none}
 <script src="data/ch5.js"></script><script src="data/ch6.js"></script><script src="data/ch7.js"></script>
 <script src="data/videos.js"></script>
 <script src="data/capstone.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -628,17 +735,16 @@ function go(){
   else{route='home';curCh=null;renderHome()}
   renderSide();document.body.classList.remove('nav-open');
   window.scrollTo(0,0);
-  if(window.katex)typeset();else setTimeout(typeset,800);
+  typeset();
   if(pendingVid&&route==='chapter'){const id=pendingVid;pendingVid=null;setTimeout(()=>jumpVid(id),350)}
   else if(m&&m[2]&&route==='chapter')setTimeout(()=>scrollToSec(m[2]),350);
 }
 window.addEventListener('hashchange',go);
 function typeset(){
   document.querySelectorAll('.eqn[data-latex]:not([data-done])').forEach(el=>{
-    if(!window.katex){el.textContent=el.dataset.latex;return}
+    if(!window.katex){el.textContent=el.dataset.latex;el.dataset.done=1;return}
     try{katex.render(el.dataset.latex,el,{throwOnError:false,displayMode:true});el.dataset.done=1}catch(e){el.textContent=el.dataset.latex}
   });
-  if(!window.katex&&document.querySelector('.eqn[data-latex]:not([data-done])'))setTimeout(typeset,1200);
 }
 /* ---------- home ---------- */
 const flashPool=GL.filter(g=>g.def.length<260);
@@ -667,6 +773,67 @@ function renderHome(){
   $('#nextflash').onclick=()=>{flashI=(flashI+1+Math.floor(Math.random()*20))%flashPool.length;fl()};
 }
 /* ---------- chapter ---------- */
+/* curated book tables: cell markup _{sub} ^{sup} **bold** {frac:a|b} and \n */
+function cellHtml(x){
+  return esc(x==null?'':x)
+    .replace(/\{frac:([^|}]*)\|([^}]*)\}/g,(m,a,c)=>'<span class="frac"><span class="fn">'+a+'</span><span class="fd">'+c+'</span></span>')
+    .replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>')
+    .replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+}
+function tcap(b){
+  if(!b.cap&&!b.title)return '';
+  const m=/^((?:Table|Exhibit|Figure)\s+\d+\.\d+|PLAN\s+\d+)\s*(.*)$/i.exec(b.cap||'');
+  return '<figcaption class="tcap">'+(m?'<span class="tlab">'+esc(m[1])+'</span>'+(m[2]?'<span class="ttl">'+cellHtml(m[2])+'</span>':''):(b.cap?'<span class="ttl">'+cellHtml(b.cap)+'</span>':''))
+    +(b.title?'<span class="tsubt">'+cellHtml(b.title)+'</span>':'')+(b.pg?'<span class="pgref">Book p. '+b.pg+'</span>':'')+'</figcaption>';
+}
+function studyNote(list){
+  if(!list||!list.length)return '';
+  return '<div class="tstudy"><b>Study note</b>'+(list.length>1?'<ul>'+list.map(x=>'<li>'+cellHtml(x)+'</li>').join('')+'</ul>':' '+cellHtml(list[0]))+'</div>';
+}
+function renderTbl(b){
+  const al=b.align||[],cls=b.cls||'',rowh=cls!=='compare'&&al[0]==='l';
+  const cellOf=ce=>typeof ce==='string'?{x:ce}:(ce||{x:''});
+  const part=(rows,head)=>{
+    const occ={};let out='';
+    (rows||[]).forEach((row,r)=>{
+      const cells=Array.isArray(row)?row:row.cells,rc=Array.isArray(row)?'':(row.c||'');
+      let c=0;out+='<tr'+(rc?' class="'+rc.split(/\s+/).map(x=>'r-'+x).join(' ')+'"':'')+'>';
+      cells.forEach((ce,ci)=>{
+        while(occ[r+','+c])c++;
+        const o=cellOf(ce),cs=o.cs||1,rs=o.rs||1,cc=(o.c||'').split(/\s+/).filter(Boolean);
+        for(let dr=0;dr<rs;dr++)for(let dc=0;dc<cs;dc++)occ[(r+dr)+','+(c+dc)]=1;
+        const nx=cellOf(cells[ci+1]).c||'';
+        if(cc.includes('st')&&/\bband\b/.test(nx))cc.push('run');
+        if(cc.includes('band')&&!/\bband\b/.test(nx))cc.push('end');
+        const a=o.a||(head&&cs>1?'c':al[c])||'l';
+        const th=head||(rowh&&c===0&&cs===1);
+        let at=' class="a-'+a+cc.map(x=>' c-'+x).join('')+'"';
+        if(cs>1)at+=' colspan="'+cs+'"';if(rs>1)at+=' rowspan="'+rs+'"';
+        if(head)at+=' scope="'+(cs>1?'colgroup':'col')+'"';else if(th)at+=' scope="'+(rs>1?'rowgroup':'row')+'"';
+        if(cc.includes('err'))at+=' title="As printed in the book: see the study note below"';
+        let inner=cellHtml(o.x);
+        if(cc.includes('dl')||cc.includes('st'))inner='<span class="chip">'+inner+'</span>';
+        else if(cc.includes('band'))inner='<span class="band" aria-hidden="true"></span>';
+        else if(cc.includes('chk'))inner=cc.includes('on')?'<span class="box" role="img" aria-label="Selected rating">✕</span>':'<span class="box" aria-hidden="true"></span>';
+        out+='<'+(th?'th':'td')+at+'>'+inner+'</'+(th?'th':'td')+'>';
+        c+=cs;
+      });
+      out+='</tr>';
+    });
+    return out;
+  };
+  const label=(b.cap||'Table')+(b.title?' — '+b.title:'');
+  let h='<figure class="tblfig'+cls.split(/\s+/).filter(Boolean).map(x=>' tbl-'+x).join('')+'">'+tcap(b);
+  if(b.sub)h+='<div class="tsub">'+cellHtml(b.sub)+'</div>';
+  h+='<div class="tbwrap" tabindex="0" role="region" aria-label="'+esc(label.replace(/[_^]\{([^}]*)\}/g,'$1'))+'"><table class="t tx'+(rowh?' rh':'')+'">';
+  if(b.head)h+='<thead>'+part(b.head,true)+'</thead>';
+  h+='<tbody>'+part(b.rows,false)+'</tbody>';
+  if(b.foot)h+='<tfoot>'+part(b.foot,false)+'</tfoot>';
+  h+='</table></div>';
+  if(cls==='mrp')h+='<div class="mrpkey"><span><i class="chip dl">75</i> Deadline: the quantity needed that week</span><span><i class="chip st">75</i> Start: order released (deadline minus lead time)</span><span><i class="bandk" aria-hidden="true"></i> Lead time</span></div>';
+  (b.notes||[]).forEach(n=>{h+='<div class="tnote">'+cellHtml(n)+'</div>'});
+  return h+studyNote(b.study)+'</figure>';
+}
 function renderBlock(b,ctx){
   switch(b.t){
     case 'p':{
@@ -695,7 +862,12 @@ function renderBlock(b,ctx){
       if(b.discuss)h+='<div class="discuss">💬 '+esc(b.discuss)+'</div>';
       if(b.sources)h+='<div class="srcs">Sources: '+b.sources.map(L).join(' · ')+(b.asof?'. '+esc(b.asof):'')+'</div>';
       return h+'</aside>';}
-    case 'fig':return '<figure><img loading="lazy" src="'+esc(b.src)+'" alt="Figure from the book, page '+b.pg+'" width="'+b.w+'" height="'+b.h+'"><figcaption>Figure from the book (p. '+b.pg+')</figcaption></figure>';
+    case 'fig':return '<figure><img loading="lazy" src="'+esc(b.src)+'" alt="Figure from the book, page '+b.pg+'" width="'+b.w+'" height="'+b.h+'" data-zoom="'+esc(b.src)+'" data-zcap="Figure from the book (p. '+b.pg+')" tabindex="0" role="button" aria-label="Figure from the book, page '+b.pg+'. Open larger"><figcaption>Figure from the book (p. '+b.pg+') · click to enlarge</figcaption></figure>';
+    case 'tbl':return renderTbl(b);
+    case 'mix':return '<figure class="tblfig">'+tcap(b)+'<div class="mix">'+b.groups.map((g,i)=>'<section class="mixc mix'+i+'"><h5>'+esc(g.h)+'</h5><ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>').join('')+'</div></figure>';
+    case 'svgfig':return '<figure class="svgfig">'+tcap(b)+'<div class="svgwrap">'+svgSafe(b.svg)+'</div><div class="figmeta">'+(b.redrawn?'Redrawn from the book'+(b.pg?' (p. '+b.pg+')':'')+' for clarity':'')
+      +(b.src?' · <button type="button" class="linklike" data-zoom="'+esc(b.src)+'" data-zcap="'+esc((b.cap||'Figure')+' — original scan, book p. '+b.pg)+'">View the original scan</button>':'')+'</div>'+studyNote(b.note?[b.note]:null)+'</figure>';
+    case 'fx':return '<div class="fx">'+(b.h||[]).join('')+studyNote(b.note?[b.note]:null)+'</div>';
   }return '';
 }
 function quizCard(opts){ // opts: {title,cls,items:[{key,q,opts:[{k,t}],correct,fb:(chosen)=>html}],pfx}
@@ -753,7 +925,7 @@ function renderChapter(n){
     h+='<section class="sec" id="sec-'+s.id+'" data-sid="'+s.id+'"><div class="sec-h"><span class="sid">'+(s.id.endsWith('.0')?'Start':s.id)+'</span><h2>'+esc(s.id.endsWith('.0')?'Chapter overview & learning objectives':s.title)+'</h2>'+(s.id.endsWith('.0')?'':'<button class="linkbtn" data-link="'+s.id+'" title="Copy a link to this lesson to share with a teammate" aria-label="Copy a link to lesson '+s.id+'">🔗 Copy link</button>')+'</div>';
     if(s.takeaways.length)h+='<div class="stage"><h4>In this lesson you will learn</h4><ul>'+s.takeaways.map(t=>'<li>'+safe(t)+'</li>').join('')+'</ul></div>';
     h+='<div class="read">'+s.blocks.map(b=>renderBlock(b,ctx)).join('')+'</div>';
-    if(s.equations&&s.equations.length)h+='<div class="panel formula"><h4>∑ Formula lab</h4>'+s.equations.map(e=>'<div style="margin-bottom:14px"><b>'+esc(e.name)+'</b><div class="eqn" data-latex="'+esc(e.latex)+'"></div><div class="muted">'+safe(e.explain)+'</div>'+(e.example?'<div style="margin-top:6px"><b>Worked example:</b> '+safe(e.example)+'</div>':'')+'</div>').join('')+'</div>';
+    if(s.equations&&s.equations.length)h+='<div class="panel formula"><h4>∑ Formula lab</h4>'+s.equations.map(e=>'<div style="margin-bottom:14px"><b>'+esc(e.name)+'</b>'+(e.html?'<div class="eqn">'+e.html+'</div>':'<div class="eqn" data-latex="'+esc(e.latex)+'"></div>')+'<div class="muted">'+safe(e.explain)+'</div>'+(e.example?'<div style="margin-top:6px"><b>Worked example:</b> '+safe(e.example)+'</div>':'')+'</div>').join('')+'</div>';
     if(s.visual)h+='<div class="svgwrap"><b>'+esc(s.visual.title)+'</b>'+svgSafe(s.visual.svg)+'<div class="cap">'+safe(s.visual.caption)+'</div></div>';
     (s.tables||[]).forEach(t=>{h+='<div class="panel"><h4 style="color:var(--text2)">'+esc(t.title)+'</h4><div class="tbwrap"><table class="t"><tr>'+t.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+t.rows.map(r=>'<tr>'+r.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'+(t.note?'<div class="cap">'+safe(t.note)+'</div>':'')+'</div>'});
     if(s.nucor)h+='<div class="panel nucor"><h4>⚙ Nucor lens</h4><b>'+esc(s.nucor.title)+'</b><div style="margin-top:4px">'+safe(s.nucor.body)+'</div>'+(s.nucor.illustrative?'<div class="ill">Illustrative example — any numbers are made up for teaching and are not Nucor data.</div>':'')+'</div>';
@@ -775,6 +947,20 @@ function renderChapter(n){
   document.querySelectorAll('.sec').forEach(el=>obs.observe(el));
   typeset();
 }
+function openZoom(src,cap,from){
+  let z=$('#zoom');
+  if(!z){z=document.createElement('div');z.id='zoom';z.className='zoom';z.setAttribute('role','dialog');z.setAttribute('aria-modal','true');z.setAttribute('aria-label','Enlarged figure');
+    z.innerHTML='<button type="button" class="zx" aria-label="Close">✕</button><img alt=""><div class="zc"></div>';document.body.appendChild(z);
+    z.addEventListener('click',e=>{if(e.target===z||e.target.closest('.zx'))closeZoom()});}
+  z._from=from||null;z.querySelector('img').src=src;z.querySelector('img').alt=cap||'Figure';z.querySelector('.zc').textContent=cap||'';
+  z.hidden=false;document.body.classList.add('zooming');z.querySelector('.zx').focus();
+}
+function closeZoom(){const z=$('#zoom');if(!z||z.hidden)return;z.hidden=true;document.body.classList.remove('zooming');if(z._from)z._from.focus()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-zoom]');if(t&&!t.closest('#zoom')){e.preventDefault();openZoom(t.dataset.zoom,t.dataset.zcap,t)}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeZoom();
+  else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('img[data-zoom]')){e.preventDefault();openZoom(e.target.dataset.zoom,e.target.dataset.zcap,e.target)}
+});
 function svgSafe(s){return String(s||'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi,'').replace(/<svg\b/i,'<svg role="img" ')}
 function shortT(t){t=String(t).replace(/\s*[:|\-–—]\s*(Crash Course.*|CPA Exam.*|\(Easiest Explanation\)|Easy & Fun.*)$/i,'');return t.length>52?t.slice(0,50).trim()+'…':t}
 function secTitle(n,sid){const s=CH[n]&&CH[n].sections.find(x=>x.id===sid);return s?s.title:''}
@@ -1197,7 +1383,7 @@ let sidx=null;
 function buildSearch(){
   sidx=[];
   CHN.forEach(n=>CH[n].sections.forEach(s=>{
-    const txt=s.blocks.map(b=>b.x||(b.items?b.items.map(i=>i[2]).join(' '):'')||(b.t==='nuc'?[b.title,b.plain].concat(b.commitments||[]).join(' ').replace(/\*\*/g,''):'')||'').join(' ');
+    const txt=s.blocks.map(b=>b.x||b.s||(b.items?b.items.map(i=>i[2]).join(' '):'')||(b.t==='nuc'?[b.title,b.plain].concat(b.commitments||[]).join(' ').replace(/\*\*/g,''):'')||'').join(' ');
     sidx.push({n,id:s.id,title:s.title,txt});
   }));
 }
