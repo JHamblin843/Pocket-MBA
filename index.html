@@ -205,6 +205,19 @@ table.tx tr.r-sect>*{background:var(--soft);color:var(--head);font-weight:700}
 .tbl-bars .c-bars-desc{width:40%;font-size:14px;line-height:1.45}
 .tbl-bars .c-bars-v{font-weight:700;width:72px}
 .tbl-bars .c-chk{width:56px}
+/* Johnson's rule: the five sequence positions, filled one step at a time */
+.tblfig.tbl-slots{text-align:center;margin:4px 0 18px}
+.tbl-slots .tbwrap{display:inline-block;max-width:100%;box-shadow:none}
+.tbl-slots table.tx{width:auto;background:transparent}
+.tbl-slots table.tx td{width:64px;min-width:44px;height:40px;padding:6px;text-align:center;font-weight:700;font-size:16px;color:var(--head);border:1.5px solid var(--text2)}
+.tbl-slots table.tx tbody tr>*{background:var(--surface)}
+/* a blank form from the book: empty cells to fill in */
+.tbl-form table.tx td{border-left:1px solid var(--line);height:34px}
+.tbl-form table.tx tbody th{font-weight:600}
+/* a one-column list printed as a table */
+.tbl-list .tbwrap{display:inline-block;max-width:100%}
+.tbl-list table.tx{width:auto;min-width:min(100%,420px)}
+.tbl-list table.tx td{padding:7px 16px}
 .box{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:2px solid var(--text2);border-radius:4px;font-size:13px;font-weight:700;line-height:1;vertical-align:middle}
 .c-on .box{background:var(--g1);border-color:var(--g1);color:#fff}
 /* marketing mix cards */
@@ -215,6 +228,7 @@ table.tx tr.r-sect>*{background:var(--soft);color:var(--head);font-weight:700}
 .mix1{border-top-color:var(--bl)}.mix2{border-top-color:var(--wn)}.mix3{border-top-color:var(--g2)}
 /* redrawn figures */
 .svgfig{margin:8px 0 24px;text-align:left}
+.bookfig{margin:8px 0 24px;text-align:left}.bookfig img{display:block;margin:0 auto}
 .svgfig .svgwrap{margin:0}
 .figmeta{font-size:12px;color:var(--text2);margin:6px 2px 0}
 .linklike{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer}
@@ -260,6 +274,8 @@ body.zooming{overflow:hidden}
 .svgwrap text{fill:var(--text);font-family:Arial,sans-serif;font-size:14px}
 .sv-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
 .sv-g1{fill:var(--g1)}.sv-g2{fill:var(--g2)}.sv-g3{fill:var(--g3)}.sv-bl{fill:var(--bl)}.sv-warn{fill:var(--wn)}
+[data-theme=dark] .sv-bl{fill:#336f8f}[data-theme=dark] .sv-warn{fill:#84651a}
+.svgwrap .sv-halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 .svgwrap text.sv-tw,.svgwrap .sv-tw{fill:#fff}
 .svgwrap text.sv-t,.svgwrap .sv-t{fill:var(--text)}
 .svgwrap text.sv-tm,.svgwrap .sv-tm{fill:var(--text2)}
@@ -791,7 +807,7 @@ function studyNote(list){
   return '<div class="tstudy"><b>Study note</b>'+(list.length>1?'<ul>'+list.map(x=>'<li>'+cellHtml(x)+'</li>').join('')+'</ul>':' '+cellHtml(list[0]))+'</div>';
 }
 function renderTbl(b){
-  const al=b.align||[],cls=b.cls||'',rowh=cls!=='compare'&&al[0]==='l';
+  const al=b.align||[],cls=b.cls||'',rowh=!/\b(compare|list)\b/.test(cls)&&al[0]==='l';
   const cellOf=ce=>typeof ce==='string'?{x:ce}:(ce||{x:''});
   const part=(rows,head)=>{
     const occ={};let out='';
@@ -822,7 +838,7 @@ function renderTbl(b){
     });
     return out;
   };
-  const label=(b.cap||'Table')+(b.title?' — '+b.title:'');
+  const label=(b.cap||b.aria||'Table')+(b.title?' — '+b.title:'');
   let h='<figure class="tblfig'+cls.split(/\s+/).filter(Boolean).map(x=>' tbl-'+x).join('')+'">'+tcap(b);
   if(b.sub)h+='<div class="tsub">'+cellHtml(b.sub)+'</div>';
   h+='<div class="tbwrap" tabindex="0" role="region" aria-label="'+esc(label.replace(/[_^]\{([^}]*)\}/g,'$1'))+'"><table class="t tx'+(rowh?' rh':'')+'">';
@@ -862,7 +878,10 @@ function renderBlock(b,ctx){
       if(b.discuss)h+='<div class="discuss">💬 '+esc(b.discuss)+'</div>';
       if(b.sources)h+='<div class="srcs">Sources: '+b.sources.map(L).join(' · ')+(b.asof?'. '+esc(b.asof):'')+'</div>';
       return h+'</aside>';}
-    case 'fig':return '<figure><img loading="lazy" src="'+esc(b.src)+'" alt="Figure from the book, page '+b.pg+'" width="'+b.w+'" height="'+b.h+'" data-zoom="'+esc(b.src)+'" data-zcap="Figure from the book (p. '+b.pg+')" tabindex="0" role="button" aria-label="Figure from the book, page '+b.pg+'. Open larger"><figcaption>Figure from the book (p. '+b.pg+') · click to enlarge</figcaption></figure>';
+    case 'fig':{ // a book image shown as is; width/height include the 6px padding + 1px border so the picture draws at its true size
+      const lab=b.cap||('Figure from the book, page '+b.pg);
+      if(!b.cap)return '<figure><img loading="lazy" src="'+esc(b.src)+'" alt="'+esc(lab)+'" width="'+(b.w+14)+'" height="'+(b.h+14)+'" data-zoom="'+esc(b.src)+'" data-zcap="Figure from the book (p. '+b.pg+')" tabindex="0" role="button" aria-label="'+esc(lab)+'. Open larger"><figcaption>Figure from the book (p. '+b.pg+') · click to enlarge</figcaption></figure>';
+      return '<figure class="bookfig">'+tcap(b)+'<img loading="lazy" src="'+esc(b.src)+'" alt="'+esc(lab)+'" width="'+(b.w+14)+'" height="'+(b.h+14)+'" data-zoom="'+esc(b.src)+'" data-zcap="'+esc(b.cap+' — book p. '+b.pg)+'" tabindex="0" role="button" aria-label="'+esc(lab)+'. Open larger"><div class="figmeta">From the book (p. '+b.pg+') · click to enlarge</div>'+studyNote(b.note?[b.note]:null)+'</figure>';}
     case 'tbl':return renderTbl(b);
     case 'mix':return '<figure class="tblfig">'+tcap(b)+'<div class="mix">'+b.groups.map((g,i)=>'<section class="mixc mix'+i+'"><h5>'+esc(g.h)+'</h5><ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>').join('')+'</div></figure>';
     case 'svgfig':return '<figure class="svgfig">'+tcap(b)+'<div class="svgwrap">'+svgSafe(b.svg)+'</div><div class="figmeta">'+(b.redrawn?'Redrawn from the book'+(b.pg?' (p. '+b.pg+')':'')+' for clarity':'')
