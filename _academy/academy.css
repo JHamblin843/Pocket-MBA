@@ -7,7 +7,8 @@
 .crs-h .nm{flex:1;min-width:0}
 .crs-h .pg{flex:none;font-size:12px;color:var(--text2);font-weight:700}
 .crs-h .chev{flex:none;font-size:12px;color:var(--text2);transition:transform .2s}
-.crs-h[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.crs-h.shut .chev{transform:rotate(-90deg)}
+a.crs-h{text-decoration:none}
 .crs.here .crs-h{border-color:var(--accent)}
 .crs-b{margin:4px 0 8px 8px;padding-left:6px;border-left:2px solid var(--line)}
 .crs-b[hidden]{display:none}

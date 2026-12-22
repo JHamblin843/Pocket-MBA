@@ -2,7 +2,7 @@
 
 **One page, two study guides:** https://jhamblin843.github.io/Pocket-MBA/
 
-The left ribbon holds both courses. Click **BA101** or **BA201** to open everything in that course (its dashboard, chapters, review plan, final assessment, capstone, glossary and videos) or to fold it away. When you move from one course to the other, the one you left folds automatically; you can open both at once whenever you like.
+The left ribbon holds both courses. Click **BA101** or **BA201** to go to that course: everything in it (its dashboard, chapters, review plan, final assessment, capstone, glossary and videos) opens underneath, and the other course folds away. Click the course you're in to minimize its list, or to show it again.
 
 Both courses are built the same way: chapters with key takeaways, hover-and-click vocabulary, knowledge checks, diagrams, Nucor examples and YouTube videos placed right where each concept is explained, plus a review plan, a final assessment and a capstone case. Dark and light themes.
 
