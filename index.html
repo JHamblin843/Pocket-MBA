@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pocket MBA Academy · Nucor Team Study Guide</title>
+<title>BA201 · Pocket MBA · Nucor Team Study Guide</title>
 <meta name="claude:search" content="An interactive, Nucor-branded MBA study guide with seven chapters (strategy and operations, management, marketing, business law, economics, international finance, IT). Readers get key takeaways, hover-and-click vocabulary, knowledge checks, equations, diagrams, Nucor business examples and curated video links. Dark and light themes, a searchable glossary and a progress dashboard.">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
@@ -527,7 +527,7 @@ a.chip{text-decoration:none}
   <button class="burger" id="burger" aria-label="Open menu">☰</button>
   <a class="brand" href="#home" aria-label="Home">
     <img class="logo" src="assets/jh-logo.jpg" alt="JH logo">
-    <span><b>POCKET MBA ACADEMY</b><small>Nucor team study guide</small></span>
+    <span><b>BA201 · POCKET MBA</b><small>Nucor team study guide</small></span>
   </a>
   <img class="nlogo" src="assets/nucor-logo-white.svg" alt="Nucor" onerror="this.remove()">
   <div class="search"><input id="q" type="search" placeholder="Search terms, topics, text…" autocomplete="off" aria-label="Search"><div class="sres" id="sres"></div></div>
@@ -778,6 +778,7 @@ function renderHome(){
   h+='<h2'+(early?' style="margin-top:32px"':'')+'>Chapters</h2><div class="grid g3">'+CHN.map(n=>{const c=CH[n],p=chProgress(n);return '<a class="card chcard" href="#chapter-'+n+'"><div class="num">'+String(n).padStart(2,'0')+'</div><h3 style="margin:0">'+esc(c.title)+'</h3><div class="muted" style="font-size:14px">'+esc(c.tagline||'')+'</div><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="muted" style="font-size:12px">'+p.d+' of '+p.t+' lessons · '+c.sections.reduce((a,s)=>a+s.check.length+s.quizzes.reduce((x,y)=>x+y.questions.length,0),0)+' knowledge checks</div></a>'}).join('')+'</div>';
   if(!early)h+=chk(true);
   if(CAP)h+='<h2 style="margin-top:32px">Capstone</h2><div class="grid g2">'+capCard()+'</div>';
+  h+='<h2 style="margin-top:32px">Also in the academy</h2><div class="grid g2"><a class="card capcard" href="https://jhamblin843.github.io/Pocket-MBA/ba101/"><div class="eyebrow">BA101 · Business Acumen</div><h3>📘 How Nucor makes money</h3><div class="muted">The entry-level course for supervisors and managers: profit math, the value of time, the monthly OA, spending wisely, order to cash, the financial statements and returns. New to these? Start there first.</div><div class="capstat">9 chapters · quick checks, review plan, final test and a capstone</div><span class="btn sm">Open BA101 →</span></a></div>';
   h+='<h2 style="margin-top:32px">Vocabulary flashcard</h2><div class="card flash" id="flash" tabindex="0" role="button" aria-label="Flip flashcard"></div><div style="margin-top:8px"><button class="btn ghost sm" id="nextflash">Next card →</button></div>';
   h+='<h2 style="margin-top:32px">How to use this guide</h2><div class="grid g2">'+[['1 · Set the stage','Read the takeaways at the top of each lesson so you know what to look for.'],['2 · Read with the glossary','Hover (or tap) any highlighted term for its definition. Bold green terms are the crucial ones.'],['3 · Test yourself','Knowledge checks sit inside every lesson, plus the textbook’s own review questions. Anything you miss lands in your review plan.'],['4 · Watch and connect','Click the red ▶ video cards inside the reading when a concept needs another angle, and look for the green “Nucor lens” boxes.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
   h+='<footer>Source: <i>Pocket MBA</i> (pp. 1–300 as supplied). Reading text, tables, figures, glossary definitions and review questions are reproduced from the supplied book; takeaways, Nucor lens examples, quick checks, equations and diagrams are added study aids. Illustrative numbers are not Nucor data. Your progress is saved in this browser only.</footer>';
