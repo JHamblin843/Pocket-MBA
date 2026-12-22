@@ -1,5 +1,5 @@
 /* Nucor Team Academy: the courses on this page, and the words that differ between them.
-   Each course's content is loaded first into window.MBA101 / window.MBA201 (see make_academy.py).
+   Each course's content is loaded first into window.MBA101 / window.MBA201 / window.MBATAG (see make_academy.py).
    "store" is the browser key that course has always saved progress under, so nobody loses progress. */
 (function(){
   const ch201=(window.MBA201&&window.MBA201.ch)||{};
@@ -27,6 +27,16 @@
                ['3 · Test yourself','Knowledge checks sit inside every lesson, plus the textbook’s own review questions. Anything you miss lands in your review plan.'],
                ['4 · Watch and connect','Click the red ▶ video cards inside the reading when a concept needs another angle, and look for the green “Nucor lens” boxes.']],
         reviewHint:'Answer the quick checks and book review questions as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
-        finSrc:'Questions come from the lessons’ quick checks and the book’s own review questions, mixed across all seven chapters.'}}
+        finSrc:'Questions come from the lessons’ quick checks and the book’s own review questions, mixed across all seven chapters.'}},
+    'tag':{id:'tag',code:'BA-TAG',name:'30-Day Program',icon:'🗓️',store:'nucor-ba-tag-v1',data:window.MBATAG||{},
+      tag:'The Aldridge Group curriculum · 31 days in 8 areas',
+      blurb:'One short lesson a day: finance, economics, operations, statistics, commercial, business law and M&A, each with a scenario, a quiz, videos and a Nucor lens.',
+      text:{start:'Start Day 1',beyond:'goes beyond the program',
+        howto:[['1 · One day at a time','Each lesson is one day of the program: a short reading, a scenario challenge and a quiz. Bonus Day 31 sits at the end of Finance & Accounting.'],
+               ['2 · Read with the glossary','Hover (or tap) any highlighted term for its definition. Bold green terms are the crucial ones.'],
+               ['3 · Scenario first, then the quiz','The first question of each day is its scenario. Anything you miss lands in your review plan.'],
+               ['4 · Watch and connect','Click the red ▶ video cards when a concept needs another angle, read the green Nucor box, and follow the links to the matching BA101 and BA201 lessons.']],
+        reviewHint:'Answer each day’s scenario and quiz as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
+        finSrc:'Questions come from the days’ scenarios and quizzes, mixed across all eight areas.'}}
   };
 })();

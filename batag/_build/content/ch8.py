@@ -1,0 +1,61 @@
+# Chapter 8: Capstone Review (Day 30)
+# Lesson text, scenario and quiz: The Aldridge Group's Business Acumen 30-Day Program, transcribed word for word.
+# Takeaways, vocabulary, answers and explanations, the diagram, the checklist table, Nucor note and academy links were added.
+SRC = "The Aldridge Group, Business Acumen 30-Day Program: "
+CH = {
+ "n": 8,
+ "title": "Capstone Review",
+ "tagline": "Connecting the disciplines.",
+ "why": ("Real problems don't arrive labeled by department. Day 30 pulls the seven domains together into one habit: look at any situation "
+         "through every lens before deciding, and its quiz takes one question from each domain."),
+ "takeaways": [
+  {"title": "One story, many angles", "text": "A single downtime event is an operations, finance, data and legal problem at the same time."},
+  {"title": "Run the checklist", "text": "Ask about financial impact, economics, operational cause, what the data shows, the commercial angle and legal risk."},
+  {"title": "Decide together", "text": "Bring the functions into one conversation instead of letting each analyze the problem alone."},
+ ],
+ "keyTerms": ["BUSINESS ACUMEN"],
+ "sections": [
+  {"id": "8.1", "title": "Day 30 · Capstone: Connecting the Seven Domains",
+   "takeaways": ["How the seven domains fit together as one story",
+                 "The six-question checklist to run on any situation",
+                 "A final check: one question from each domain"],
+   "blocks": [
+    {"t": "p", "x": "Over the past 29 days you've moved through seven interconnected domains: Finance & Accounting (how a business's health gets recorded), Economics (the broader forces shaping demand, cost of capital, and pricing), Operations (how value actually gets produced and moved), Statistics & Analytics (how to read the data these domains generate without being misled), Commercial (how value gets priced, sold, and retained), Business Law (the rules and risks framing every decision), and Mergers & Acquisitions (how businesses combine or grow through acquisition)."},
+    {"t": "p", "x": "These domains aren't actually separate in practice — they're one continuous story viewed from different angles. A downtime event is an operations problem (bottleneck theory, Day 10), a finance problem (fixed cost absorbed over fewer units, Day 4), a data problem (was it random variation or a real signal, Day 15), and potentially a legal problem (was it a reportable safety or environmental event, Days 24-25) — all at once."},
+    {"t": "svg", "id": "hub"},
+    {"t": "p", "x": "The strongest business acumen isn't memorizing each domain in isolation — it's the habit of asking, for any situation: what's the financial impact, what's driving the underlying economics, what's the operational cause, what does the data actually show (versus what it seems to show), what's the commercial angle, and what are the legal/regulatory considerations? Running that mental checklist, even briefly, catches a lot of the reasoning errors this curriculum specifically called out along the way."},
+    {"t": "tbl", "cap": "The Day 30 checklist, and where each question is taught", "head": [["Lens", "Ask", "Where it's taught"]], "align": ["l", "l", "l"], "cls": "list",
+     "rows": [["Finance", "What's the financial impact?", "Days 1–5 and 31 (lessons 1.1–1.6)"],
+              ["Economics", "What's driving the underlying economics?", "Days 6–9 (lessons 2.1–2.4)"],
+              ["Operations", "What's the operational cause?", "Days 10–13 (lessons 3.1–3.4)"],
+              ["Statistics", "What does the data actually show, versus what it seems to show?", "Days 14–17 (lessons 4.1–4.4)"],
+              ["Commercial", "What's the commercial angle?", "Days 18–21 (lessons 5.1–5.4)"],
+              ["Law", "What are the legal and regulatory considerations?", "Days 22–25 (lessons 6.1–6.4)"]],
+     "notes": ["Mergers & Acquisitions (Days 26–29) runs all six questions on a whole company at once."]},
+    {"t": "p", "x": "Today's quiz pulls one question from each of the seven domains — a final check that the connections, not just the isolated facts, have landed."},
+    {"t": "vid", "id": "t8-acumen"},
+    {"t": "see", "items": [["101", 0, "0.1"], ["101", 3, "3.4"]]},
+   ],
+   "nucor": {"title": "The checklist in practice", "body": "BA101's capstone, Run the mill for a month, puts this checklist to work: a caster delay, a capital request, a scrap buy and a credit call, scored in DC, ROA and DSO, with safety coming before the math. It's a good next step after Day 30."},
+   "src": [SRC + "Day 30"],
+   "check": [
+    {"q": "Scenario: A cross-functional review of a recent plant disruption is being planned, pulling together finance, operations, legal, and commercial perspectives in one meeting. What's the most valuable framing for that meeting, based on the past 30 days?",
+     "opts": ["Walk through the disruption's impact across all relevant domains together (financial cost, operational root cause, data/statistical significance, legal/regulatory exposure, and commercial/customer impact) rather than letting each function analyze it in isolation", "Let the finance team handle the meeting alone since cost is the most important consideration", "Skip the meeting since these are separate departmental issues that don't need to be discussed together"], "answer": 0,
+     "why": "The disruption is one event with several sides. Walking through them together lets each function see how its piece affects the others, the habit Day 30 is about."},
+    {"q": "(Finance) A truncated y-axis on a financial chart primarily risks:", "opts": ["Changing the underlying data", "Making a small change look visually larger than it is", "Reversing the trend direction", "Hiding the chart's title"], "answer": 1,
+     "why": "Day 5: starting the axis above zero stretches small differences, so a small change looks big. The data itself doesn't change."},
+    {"q": "(Economics) Rising interest rates generally make a capital project's expected return:", "opts": ["Higher", "Lower, due to a higher cost of capital", "Unaffected", "Irrelevant to the decision"], "answer": 1,
+     "why": "Day 8: higher rates raise the cost of capital. Strictly, the project's own cash flows don't change; what rises is the bar it must clear, so its return after financing costs, and its value today, fall."},
+    {"q": "(Operations) Total line throughput is capped by:", "opts": ["The fastest process step", "The slowest, most constrained step (the bottleneck)", "The first step in sequence", "The newest equipment on the line"], "answer": 1,
+     "why": "Day 10: the bottleneck sets the pace for the whole line."},
+    {"q": "(Statistics) A strong correlation between two variables:", "opts": ["Proves that one causes the other", "Is a signal worth investigating, but doesn't by itself prove causation", "Means the data must be fabricated", "Only applies to financial data"], "answer": 1,
+     "why": "Day 15: correlation is a lead worth checking, not proof. A third factor or plain coincidence can produce it."},
+    {"q": "(Commercial) Value-based pricing sets price primarily based on:", "opts": ["Matching competitors exactly", "What the customer is willing to pay given the value delivered", "Cost plus a fixed margin only", "Random testing"], "answer": 1,
+     "why": "Day 20: value-based pricing starts from what the customer gains, not from cost or the competitor's price."},
+    {"q": "(Business Law) A workers' compensation system is best described as:", "opts": ["Fault-based, requiring proof of employer negligence", "No-fault, providing medical costs and wage replacement regardless of fault", "Optional in all states", "Only applicable to office workers"], "answer": 1,
+     "why": "Day 24: it's a no-fault system, with benefits regardless of who was at fault."},
+    {"q": "(M&A) A control premium in an acquisition reflects:", "opts": ["A discount for a minority stake", "The extra value paid to gain control of a company's strategy and cash flows", "A regulatory penalty", "The cost of due diligence alone"], "answer": 1,
+     "why": "Day 27: the premium pays for the right to run the company and its cash flows."},
+   ]},
+ ],
+}

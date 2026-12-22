@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nucor Team Academy · BA101 and BA201 study guides</title>
-<meta name="claude:search" content="Nucor Team Academy: two interactive study guides on one page. BA101 Business Acumen teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, marketing, law, economics, finance and IT. Each has lessons, vocabulary, quick checks, videos, a review plan, a final assessment and a capstone.">
+<title>Nucor Team Academy · BA101, BA201 and BA-TAG study guides</title>
+<meta name="claude:search" content="Nucor Team Academy: three interactive study guides on one page. BA101 Business Acumen teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, marketing, law, economics, finance and IT; BA-TAG is The Aldridge Group's 30-day business acumen program. Each has lessons, vocabulary, quick checks, videos, a review plan and a final assessment.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
@@ -634,6 +634,7 @@ table.ordt td.best{background:var(--ok-soft)!important;font-weight:700}
 .tchk input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .tchk .muted{font-size:12.5px;margin-top:4px}
 @media(max-width:560px){.obar{grid-template-columns:70px 1fr;}.obar b{grid-column:1/-1;text-align:left}}
+.seealso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.seealso .sa-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-right:4px}.seealso a{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.35}.seealso a b{color:var(--accent)}.seealso a:hover,.seealso a:focus-visible{border-color:var(--accent)}
 /* BA201 capstone: the p-chart */
 .pchart{position:relative;margin:10px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 8px 4px}
 [data-theme=light] .pchart{--pc-ser:#2c7ba8;--pc-out:#a12a2a}
@@ -679,9 +680,9 @@ a.crs-h{text-decoration:none}
   <button class="burger" id="burger" aria-label="Open menu">☰</button>
   <a class="brand" href="#academy" aria-label="Academy home">
     <img class="logo" src="assets/jh-logo.jpg" alt="JH logo">
-    <span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 study guides</small></span>
+    <span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG study guides</small></span>
   </a>
-  <div class="search"><input id="q" type="search" placeholder="Search both courses…" autocomplete="off" aria-label="Search"><div class="sres" id="sres"></div></div>
+  <div class="search"><input id="q" type="search" placeholder="Search all courses…" autocomplete="off" aria-label="Search"><div class="sres" id="sres"></div></div>
   <button class="iconbtn" id="theme" aria-label="Toggle theme"><i id="ticon">☾</i><span id="tlabel">Dark</span></button>
 </header>
 <div class="shell">
@@ -699,9 +700,12 @@ a.crs-h{text-decoration:none}
 <!-- BA101 Business Acumen content (ba101/data/) -->
 <script src="ba101/data/course.js"></script><script src="ba101/data/glossary.js"></script><script src="ba101/data/ch0.js"></script><script src="ba101/data/ch1.js"></script><script src="ba101/data/ch2.js"></script><script src="ba101/data/ch3.js"></script><script src="ba101/data/ch4.js"></script><script src="ba101/data/ch5.js"></script><script src="ba101/data/ch6.js"></script><script src="ba101/data/ch7.js"></script><script src="ba101/data/ch8.js"></script><script src="ba101/data/capstone.js"></script><script src="ba101/data/videos.js"></script>
 <script>window.MBA101=window.MBA;window.MBA={};</script>
+<!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->
+<script src="batag/data/course.js"></script><script src="batag/data/glossary.js"></script><script src="batag/data/ch1.js"></script><script src="batag/data/ch2.js"></script><script src="batag/data/ch3.js"></script><script src="batag/data/ch4.js"></script><script src="batag/data/ch5.js"></script><script src="batag/data/ch6.js"></script><script src="batag/data/ch7.js"></script><script src="batag/data/ch8.js"></script><script src="batag/data/videos.js"></script>
+<script>window.MBATAG=window.MBA;window.MBA={};</script>
 <script>
 /* Nucor Team Academy: the courses on this page, and the words that differ between them.
-   Each course's content is loaded first into window.MBA101 / window.MBA201 (see make_academy.py).
+   Each course's content is loaded first into window.MBA101 / window.MBA201 / window.MBATAG (see make_academy.py).
    "store" is the browser key that course has always saved progress under, so nobody loses progress. */
 (function(){
   const ch201=(window.MBA201&&window.MBA201.ch)||{};
@@ -729,7 +733,17 @@ a.crs-h{text-decoration:none}
                ['3 · Test yourself','Knowledge checks sit inside every lesson, plus the textbook’s own review questions. Anything you miss lands in your review plan.'],
                ['4 · Watch and connect','Click the red ▶ video cards inside the reading when a concept needs another angle, and look for the green “Nucor lens” boxes.']],
         reviewHint:'Answer the quick checks and book review questions as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
-        finSrc:'Questions come from the lessons’ quick checks and the book’s own review questions, mixed across all seven chapters.'}}
+        finSrc:'Questions come from the lessons’ quick checks and the book’s own review questions, mixed across all seven chapters.'}},
+    'tag':{id:'tag',code:'BA-TAG',name:'30-Day Program',icon:'🗓️',store:'nucor-ba-tag-v1',data:window.MBATAG||{},
+      tag:'The Aldridge Group curriculum · 31 days in 8 areas',
+      blurb:'One short lesson a day: finance, economics, operations, statistics, commercial, business law and M&A, each with a scenario, a quiz, videos and a Nucor lens.',
+      text:{start:'Start Day 1',beyond:'goes beyond the program',
+        howto:[['1 · One day at a time','Each lesson is one day of the program: a short reading, a scenario challenge and a quiz. Bonus Day 31 sits at the end of Finance & Accounting.'],
+               ['2 · Read with the glossary','Hover (or tap) any highlighted term for its definition. Bold green terms are the crucial ones.'],
+               ['3 · Scenario first, then the quiz','The first question of each day is its scenario. Anything you miss lands in your review plan.'],
+               ['4 · Watch and connect','Click the red ▶ video cards when a concept needs another angle, read the green Nucor box, and follow the links to the matching BA101 and BA201 lessons.']],
+        reviewHint:'Answer each day’s scenario and quiz as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
+        finSrc:'Questions come from the days’ scenarios and quizzes, mixed across all eight areas.'}}
   };
 })();
 </script>
@@ -749,7 +763,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // academy-wide settings: the theme, and which course groups are open in the left ribbon
 const AKEY='nucor-academy-v1';let A={theme:null,open:{}};
 try{const r=localStorage.getItem(AKEY);if(r)A=Object.assign(A,JSON.parse(r))}catch(e){}
-if(!A.theme)for(const k of ['nucor-pocket-mba-v1','nucor-ba101-v1']){try{const t=JSON.parse(localStorage.getItem(k)||'{}').theme;if(t){A.theme=t;break}}catch(e){}}
+if(!A.theme)for(const k of ['nucor-pocket-mba-v1','nucor-ba101-v1','nucor-ba-tag-v1']){try{const t=JSON.parse(localStorage.getItem(k)||'{}').theme;if(t){A.theme=t;break}}catch(e){}}
 const saveA=()=>{try{localStorage.setItem(AKEY,JSON.stringify(A))}catch(e){}};
 /* ---------- theme ---------- */
 function applyTheme(){
@@ -923,7 +937,7 @@ function courseNav(here){ // one course's ribbon group: highlights only for the 
 }
 function coursePct(){const t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0);return t?Math.round(100*d/t):0}
 // links inside a course group carry that course
-const hrefIn=(html,id)=>html.replace(/href="#(?!\d{3}\/)([^"]+)"/g,(m,p)=>'href="#'+id+'/'+p+'"');
+const hrefIn=(html,id)=>html.replace(/href="#(?![a-z0-9]{3}\/)([^"]+)"/g,(m,p)=>'href="#'+id+'/'+p+'"');
 function renderSide(){
   let h='<a class="nav-a'+(route==='academy'?' on':'')+'" href="#academy"><span class="n" style="background:var(--accent);color:var(--accent-ink)">⌂</span>Academy home</a>';
   CIDS.forEach(id=>{
@@ -980,7 +994,7 @@ let route='home',glFilter='';
 // #101/chapter-3/3.2 or #201/glossary. A link without a course belongs to the course on screen,
 // and older Pocket MBA links (from before BA101 joined the page) open BA201.
 function parseHash(){
-  const h=(location.hash||'').replace(/^#/,''),m=h.match(/^(\d{3})(?:\/(.*))?$/);
+  const h=(location.hash||'').replace(/^#/,''),m=h.match(/^([a-z0-9]{3})(?:\/(.*))?$/);
   if(m&&COURSES[m[1]])return {c:m[1],r:m[2]||'home'};
   if(!h||h==='academy')return {c:null,r:'academy'};
   return {c:CUR||'201',r:h};
@@ -988,7 +1002,7 @@ function parseHash(){
 function go(){
   const p=parseHash();
   hidePop(true);
-  if(!p.c){leaveCourse();route='academy';curCh=null;document.title='Nucor Team Academy · BA101 and BA201 study guides';renderAcademy();renderSide();
+  if(!p.c){leaveCourse();route='academy';curCh=null;document.title='Nucor Team Academy · BA101, BA201 and BA-TAG study guides';renderAcademy();renderSide();
     document.body.classList.remove('nav-open');window.scrollTo(0,0);return}
   const want='#'+p.c+'/'+p.r;
   if(location.hash!==want&&history.replaceState)history.replaceState(null,'',want);
@@ -1022,7 +1036,7 @@ function typeset(){
 /* ---------- home ---------- */
 /* ---------- academy home: both courses ---------- */
 function renderAcademy(){
-  let h='<div class="hero"><div class="eyebrow">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Two study guides on one page. Start with BA101 to learn how a Nucor division makes money, then go wider with BA201, the Pocket MBA. Each course has its own lessons, quick checks, review plan, final assessment and capstone.</p></div>';
+  let h='<div class="hero"><div class="eyebrow">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';
   h+='<div class="grid acgrid">'+CIDS.map(id=>withCourse(id,()=>{
     const q=qStats(),t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0),pc=t?Math.round(100*d/t):0,last=S.last&&CH[S.last.n]?S.last:null;
     return '<div class="card acard"><div class="eyebrow">'+esc(CFG.code+' · '+CFG.tag)+'</div><h2>'+CFG.icon+' '+esc(CFG.name)+'</h2><p class="muted">'+esc(CFG.blurb)+'</p>'
@@ -1030,8 +1044,8 @@ function renderAcademy(){
       +'<div class="capactions"><a class="btn" href="'+(last?secHash(last.n,last.id):'#'+id+'/chapter-'+CHN[0])+'">'+(last?'▶ Continue: '+esc(last.id)+' '+esc(last.title):'▶ '+esc(CFG.text.start||'Start here'))+'</a>'
       +'<a class="btn ghost" href="#'+id+'/home">Course dashboard</a></div></div>';
   })).join('')+'</div>';
-  h+='<h2 style="margin-top:32px">How the academy works</h2><div class="grid g2">'+[['1 · Pick a course','Click BA101 or BA201 in the left ribbon to go to that course. Click the course you’re in to minimize its list, or to show it again.'],['2 · The same tools in both','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan, a final assessment and a capstone.'],['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
-  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. Your progress is saved in this browser only.</footer>';
+  h+='<h2 style="margin-top:32px">How the academy works</h2><div class="grid g2">'+[['1 · Pick a course','Click a course in the left ribbon to go to it. Click the course you’re in to minimize its list, or to show it again.'],['2 · The same tools in every course','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan and a final assessment. BA101 and BA201 each end with a capstone.'],['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
+  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';
   $('#main').innerHTML=h;
 }
 function renderHome(){
@@ -1049,7 +1063,7 @@ function renderHome(){
     const c=CH[n],p=chProgress(n),dl=deepLessons(n).length;return '<a class="card chcard" href="#chapter-'+n+'"><div class="num">'+num+'</div><h3 style="margin:0">'+esc(c.title)+'</h3><div class="muted" style="font-size:14px">'+esc(c.tagline||'')+'</div><div class="bar"><i style="width:'+p.p+'%"></i></div><div class="muted" style="font-size:12px">'+p.d+' of '+p.t+' lessons'+(dl?' · +'+dl+' go deeper':'')+' · '+QB.filter(it=>it.ch===n&&inMode(it)).length+' knowledge checks</div></a>'}).join('')+'</div>';
   if(!early)h+=chk(true);
   if(CAPM())h+='<h2 style="margin-top:32px">Capstone</h2><div class="grid g2">'+CAPM().card()+'</div>';
-  CIDS.filter(id=>id!==CUR).forEach(id=>{const o=COURSES[id];h+='<h2 style="margin-top:32px">Also in the academy</h2><div class="grid g2"><a class="card capcard" href="#'+id+'/home"><div class="eyebrow">'+esc(o.code+' · '+o.tag)+'</div><h3>'+o.icon+' '+esc(o.name)+'</h3><div class="muted">'+esc(o.blurb)+'</div><span class="btn sm">Open '+esc(o.code)+' →</span></a></div>'});
+  {const oth=CIDS.filter(id=>id!==CUR);if(oth.length)h+='<h2 style="margin-top:32px">Also in the academy</h2><div class="grid g2">'+oth.map(id=>{const o=COURSES[id];return '<a class="card capcard" href="#'+id+'/home"><div class="eyebrow">'+esc(o.code+' · '+o.tag)+'</div><h3>'+o.icon+' '+esc(o.name)+'</h3><div class="muted">'+esc(o.blurb)+'</div><span class="btn sm">Open '+esc(o.code)+' →</span></a>'}).join('')+'</div>'}
   if(CHN.some(n=>deepLessons(n).length))h+='<h2 style="margin-top:32px">Go deeper mode</h2><div class="card deephome"><div><b>'+(S.deep?'On.':'Off.')+'</b> '+(S.deep?'Optional advanced lessons and their questions are showing in each chapter.':'Chapters show the core lessons only. Turn this on to add optional advanced lessons and their questions.')+'</div><button class="btn'+(S.deep?' ghost':'')+'" id="deephome">'+(S.deep?'Turn off go deeper mode':'🔍 Turn on go deeper mode')+'</button></div>';
   h+='<h2 style="margin-top:32px">Vocabulary flashcard</h2><div class="card flash" id="flash" tabindex="0" role="button" aria-label="Flip flashcard"></div><div style="margin-top:8px"><button class="btn ghost sm" id="nextflash">Next card →</button></div>';
   h+='<h2 style="margin-top:32px">How to use this guide</h2><div class="grid g2">'+CFG.text.howto.map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
@@ -1172,8 +1186,12 @@ function renderBlock(b,ctx){
     case 'fx':return '<div class="fx">'+(b.h||[]).join('')+studyNote(b.note?[b.note]:null)+'</div>';
     case 'tool':return '<div class="tool" data-tool="'+esc(b.id)+'" id="tool-'+esc(b.id)+'"><div class="muted">Loading the try-it tool…</div></div>';
     case 'call':return '<div class="call call-'+esc(b.kind||'tip')+'">'+(b.h?'<b>'+hl(b.h,ctx)+'</b> ':'')+hl(b.x,ctx)+'</div>';
+    case 'see':return seeAlso(b);
   }return '';
 }
+/* links from a lesson to the matching lessons in the academy's other courses (the build fills in each title) */
+function seeAlso(b){const it=(b.items||[]).filter(x=>x&&x.c&&x.id);if(!it.length)return '';
+  return '<nav class="seealso" aria-label="Go further in the academy"><span class="sa-h">Go further in the academy</span>'+it.map(x=>'<a href="#'+esc(x.c)+'/chapter-'+x.n+'/'+esc(x.id)+'"><b>'+esc(x.code)+' '+esc(x.id)+'</b> '+esc(x.title||'')+'</a>').join('')+'</nav>'}
 function quizCard(opts){ // opts: {title,cls,items:[{key,q,opts:[{k,t}],correct,fb:(chosen)=>html}],pfx}
   const id='qz'+Math.random().toString(36).slice(2,8);
   let h='<div class="quiz '+(opts.cls||'')+'" id="'+id+'"><h4>'+opts.title+'<span class="score"></span></h4>';

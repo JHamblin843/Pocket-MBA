@@ -48,16 +48,16 @@ def between(a, b):
 # BA101's standalone page sends live visitors here; the academy page itself doesn't need that
 rep_re(r'<script id="ba101-redirect">.*?</script>\n', '', re.S)
 rep('<title>BA101 · Business Acumen · Nucor Leader Study Guide</title>',
-    '<title>Nucor Team Academy · BA101 and BA201 study guides</title>')
+    '<title>Nucor Team Academy · BA101, BA201 and BA-TAG study guides</title>')
 rep_re(r'<meta name="claude:search" content="[^"]*">',
-       '<meta name="claude:search" content="Nucor Team Academy: two interactive study guides on one page. BA101 Business Acumen '
+       '<meta name="claude:search" content="Nucor Team Academy: three interactive study guides on one page. BA101 Business Acumen '
        'teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, '
-       'marketing, law, economics, finance and IT. Each has lessons, vocabulary, quick checks, videos, a review plan, '
-       'a final assessment and a capstone.">')
+       'marketing, law, economics, finance and IT; BA-TAG is The Aldridge Group\'s 30-day business acumen program. Each has lessons, '
+       'vocabulary, quick checks, videos, a review plan and a final assessment.">')
 rep('<a class="brand" href="#home" aria-label="Home">', '<a class="brand" href="#academy" aria-label="Academy home">')
 rep('<span><b>BA101 · BUSINESS ACUMEN</b><small>Supervisor &amp; manager study guide</small></span>',
-    '<span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 study guides</small></span>')
-rep('placeholder="Search terms, topics, text…"', 'placeholder="Search both courses…"')
+    '<span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG study guides</small></span>')
+rep('placeholder="Search terms, topics, text…"', 'placeholder="Search all courses…"')
 
 # ------------------------------------------------------------------ data: both courses, side by side
 tags = list(re.finditer(r'<script src="data/([^"]+\.js)"></script>', src))
@@ -65,6 +65,10 @@ assert len(tags) >= 12, len(tags)
 gap = src[tags[0].start():tags[-1].end()]
 assert re.fullmatch(r'(?:<script src="data/[^"]+\.js"></script>\s*)+', gap), 'unexpected markup between the data scripts'
 ba101_files = [m.group(1) for m in tags]
+TAGD = os.path.join(ROOT, 'batag', 'data')
+tag_ch = sorted((f for f in os.listdir(TAGD) if re.fullmatch(r'ch\d+\.js', f)), key=lambda f: int(f[2:-3]))
+tag_files = [f for f in ['course.js', 'glossary.js'] + tag_ch + ['videos.js'] if os.path.exists(os.path.join(TAGD, f))]
+assert tag_ch and 'course.js' in tag_files, 'BA-TAG data missing: run batag/_build/build.py first'
 block = ('<!-- BA201 Pocket MBA content (data/) -->\n'
          '<script src="data/glossary.js"></script>\n'
          + ''.join(f'<script src="data/ch{n}.js"></script>' for n in range(1, 8)) + '\n'
@@ -73,6 +77,9 @@ block = ('<!-- BA201 Pocket MBA content (data/) -->\n'
          '<!-- BA101 Business Acumen content (ba101/data/) -->\n'
          + ''.join(f'<script src="ba101/data/{f}"></script>' for f in ba101_files) + '\n'
          '<script>window.MBA101=window.MBA;window.MBA={};</script>\n'
+         '<!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->\n'
+         + ''.join(f'<script src="batag/data/{f}"></script>' for f in tag_files) + '\n'
+         '<script>window.MBATAG=window.MBA;window.MBA={};</script>\n'
          '<script>\n' + read('courses.js') + '</script>')
 src = src[:tags[0].start()] + '@@ACADEMY-DATA@@' + src[tags[-1].end():]  # filled in last, so no edit below can touch it
 
@@ -96,7 +103,7 @@ rep("let S={theme:null,done:{},ans:{},last:null,allOcc:false,hl:true,deep:false}
     "// academy-wide settings: the theme, and which course groups are open in the left ribbon\n"
     "const AKEY='nucor-academy-v1';let A={theme:null,open:{}};\n"
     "try{const r=localStorage.getItem(AKEY);if(r)A=Object.assign(A,JSON.parse(r))}catch(e){}\n"
-    "if(!A.theme)for(const k of ['nucor-pocket-mba-v1','nucor-ba101-v1']){try{const t=JSON.parse(localStorage.getItem(k)||'{}').theme;if(t){A.theme=t;break}}catch(e){}}\n"
+    "if(!A.theme)for(const k of ['nucor-pocket-mba-v1','nucor-ba101-v1','nucor-ba-tag-v1']){try{const t=JSON.parse(localStorage.getItem(k)||'{}').theme;if(t){A.theme=t;break}}catch(e){}}\n"
     "const saveA=()=>{try{localStorage.setItem(AKEY,JSON.stringify(A))}catch(e){}};\n")
 rep("let t=S.theme||(", "let t=A.theme||(")
 rep("S.theme=cur==='dark'?'light':'dark';save();applyTheme()", "A.theme=cur==='dark'?'light':'dark';saveA();applyTheme()")
@@ -155,7 +162,7 @@ nav = nav.replace("  $('#side').innerHTML=h;\n", "  return h;\n")
 side_new = nav + (
     "function coursePct(){const t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0);return t?Math.round(100*d/t):0}\n"
     "// links inside a course group carry that course\n"
-    "const hrefIn=(html,id)=>html.replace(/href=\"#(?!\\d{3}\\/)([^\"]+)\"/g,(m,p)=>'href=\"#'+id+'/'+p+'\"');\n"
+    "const hrefIn=(html,id)=>html.replace(/href=\"#(?![a-z0-9]{3}\\/)([^\"]+)\"/g,(m,p)=>'href=\"#'+id+'/'+p+'\"');\n"
     "function renderSide(){\n"
     "  let h='<a class=\"nav-a'+(route==='academy'?' on':'')+'\" href=\"#academy\"><span class=\"n\" style=\"background:var(--accent);color:var(--accent-ink)\">⌂</span>Academy home</a>';\n"
     "  CIDS.forEach(id=>{\n"
@@ -190,7 +197,7 @@ rep("let route='home',glFilter='';\nfunction go(){\n  const h=(location.hash||'#
     "// #101/chapter-3/3.2 or #201/glossary. A link without a course belongs to the course on screen,\n"
     "// and older Pocket MBA links (from before BA101 joined the page) open BA201.\n"
     "function parseHash(){\n"
-    "  const h=(location.hash||'').replace(/^#/,''),m=h.match(/^(\\d{3})(?:\\/(.*))?$/);\n"
+    "  const h=(location.hash||'').replace(/^#/,''),m=h.match(/^([a-z0-9]{3})(?:\\/(.*))?$/);\n"
     "  if(m&&COURSES[m[1]])return {c:m[1],r:m[2]||'home'};\n"
     "  if(!h||h==='academy')return {c:null,r:'academy'};\n"
     "  return {c:CUR||'201',r:h};\n"
@@ -198,7 +205,7 @@ rep("let route='home',glFilter='';\nfunction go(){\n  const h=(location.hash||'#
     "function go(){\n"
     "  const p=parseHash();\n"
     "  hidePop(true);\n"
-    "  if(!p.c){leaveCourse();route='academy';curCh=null;document.title='Nucor Team Academy · BA101 and BA201 study guides';renderAcademy();renderSide();\n"
+    "  if(!p.c){leaveCourse();route='academy';curCh=null;document.title='Nucor Team Academy · BA101, BA201 and BA-TAG study guides';renderAcademy();renderSide();\n"
     "    document.body.classList.remove('nav-open');window.scrollTo(0,0);return}\n"
     "  const want='#'+p.c+'/'+p.r;\n"
     "  if(location.hash!==want&&history.replaceState)history.replaceState(null,'',want);\n"
@@ -220,9 +227,9 @@ rep("(last?'▶ Continue: '+esc(last.id)+' '+esc(last.title):'▶ Start here')",
 rep_re(r"  h\+='<h2 style=\"margin-top:32px\">Capstone</h2><div class=\"grid g2\">'\+\(CAP\?capCard\(\):.*?\n",
        "  if(CAPM())h+='<h2 style=\"margin-top:32px\">Capstone</h2><div class=\"grid g2\">'+CAPM().card()+'</div>';\n")
 rep_re(r"  if\(COURSE\.next\)\{.*?\n",
-       "  CIDS.filter(id=>id!==CUR).forEach(id=>{const o=COURSES[id];h+='<h2 style=\"margin-top:32px\">Also in the academy</h2><div class=\"grid g2\">"
-       "<a class=\"card capcard\" href=\"#'+id+'/home\"><div class=\"eyebrow\">'+esc(o.code+' · '+o.tag)+'</div><h3>'+o.icon+' '+esc(o.name)+'</h3>"
-       "<div class=\"muted\">'+esc(o.blurb)+'</div><span class=\"btn sm\">Open '+esc(o.code)+' →</span></a></div>'});\n")
+       "  {const oth=CIDS.filter(id=>id!==CUR);if(oth.length)h+='<h2 style=\"margin-top:32px\">Also in the academy</h2><div class=\"grid g2\">'+oth.map(id=>{const o=COURSES[id];return "
+       "'<a class=\"card capcard\" href=\"#'+id+'/home\"><div class=\"eyebrow\">'+esc(o.code+' · '+o.tag)+'</div><h3>'+o.icon+' '+esc(o.name)+'</h3>"
+       "<div class=\"muted\">'+esc(o.blurb)+'</div><span class=\"btn sm\">Open '+esc(o.code)+' →</span></a>'}).join('')+'</div>'}\n")
 rep_re(r"  (h\+='<h2 style=\"margin-top:32px\">Go deeper mode</h2>.*?)\n",
        lambda mm: "  if(CHN.some(n=>deepLessons(n).length))" + mm.group(1) + "\n")
 rep("  $('#deephome').onclick=()=>{S.deep=!S.deep;save();renderHome();renderSide()};",
@@ -243,9 +250,9 @@ rep("<li>Questions come from the lessons’ quick checks, mixed across every cha
 rep("function renderHome(){",
     "/* ---------- academy home: both courses ---------- */\n"
     "function renderAcademy(){\n"
-    "  let h='<div class=\"hero\"><div class=\"eyebrow\">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Two study guides on one page. "
-    "Start with BA101 to learn how a Nucor division makes money, then go wider with BA201, the Pocket MBA. Each course has its own lessons, quick checks, "
-    "review plan, final assessment and capstone.</p></div>';\n"
+    "  let h='<div class=\"hero\"><div class=\"eyebrow\">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. "
+    "Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. "
+    "Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';\n"
     "  h+='<div class=\"grid acgrid\">'+CIDS.map(id=>withCourse(id,()=>{\n"
     "    const q=qStats(),t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0),pc=t?Math.round(100*d/t):0,last=S.last&&CH[S.last.n]?S.last:null;\n"
     "    return '<div class=\"card acard\"><div class=\"eyebrow\">'+esc(CFG.code+' · '+CFG.tag)+'</div><h2>'+CFG.icon+' '+esc(CFG.name)+'</h2><p class=\"muted\">'+esc(CFG.blurb)+'</p>'\n"
@@ -253,12 +260,12 @@ rep("function renderHome(){",
     "      +'<div class=\"capactions\"><a class=\"btn\" href=\"'+(last?secHash(last.n,last.id):'#'+id+'/chapter-'+CHN[0])+'\">'+(last?'▶ Continue: '+esc(last.id)+' '+esc(last.title):'▶ '+esc(CFG.text.start||'Start here'))+'</a>'\n"
     "      +'<a class=\"btn ghost\" href=\"#'+id+'/home\">Course dashboard</a></div></div>';\n"
     "  })).join('')+'</div>';\n"
-    "  h+='<h2 style=\"margin-top:32px\">How the academy works</h2><div class=\"grid g2\">'+[['1 · Pick a course','Click BA101 or BA201 in the left ribbon to go to that course. Click the course you’re in to minimize its list, or to show it again.'],"
-    "['2 · The same tools in both','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan, a final assessment and a capstone.'],"
+    "  h+='<h2 style=\"margin-top:32px\">How the academy works</h2><div class=\"grid g2\">'+[['1 · Pick a course','Click a course in the left ribbon to go to it. Click the course you’re in to minimize its list, or to show it again.'],"
+    "['2 · The same tools in every course','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan and a final assessment. BA101 and BA201 each end with a capstone.'],"
     "['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],"
     "['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']]"
     ".map(x=>'<div class=\"card\"><h3>'+x[0]+'</h3><div class=\"muted\">'+x[1]+'</div></div>').join('')+'</div>';\n"
-    "  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. Your progress is saved in this browser only.</footer>';\n"
+    "  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';\n"
     "  $('#main').innerHTML=h;\n"
     "}\n"
     "function renderHome(){")

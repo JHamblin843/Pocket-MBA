@@ -636,6 +636,7 @@ table.ordt td.best{background:var(--ok-soft)!important;font-weight:700}
 .tchk input{width:18px;height:18px;accent-color:var(--accent);margin:0}
 .tchk .muted{font-size:12.5px;margin-top:4px}
 @media(max-width:560px){.obar{grid-template-columns:70px 1fr;}.obar b{grid-column:1/-1;text-align:left}}
+.seealso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.seealso .sa-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-right:4px}.seealso a{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;font-size:13.5px;line-height:1.35}.seealso a b{color:var(--accent)}.seealso a:hover,.seealso a:focus-visible{border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -1025,8 +1026,12 @@ function renderBlock(b,ctx){
     case 'fx':return '<div class="fx">'+(b.h||[]).join('')+studyNote(b.note?[b.note]:null)+'</div>';
     case 'tool':return '<div class="tool" data-tool="'+esc(b.id)+'" id="tool-'+esc(b.id)+'"><div class="muted">Loading the try-it tool…</div></div>';
     case 'call':return '<div class="call call-'+esc(b.kind||'tip')+'">'+(b.h?'<b>'+hl(b.h,ctx)+'</b> ':'')+hl(b.x,ctx)+'</div>';
+    case 'see':return seeAlso(b);
   }return '';
 }
+/* links from a lesson to the matching lessons in the academy's other courses (the build fills in each title) */
+function seeAlso(b){const it=(b.items||[]).filter(x=>x&&x.c&&x.id);if(!it.length)return '';
+  return '<nav class="seealso" aria-label="Go further in the academy"><span class="sa-h">Go further in the academy</span>'+it.map(x=>'<a href="#'+esc(x.c)+'/chapter-'+x.n+'/'+esc(x.id)+'"><b>'+esc(x.code)+' '+esc(x.id)+'</b> '+esc(x.title||'')+'</a>').join('')+'</nav>'}
 function quizCard(opts){ // opts: {title,cls,items:[{key,q,opts:[{k,t}],correct,fb:(chosen)=>html}],pfx}
   const id='qz'+Math.random().toString(36).slice(2,8);
   let h='<div class="quiz '+(opts.cls||'')+'" id="'+id+'"><h4>'+opts.title+'<span class="score"></span></h4>';
