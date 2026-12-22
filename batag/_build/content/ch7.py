@@ -42,6 +42,7 @@ CH = {
     {"t": "vid", "id": "t7-assetstock"},
     {"t": "p", "x": "Synergies — the added value expected from combining two companies beyond what they'd achieve separately — are the core economic justification for most deals. They generally come in two flavors: revenue synergies (cross-selling, expanded market access) and cost synergies (eliminating duplicate functions, purchasing scale, facility consolidation). Cost synergies tend to be more reliably realized than revenue synergies, which is a common source of overoptimistic deal projections."},
     {"t": "vid", "id": "t7-synergy"},
+    {"t": "vid", "id": "t7-revsynergy"},
     {"t": "see", "items": [["101", 1, "1.2"], ["101", 5, "5.2"], ["201", 1, "1.2"]]},
    ],
    "equations": [

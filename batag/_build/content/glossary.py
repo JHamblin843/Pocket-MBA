@@ -134,7 +134,7 @@ G = [
  ("Median", "The middle value when the data is sorted. Extreme values barely move it.", 4, [4], []),
  ("Outlier", "A value far from the rest of the data, such as one extremely long repair.", 4, [4], ["outliers"]),
  ("Standard Deviation", "The typical distance of values from their mean: a measure of spread. Low means consistent; high means it swings.", 4, [4], ["standard deviations"]),
- ("Normal Distribution", "The symmetric bell curve. About 68% of values fall within one standard deviation of the mean and about 95% within two.", 4, [4], []),
+ ("Normal Distribution", "The symmetric bell curve. About 68% of values fall within one standard deviation of the mean and about 95% within two.", 4, [4], ["bell-shaped (normal) distribution"]),
  ("Skewed Distribution", "Data with a long tail on one side. Right-skewed data, common for failure times and costs, has a few rare, very large values.", 4, [4], ["right-skewed"]),
  ("Correlation", "How closely two variables move together, from −1 (perfectly opposite) through 0 (no straight-line relationship) to +1 (perfectly together).", 4, [4], []),
  ("Correlation Coefficient", "The number from −1 to +1 that measures correlation.", 4, [4], []),

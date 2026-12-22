@@ -22,6 +22,7 @@ CH = {
    "blocks": [
     {"t": "p", "x": "Over the past 29 days you've moved through seven interconnected domains: Finance & Accounting (how a business's health gets recorded), Economics (the broader forces shaping demand, cost of capital, and pricing), Operations (how value actually gets produced and moved), Statistics & Analytics (how to read the data these domains generate without being misled), Commercial (how value gets priced, sold, and retained), Business Law (the rules and risks framing every decision), and Mergers & Acquisitions (how businesses combine or grow through acquisition)."},
     {"t": "p", "x": "These domains aren't actually separate in practice — they're one continuous story viewed from different angles. A downtime event is an operations problem (bottleneck theory, Day 10), a finance problem (fixed cost absorbed over fewer units, Day 4), a data problem (was it random variation or a real signal, Day 15), and potentially a legal problem (was it a reportable safety or environmental event, Days 24-25) — all at once."},
+    {"t": "call", "kind": "warn", "h": "Study note:", "x": "Day 15 is about correlation and causation. Telling random variation from a real signal is closest to Day 11's control charts and Day 14's spread, so revisit those too."},
     {"t": "svg", "id": "hub"},
     {"t": "p", "x": "The strongest business acumen isn't memorizing each domain in isolation — it's the habit of asking, for any situation: what's the financial impact, what's driving the underlying economics, what's the operational cause, what does the data actually show (versus what it seems to show), what's the commercial angle, and what are the legal/regulatory considerations? Running that mental checklist, even briefly, catches a lot of the reasoning errors this curriculum specifically called out along the way."},
     {"t": "tbl", "cap": "The Day 30 checklist, and where each question is taught", "head": [["Lens", "Ask", "Where it's taught"]], "align": ["l", "l", "l"], "cls": "list",
@@ -36,7 +37,7 @@ CH = {
     {"t": "vid", "id": "t8-acumen"},
     {"t": "see", "items": [["101", 0, "0.1"], ["101", 3, "3.4"]]},
    ],
-   "nucor": {"title": "The checklist in practice", "body": "BA101's capstone, Run the mill for a month, puts this checklist to work: a caster delay, a capital request, a scrap buy and a credit call, scored in DC, ROA and DSO, with safety coming before the math. It's a good next step after Day 30."},
+   "nucor": {"title": "The checklist in practice", "body": "BA101's capstone, Run the mill for a month, puts this checklist to work: orders to book, a customer's credit terms, a scrap buy, a caster alarm, a spare motor and a capital request, scored in DC, ROA and DSO, with safety coming before the math. It's a good next step after Day 30."},
    "src": [SRC + "Day 30"],
    "check": [
     {"q": "Scenario: A cross-functional review of a recent plant disruption is being planned, pulling together finance, operations, legal, and commercial perspectives in one meeting. What's the most valuable framing for that meeting, based on the past 30 days?",

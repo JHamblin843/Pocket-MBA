@@ -145,7 +145,7 @@ CH = {
      "explain": "Only true when the events really are independent. A shared cause makes both happening together more likely than this.",
      "example": "Illustrative: two pumps that each fail 5% of the time, independently, both fail 0.05 × 0.05 = 0.25% of the time, or 1 in 400. If they share a power supply that causes most failures, the true chance of both failing can be close to 5%."},
    ],
-   "nucor": {"title": "Pricing risk like the capstone", "body": "BA101's capstone prices risk the same way: a 1-in-20 chance of a breakout counts as one-twentieth of its cost. And in maintenance, a run of failures on one machine usually points to a shared cause worth finding, not a streak that's \"due\" to end."},
+   "nucor": {"title": "Pricing risk like the capstone", "body": "BA101's capstone prices risk the same way: a 1-in-20 risk counts as one-twentieth of its cost. And in maintenance, a run of failures on one machine usually points to a shared cause worth finding, not a streak that's \"due\" to end."},
    "src": [SRC + "Day 17"],
    "check": [
     {"q": "Scenario: Two capital project options are on the table. Option A has a 90% chance of a $2M gain and a 10% chance of a $1M loss. Option B has a 60% chance of a $4M gain and a 40% chance of a $3M loss. Which has the higher expected value?",

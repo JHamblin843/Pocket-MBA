@@ -7,8 +7,9 @@ COURSE = {
              "plus original material for statistics and analytics and M&A. Each day pairs a short lesson with a scenario challenge "
              "and a quiz, and a bonus Day 31 covers working capital."),
     "footer": ("BA-TAG: The Aldridge Group's Business Acumen 30-Day Program in the academy's format. Lesson text, scenarios and quizzes "
-               "come from the program; takeaways, vocabulary definitions, answer explanations, formulas, diagrams, videos and links "
-               "to the other courses were added."),
+               "come from the program, word for word; takeaways, vocabulary definitions, answer explanations, study notes, formulas, diagrams, "
+               "Nucor notes, videos and links to the other courses were added. Each question's options are shuffled, because the program "
+               "puts the right answer in the same place almost every time."),
     "chapters": [
         {"n": 1, "badge": "1", "title": "Finance & Accounting", "tagline": "Double entry, the balance sheet, the income statement, cost behavior, charts and cash flow, and working capital. Days 1–5 and bonus Day 31."},
         {"n": 2, "badge": "2", "title": "Economics", "tagline": "Micro and macro, supply and demand, interest rates and credit, and fiscal and monetary policy. Days 6–9."},
