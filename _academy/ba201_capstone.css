@@ -1,0 +1,17 @@
+/* BA201 capstone: the p-chart */
+.pchart{position:relative;margin:10px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 8px 4px}
+[data-theme=light] .pchart{--pc-ser:#2c7ba8;--pc-out:#a12a2a}
+[data-theme=dark] .pchart{--pc-ser:#3fa4e0;--pc-out:#f07070}
+.pchart svg{width:100%;height:auto;display:block;overflow:visible}
+.pchart text{font-size:12px;fill:var(--text2);font-family:var(--font)}
+.pchart .gl{stroke:var(--line);stroke-width:1}
+.pchart .ref{stroke:var(--text2);stroke-width:1.5;stroke-dasharray:6 4}
+.pchart .reflab{fill:var(--text);font-weight:700}
+.pchart .ser{fill:none;stroke:var(--pc-ser);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pchart .pt{fill:var(--pc-ser);stroke:var(--surface);stroke-width:2}
+.pchart .out .pt{fill:var(--pc-out)}
+.pchart .hit{fill:transparent}
+.pchart g.p{cursor:pointer;outline:none}
+.pchart g.p.on .pt,.pchart g.p:focus-visible .pt{stroke:var(--text);stroke-width:2.5}
+.pchart .anno{fill:var(--text);font-weight:700}
+.pchart .anno .ic{fill:var(--pc-out)}

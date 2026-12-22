@@ -2,7 +2,7 @@
 
 An interactive study guide for Nucor supervisors and managers, in the same format as BA201 (Pocket MBA). It is built from Nucor's internal Business Acumen training: BA I–V, the participant's guide, the glossaries and the division decks.
 
-**Live site:** https://jhamblin843.github.io/Pocket-MBA/ba101/ · It sits next to BA201, the Pocket MBA, at https://jhamblin843.github.io/Pocket-MBA/, and each course's dashboard links to the other.
+**Live site:** BA101 is part of the Nucor Team Academy page, next to BA201 (the Pocket MBA): https://jhamblin843.github.io/Pocket-MBA/#101/home. The address https://jhamblin843.github.io/Pocket-MBA/ba101/ sends visitors there, on the same lesson.
 
 **About the content:** it uses internal Nucor training material, including dated division numbers, and is published here with the course owner's approval. The page asks search engines not to index it (`noindex`), but anyone with the link can open it, and the files in this repository are public.
 
@@ -15,7 +15,7 @@ An interactive study guide for Nucor supervisors and managers, in the same forma
 
 ## Open it
 
-- **Online:** https://jhamblin843.github.io/Pocket-MBA/ba101/
+- **Online:** https://jhamblin843.github.io/Pocket-MBA/#101/home, in the academy page with BA201
 - **Single file:** `dist/BA101-pilot.html` opens on its own, offline. Progress is saved in that browser only.
 - **On your computer:** serve this folder (for example `python3 -m http.server`) and open `index.html`.
 
@@ -26,7 +26,8 @@ You need Python 3 and Node.js.
 1. Edit the lesson content in `_build/content/` (`ch0.py` to `ch8.py`, `capstone.py`, `glossary.py`, `videos.py`, `course.py`).
 2. Run `python3 _build/build.py`. It checks every quiz answer, video, tool and key term, then writes `data/*.js`.
 3. Run `python3 _build/bundle.py` to refresh the single-file version in `dist/`.
-4. Commit and push to `main`. GitHub Pages updates the live site in about a minute.
+4. If you changed `index.html` (the engine), rerun `python3 _academy/make_academy.py` from the Pocket-MBA repository root, so the academy page picks up the change.
+5. Commit and push to `main`. GitHub Pages updates the live site in about a minute.
 
 `build.py` typesets formulas with the copy of KaTeX 0.16.9 in `_build/vendor/` (MIT license), so the site loads nothing from outside websites.
 

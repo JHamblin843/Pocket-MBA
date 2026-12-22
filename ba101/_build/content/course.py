@@ -4,7 +4,7 @@ COURSE = {
              "text": ("Seven chapters on business strategy and operations, management, marketing, business law, economics, "
                       "international business and finance, and IT, with the same quick checks, review plan, final test and a capstone."),
              "stat": "7 chapters · the second course in the academy", "btn": "Open BA201 →",
-             "url": "https://jhamblin843.github.io/Pocket-MBA/"},
+             "url": "https://jhamblin843.github.io/Pocket-MBA/#201/home"},
     "eyebrow": "BA101 · Business Acumen · for supervisors and managers",
     "headline": "How Nucor makes money, and how your team moves the needle",
     "lede": ("Profit math, the cost of time, the monthly scorecard, spending, getting paid and returns: "
