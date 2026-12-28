@@ -1,0 +1,131 @@
+/* ---------- IQ Brain Puzzles: the academy's fourth tab (not a course). Puzzles come from iq/puzzles.js ---------- */
+const IQ=(function(){
+  const P=window.IQPUZ;if(!P)return null;
+  const KEY='nucor-iq-v1',L='ABCD',N=P.TESTS,PER=P.PER;
+  let st={tests:{},cur:null};
+  try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const cache={},test=n=>cache[n]||(cache[n]=P.test(n));
+  const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+  const levelName=n=>['','Warm-up','Moderate','Hard'][P.levelOf(n)];
+  const taken=()=>Object.keys(st.tests).length;
+  const pct=()=>Math.round(100*taken()/N);
+  const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+  const note=s=>s===PER?'Perfect score!':s>=12?'Excellent work.':s>=9?'Good work.':s>=6?'Solid start: try the hints on the ones you missed.':'Keep practicing: the hints and the answer key below will help.';
+  function start(n){st.cur={test:n,order:shuffle([...Array(PER).keys()]),perms:Array.from({length:PER},()=>shuffle([0,1,2,3])),ans:{},hints:{},i:0,start:Date.now()};save()}
+  function pickRandom(){
+    const open=[...Array(N).keys()].map(i=>i+1).filter(n=>!st.tests[n]);
+    const last=Object.entries(st.tests).sort((a,b)=>b[1].when-a[1].when).map(e=>+e[0])[0];
+    const pool=open.length?open:[...Array(N).keys()].map(i=>i+1).filter(n=>n!==last);
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+  // one option tile; `mark` adds the answer-key colours
+  const opt=(svg,k,sel,mark)=>'<button type="button" class="iqopt'+(sel?' sel':'')+(mark?' '+mark:'')+'" data-k="'+k+'" aria-pressed="'+(!!sel)+'" aria-label="Option '+L[k]+'">'+svg+'<b>'+L[k]+(mark==='right'?' ✓':mark==='wrong'?' ✗':'')+'</b></button>';
+  const stem=q=>q.stem?'<div class="iqstem iqstem-'+q.type+'">'+q.stem+'</div>':'';
+
+  /* ---------- the ribbon list, the home card ---------- */
+  function nav(rt){
+    rt=rt||'';
+    let h='<a class="nav-a'+(rt==='home'?' on':'')+'" href="#iq/home"><span class="n">🧩</span>All tests</a>'
+      +'<a class="nav-a" href="#iq/random"><span class="n">🎲</span>Random test</a>';
+    if(st.cur)h+='<a class="nav-a'+(rt==='test/'+st.cur.test?' on':'')+'" href="#iq/test/'+st.cur.test+'"><span class="n">▶</span>Resume Test '+st.cur.test+'</a>';
+    h+='<h5>Tests</h5><div class="iqnav">';
+    for(let n=1;n<=N;n++){const t=st.tests[n],on=rt==='test/'+n||rt==='results/'+n;
+      h+='<a href="#iq/'+(t?'results/':'test/')+n+'" class="'+(t?'done':'')+(on?' on':'')+'" title="Test '+n+' · '+levelName(n)+(t?' · best '+t.best+'/'+PER:'')+'">'+n+'</a>'}
+    return h+'</div>';
+  }
+  function card(){
+    const t=taken(),bests=Object.values(st.tests).map(x=>x.best),avg=bests.length?Math.round(100*bests.reduce((a,b)=>a+b,0)/(bests.length*PER)):0;
+    return '<div class="card acard"><div class="eyebrow">IQ · Brain puzzles</div><h2>🧩 IQ Brain Puzzles</h2>'
+      +'<p class="muted">20 tests of 15 visual puzzles: dots in shapes, odd one out, what comes next, grids, analogies and mirror images. A hint on every puzzle, and the answers at the end.</p>'
+      +'<div class="bar"><i style="width:'+pct()+'%"></i></div><div class="muted acstat">'+t+' of '+N+' tests taken'+(t?' · average best score '+avg+'%':'')+'</div>'
+      +'<div class="capactions"><a class="btn" href="#iq/'+(st.cur?'test/'+st.cur.test:'random')+'">'+(st.cur?'▶ Resume Test '+st.cur.test:'🎲 Random test')+'</a><a class="btn ghost" href="#iq/home">All tests</a></div></div>';
+  }
+
+  /* ---------- pages ---------- */
+  function home(){
+    let h='<div class="hero"><div class="eyebrow">IQ Brain Puzzles · '+N+' tests · '+PER+' puzzles each</div><h1>🧩 IQ Brain Puzzles</h1>'
+      +'<p>Visual puzzles in the style of IQ tests. Every puzzle has a hint button, and the answers come at the end of each test. The puzzles and the answer choices are shuffled every time you take a test.</p></div>';
+    h+='<div class="capactions iqacts"><a class="btn" href="#iq/random">🎲 Start a random test</a>'+(st.cur?'<a class="btn ghost" href="#iq/test/'+st.cur.test+'">▶ Resume Test '+st.cur.test+' ('+Object.keys(st.cur.ans).length+' of '+PER+' answered)</a>':'')+'</div>';
+    h+='<h2 style="margin-top:22px">Tests</h2><div class="iqtests">';
+    for(let n=1;n<=N;n++){const t=st.tests[n];
+      h+='<div class="card iqtest"><div class="eyebrow">'+levelName(n)+'</div><h3>Test '+n+'</h3><div class="muted">'+(t?'Best '+t.best+'/'+PER+' · last '+t.last+'/'+PER+' · taken '+t.attempts+'×':'Not taken yet')+'</div>'
+        +'<div class="iqtest-a"><a class="btn sm" href="#iq/test/'+n+'">'+(st.cur&&st.cur.test===n?'Resume':t?'Retake':'Start')+'</a>'+(t?'<a class="btn sm ghost" href="#iq/results/'+n+'">Answers</a>':'')+'</div></div>'}
+    h+='</div><h2 style="margin-top:28px">How it works</h2><div class="grid g2">'
+      +[['15 puzzles a test','Six kinds of puzzle: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests 1–7 are a warm-up, 8–14 are moderate and 15–20 are hard.'],
+        ['A hint on every puzzle','Stuck? Press 💡 Hint. It points you at what to look for without giving the answer away.'],
+        ['Answers at the end','Finish the test to see your score and every puzzle with its answer and a short explanation.'],
+        ['Shuffled every time','Each attempt shuffles the order of the puzzles and of the A–D choices. Your best score for each test is saved in this browser only.']]
+      .map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>'
+      +'<p class="muted iqsmall">These are practice puzzles in the style of IQ tests, made for this academy. They are for fun and practice and don\'t measure your IQ.</p>';
+    $('#main').innerHTML=h;
+  }
+  function runner(n){
+    if(!st.cur||st.cur.test!==n)start(n);
+    const c=st.cur,ps=test(n),i=Math.max(0,Math.min(PER-1,c.i||0)),q=ps[c.order[i]],perm=c.perms[i],sel=c.ans[i],done=Object.keys(c.ans).length;
+    let h='<div class="iqtop"><a href="#iq/home">← All tests</a><b>Test '+n+' · '+levelName(n)+'</b><span class="muted">'+done+' of '+PER+' answered</span></div>';
+    h+='<div class="iqdots" role="group" aria-label="Puzzles">';
+    for(let k=0;k<PER;k++)h+='<button type="button" data-go="'+k+'" class="'+(k===i?'cur ':'')+(c.ans[k]!==undefined?'ans':'')+'" aria-label="Puzzle '+(k+1)+(c.ans[k]!==undefined?', answered':'')+'">'+(k+1)+'</button>';
+    h+='</div><div class="card iqq"><div class="eyebrow">Puzzle '+(i+1)+' of '+PER+' · '+esc(q.title)+'</div><h2>'+esc(q.prompt)+'</h2>'+stem(q)
+      +'<div class="iqopts">'+perm.map((o,k)=>opt(q.options[o],k,sel===k)).join('')+'</div>'
+      +'<div class="iqhint"'+(c.hints[i]?'':' hidden')+'><b>💡 Hint:</b> '+esc(q.hint)+'</div>'
+      +'<div class="iqctl"><button type="button" class="btn ghost sm" data-iq="hint"'+(c.hints[i]?' disabled':'')+'>💡 '+(c.hints[i]?'Hint shown':'Hint')+'</button><span class="grow"></span>'
+      +'<button type="button" class="btn ghost sm" data-iq="prev"'+(i===0?' disabled':'')+'>← Previous</button>'
+      +(i<PER-1?'<button type="button" class="btn sm" data-iq="next">Next →</button>':'<button type="button" class="btn sm" data-iq="finish">Finish and see answers</button>')+'</div></div>'
+      +(i<PER-1?'<div class="iqfin"><button type="button" class="linklike" data-iq="finish">Finish the test now ('+(PER-done)+' unanswered)</button></div>':'');
+    $('#main').innerHTML=h;
+  }
+  function finish(){
+    const c=st.cur;if(!c)return;
+    const n=c.test,ps=test(n),un=PER-Object.keys(c.ans).length;
+    if(un&&!confirm(un+' puzzle'+(un>1?'s are':' is')+' unanswered. Finish anyway and see the answers?'))return;
+    let score=0;for(let i=0;i<PER;i++)if(c.ans[i]!==undefined&&c.perms[i][c.ans[i]]===ps[c.order[i]].answer)score++;
+    const prev=st.tests[n]||{best:0,attempts:0};
+    st.tests[n]={best:Math.max(prev.best,score),last:score,attempts:prev.attempts+1,when:Date.now(),
+      review:{order:c.order,perms:c.perms,ans:c.ans,hints:c.hints,secs:Math.round((Date.now()-c.start)/1000)}};
+    st.cur=null;save();
+    if(location.hash==='#iq/results/'+n)go();else location.hash='#iq/results/'+n;
+  }
+  function results(n){
+    const t=st.tests[n];
+    if(!t){$('#main').innerHTML='<div class="card"><h2>Test '+n+'</h2><p class="muted">You haven\'t finished this test yet.</p><a class="btn" href="#iq/test/'+n+'">Start Test '+n+'</a></div>';return}
+    const R=t.review,ps=test(n),hints=Object.keys(R.hints||{}).length;
+    let h='<div class="hero"><div class="eyebrow">Test '+n+' · '+levelName(n)+' · your last attempt</div><h1>'+t.last+' / '+PER+'</h1>'
+      +'<p>'+Math.round(100*t.last/PER)+'% · '+mmss(R.secs)+' · '+hints+' hint'+(hints===1?'':'s')+' used · best '+t.best+'/'+PER+'. '+note(t.last)+'</p></div>'
+      +'<div class="capactions iqacts"><a class="btn" href="#iq/test/'+n+'">↻ Retake Test '+n+'</a><a class="btn ghost" href="#iq/random">🎲 Random test</a><a class="btn ghost" href="#iq/home">All tests</a></div>'
+      +'<h2 style="margin-top:22px">Answers</h2>';
+    for(let i=0;i<PER;i++){
+      const q=ps[R.order[i]],perm=R.perms[i],a=R.ans[i],right=perm.indexOf(q.answer),Ls=[];perm.forEach((o,k)=>{Ls[o]=L[k]});
+      const ok=a===right,status=a===undefined?'<span class="iqst skip">– Skipped</span>':ok?'<span class="iqst good">✓ Correct</span>':'<span class="iqst miss">✗ You chose '+L[a]+'</span>';
+      h+='<div class="card iqq iqrev"><div class="eyebrow">Puzzle '+(i+1)+' · '+esc(q.title)+' '+status+(R.hints&&R.hints[i]?' <span class="iqst skip">💡 hint used</span>':'')+'</div><h3>'+esc(q.prompt)+'</h3>'+stem(q)
+        +'<div class="iqopts">'+perm.map((o,k)=>opt(q.options[o],k,false,k===right?'right':k===a?'wrong':'')).join('')+'</div>'
+        +'<div class="iqwhy"><b>Answer: '+L[right]+'.</b> '+esc(q.why(Ls))+'</div></div>';
+    }
+    $('#main').innerHTML=h;
+  }
+  function render(r){
+    const m=String(r||'home').match(/^(test|results)\/(\d+)/),n=m?+m[2]:0;
+    if(r==='random'){const k=pickRandom();if(!st.cur||st.cur.test!==k)start(k);location.replace('#iq/test/'+k);return}
+    if(m&&n>=1&&n<=N){if(m[1]==='test')runner(n);else results(n)}
+    else home();
+  }
+  /* ---------- clicks and keys in the runner ---------- */
+  $('#main').addEventListener('click',e=>{
+    if(!/^#iq\/test\//.test(location.hash)||!st.cur)return;
+    const c=st.cur,b=e.target.closest('.iqopt,[data-iq],[data-go]');if(!b)return;
+    if(b.classList.contains('iqopt')){if(b.closest('.iqrev'))return;c.ans[c.i]=+b.dataset.k;save();runner(c.test);renderSide();const nb=$('#main .iqopt[data-k="'+b.dataset.k+'"]');if(nb)nb.focus();return}
+    if(b.dataset.go!==undefined){c.i=+b.dataset.go;save();runner(c.test);window.scrollTo(0,0);return}
+    const a=b.dataset.iq;
+    if(a==='hint'){c.hints[c.i]=true;save();runner(c.test);return}
+    if(a==='prev'||a==='next'){c.i+=a==='next'?1:-1;save();runner(c.test);window.scrollTo(0,0);return}
+    if(a==='finish')finish();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!/^#iq\/test\//.test(location.hash)||!st.cur||e.altKey||e.ctrlKey||e.metaKey||/input|textarea|select/i.test((e.target.tagName||'')))return;
+    const c=st.cur,k='abcd'.indexOf(e.key.toLowerCase());
+    if(k>=0){c.ans[c.i]=k;save();runner(c.test);renderSide();e.preventDefault()}
+    else if(e.key==='ArrowRight'&&c.i<PER-1){c.i++;save();runner(c.test)}
+    else if(e.key==='ArrowLeft'&&c.i>0){c.i--;save();runner(c.test)}
+  });
+  return {render,nav,card,pct};
+})();

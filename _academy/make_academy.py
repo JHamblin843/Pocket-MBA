@@ -53,10 +53,10 @@ rep_re(r'<meta name="claude:search" content="[^"]*">',
        '<meta name="claude:search" content="Nucor Team Academy: three interactive study guides on one page. BA101 Business Acumen '
        'teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, '
        'marketing, law, economics, finance and IT; BA-TAG is The Aldridge Group\'s 30-day business acumen program. Each has lessons, '
-       'vocabulary, quick checks, videos, a review plan and a final assessment.">')
+       'vocabulary, quick checks, videos, a review plan and a final assessment. A fourth tab holds IQ Brain Puzzles: 20 tests of 15 visual puzzles with hints and answers.">')
 rep('<a class="brand" href="#home" aria-label="Home">', '<a class="brand" href="#academy" aria-label="Academy home">')
 rep('<span><b>BA101 · BUSINESS ACUMEN</b><small>Supervisor &amp; manager study guide</small></span>',
-    '<span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG study guides</small></span>')
+    '<span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG · IQ puzzles</small></span>')
 rep('placeholder="Search terms, topics, text…"', 'placeholder="Search all courses…"')
 
 # ------------------------------------------------------------------ data: both courses, side by side
@@ -80,6 +80,8 @@ block = ('<!-- BA201 Pocket MBA content (data/) -->\n'
          '<!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->\n'
          + ''.join(f'<script src="batag/data/{f}"></script>' for f in tag_files) + '\n'
          '<script>window.MBATAG=window.MBA;window.MBA={};</script>\n'
+         '<!-- IQ Brain Puzzles (iq/puzzles.js): original puzzles, generated from fixed seeds -->\n'
+         '<script src="iq/puzzles.js"></script>\n'
          '<script>\n' + read('courses.js') + '</script>')
 src = src[:tags[0].start()] + '@@ACADEMY-DATA@@' + src[tags[-1].end():]  # filled in last, so no edit below can touch it
 
@@ -319,7 +321,7 @@ src = src[:i] + ("/* ---------- capstones: each course has its own case and engi
     "const CAP=(COURSES['201']&&COURSES['201'].data.capstone)||null;if(!CAP)return null;\n" + cap201 +
     "return {render:renderCapstone,card:capCard,nav:(COURSES['201'].text&&COURSES['201'].text.capNav)||'Capstone'};\n"
     "})();\n"
-    "const CAPM=()=>CAPMODS[CUR]||null;\n") + src[j:]
+    "const CAPM=()=>CAPMODS[CUR]||null;\n" + read('iq.js') + "let iqRoute='home';\n") + src[j:]
 
 # ------------------------------------------------------------------ sanity: nothing outside the capstone wrappers still uses the old globals
 outside = re.sub(r"CAPMODS\['\d{3}'\]=\(function\(\)\{.*?\n\}\)\(\);\n", '', src, flags=re.S)
@@ -328,7 +330,35 @@ for bad in (r'\bCAP\b', r'\bcapCard\(', r'\brenderCapstone\(', r'window\.MBA\b(?
     hits = [h for h in hits if 'window.MBA={}' not in outside[max(0, h - 30):h + 30]]  # the lines that hand each course its data
     assert not hits, f'{bad} still used outside the capstone wrappers: {outside[hits[0]-60:hits[0]+60]!r}'
 
+# ------------------------------------------------------------------ IQ Brain Puzzles: a fourth tab in the ribbon (not a course)
+rep("  if(!h||h==='academy')return {c:null,r:'academy'};\n",
+    "  if(/^iq(\\/|$)/.test(h))return {c:'iq',r:h.slice(3)||'home'};\n  if(!h||h==='academy')return {c:null,r:'academy'};\n")
+rep("return}\n  const want='#'+p.c+'/'+p.r;\n",
+    "return}\n"
+    "  if(p.c==='iq'){leaveCourse();route='iq';curCh=null;iqRoute=p.r;\n"
+    "    if(!A.open.iq){CIDS.forEach(id=>{A.open[id]=false});A.open.iq=true;saveA()}\n"
+    "    document.title='IQ Brain Puzzles · Nucor Team Academy';\n"
+    "    if(IQ)IQ.render(p.r);else $('#main').innerHTML='<div class=\"card\"><h2>IQ Brain Puzzles</h2><p class=\"muted\">The puzzles didn\\'t load. Refresh the page to try again.</p></div>';\n"
+    "    renderSide();document.body.classList.remove('nav-open');window.scrollTo(0,0);return}\n"
+    "  const want='#'+p.c+'/'+p.r;\n")
+rep("CIDS.forEach(id=>{A.open[id]=id===p.c});saveA()}", "CIDS.forEach(id=>{A.open[id]=id===p.c});A.open.iq=false;saveA()}")
+rep("  });\n  $('#side').innerHTML=h;\n",
+    "  });\n"
+    "  // the fourth tab: IQ Brain Puzzles\n"
+    "  if(IQ){const open=!!A.open.iq,here=route==='iq';\n"
+    "    const head='<span class=\"code\">IQ</span><span class=\"nm\">Brain Puzzles</span><span class=\"pg\">'+IQ.pct()+'%</span><span class=\"chev\" aria-hidden=\"true\">▾</span>';\n"
+    "    h+='<div class=\"crs'+(here?' here':'')+'\">'+(here\n"
+    "      ?'<button type=\"button\" class=\"crs-h'+(open?'':' shut')+'\" data-crs=\"iq\" aria-expanded=\"'+open+'\" aria-controls=\"crs-iq\" title=\"'+(open?'Minimize':'Show')+' IQ Brain Puzzles\">'+head+'</button>'\n"
+    "      :'<a class=\"crs-h'+(open?'':' shut')+'\" href=\"#iq/home\" title=\"Go to IQ Brain Puzzles\">'+head+'</a>')\n"
+    "      +'<div class=\"crs-b\" id=\"crs-iq\"'+(open?'':' hidden')+'>'+IQ.nav(here?iqRoute:'')+'</div></div>'}\n"
+    "  $('#side').innerHTML=h;\n")
+rep("})).join('')+'</div>';", "})).join('')+(IQ?IQ.card():'')+'</div>';")
+rep("Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';",
+    "Each course has its own lessons, quick checks, review plan and final assessment. For a break, try the IQ Brain Puzzles.</p></div>';")
+rep("BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';",
+    "BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. The IQ Brain Puzzles are original puzzles made for this page. Your progress is saved in this browser only.</footer>';")
+
 rep('@@ACADEMY-DATA@@', block)
-rep('@@ACADEMY-CSS@@', read('ba201_capstone.css') + read('academy.css'))
+rep('@@ACADEMY-CSS@@', read('ba201_capstone.css') + read('academy.css') + read('iq.css'))
 open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(src)
 print(f'academy page written: index.html ({len(src) // 1024} KB, {src.count(chr(10))} lines); BA101 data files: {len(ba101_files)}')

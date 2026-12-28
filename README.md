@@ -12,6 +12,17 @@ All three courses are built the same way: chapters with key takeaways, hover-and
 | **BA201 Pocket MBA** | https://jhamblin843.github.io/Pocket-MBA/#201/home | `data/` and `assets/` |
 | **BA-TAG**: The Aldridge Group's Business Acumen 30-Day Program, one lesson per day | https://jhamblin843.github.io/Pocket-MBA/#tag/home | `batag/` (see `batag/README.md`) |
 
+## IQ Brain Puzzles
+
+The fourth tab in the ribbon, **IQ Brain Puzzles** (https://jhamblin843.github.io/Pocket-MBA/#iq/home), holds 20 tests of 15 original visual puzzles in six kinds: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests 1–7 are a warm-up, 8–14 moderate and 15–20 hard.
+
+- Every puzzle has a **💡 Hint** button. Finishing a test shows the score and every puzzle with its answer and an explanation.
+- Each test always holds the same 15 puzzles (they're generated from fixed seeds), but every attempt **shuffles the puzzle order and the A–D choices**. **🎲 Random test** picks a test you haven't taken yet.
+- Scores are saved in each person's browser (key `nucor-iq-v1`), like the courses' progress.
+- Files: `iq/puzzles.js` makes and draws the puzzles; `_academy/iq.js` and `_academy/iq.css` are the tab's screens, added to the page by `_academy/make_academy.py`.
+- `node iq/check.js` re-checks all 300 puzzles with separately written geometry and logic: exactly one right answer per puzzle, no two choices alike, and every dot well clear of the lines. Run it after any change to `iq/puzzles.js`.
+- These are practice puzzles in the style of IQ tests; they don't measure IQ.
+
 ## Links
 
 - Every address names its course: `#101/chapter-3/3.2` is BA101 lesson 3.2, `#201/glossary` is BA201's glossary, and `#tag/chapter-3/3.1` is BA-TAG's Day 10. **🔗 Copy link** at the top of a lesson gives that address.

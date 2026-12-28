@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nucor Team Academy · BA101, BA201 and BA-TAG study guides</title>
-<meta name="claude:search" content="Nucor Team Academy: three interactive study guides on one page. BA101 Business Acumen teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, marketing, law, economics, finance and IT; BA-TAG is The Aldridge Group's 30-day business acumen program. Each has lessons, vocabulary, quick checks, videos, a review plan and a final assessment.">
+<meta name="claude:search" content="Nucor Team Academy: three interactive study guides on one page. BA101 Business Acumen teaches supervisors and managers how a Nucor division makes money; BA201 Pocket MBA covers strategy, management, marketing, law, economics, finance and IT; BA-TAG is The Aldridge Group's 30-day business acumen program. Each has lessons, vocabulary, quick checks, videos, a review plan and a final assessment. A fourth tab holds IQ Brain Puzzles: 20 tests of 15 visual puzzles with hints and answers.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
@@ -672,6 +672,41 @@ a.crs-h{text-decoration:none}
 .acard .acstat{font-size:13px;margin-top:6px}
 .acard .capactions{margin-top:auto;padding-top:12px}
 .acgrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+/* IQ Brain Puzzles: the puzzles stay black on white in both themes, like a printed test */
+.iqacts{margin-top:16px}
+.iqtests{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.iqtest h3{margin:2px 0 4px}.iqtest .muted{font-size:13px;min-height:2.6em}
+.iqtest-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.iqsmall{font-size:13px;margin-top:18px}
+.iqtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}.iqtop a{color:var(--accent);font-weight:700;text-decoration:none}
+.iqdots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.iqdots button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--text2);font:700 12px/1 var(--font,Arial,sans-serif);cursor:pointer}
+.iqdots button.ans{background:var(--soft);color:var(--text);border-color:var(--accent)}
+.iqdots button.cur{outline:3px solid var(--accent);outline-offset:1px;color:var(--text)}
+.iqq h2{font-size:clamp(17px,2.2vw,21px);line-height:1.35;margin:6px 0 14px}.iqq h3{font-size:16px;line-height:1.4;margin:6px 0 12px}
+.iqstem{margin:4px 0 16px}.iqstem svg{display:block;width:100%;height:auto;border-radius:6px}
+.iqstem-dot svg{max-width:150px}.iqstem-mirror svg{max-width:210px}.iqstem-grid svg{max-width:270px}
+.iqstem-sequence svg,.iqstem-analogy svg{max-width:720px}
+.iqopts{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:12px}
+.iqopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:12px;border:2px solid transparent;background:transparent;cursor:pointer;color:var(--text)}
+.iqopt svg{display:block;width:100%;height:auto;border-radius:6px}
+.iqopt b{font-size:18px;line-height:1}
+.iqopt:hover{border-color:var(--line)}.iqopt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.iqopt.sel{border-color:var(--accent);background:var(--soft)}
+.iqopt.right{border-color:var(--ok);background:var(--ok-soft)}.iqopt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.iqrev .iqopt{cursor:default}
+.iqhint{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--warn-soft);border:1px solid var(--warn);color:var(--text);line-height:1.5}
+.iqctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.iqctl .grow{flex:1}
+.iqctl .btn[disabled]{opacity:.45;cursor:default}
+.iqfin{text-align:right;margin-top:8px;font-size:13px}
+.iqwhy{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface2);line-height:1.55}
+.iqst{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.02em;text-transform:none}
+.iqst.good{background:var(--ok-soft);color:var(--ok)}.iqst.miss{background:var(--bad-soft);color:var(--bad)}.iqst.skip{background:var(--surface2);color:var(--text2)}
+.iqnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 10px 10px}
+.iqnav a{display:flex;align-items:center;justify-content:center;height:30px;border-radius:8px;border:1px solid var(--line);color:var(--text2);text-decoration:none;font-weight:700;font-size:13px}
+.iqnav a.done{background:var(--soft);color:var(--text);border-color:var(--accent)}
+.iqnav a.on{outline:2px solid var(--accent);outline-offset:1px;color:var(--text)}
+@media (max-width:640px){.iqopts{grid-template-columns:repeat(2,minmax(0,1fr))}.iqctl .grow{flex-basis:100%;order:3}}
 </style>
 </head>
 <body>
@@ -680,7 +715,7 @@ a.crs-h{text-decoration:none}
   <button class="burger" id="burger" aria-label="Open menu">☰</button>
   <a class="brand" href="#academy" aria-label="Academy home">
     <img class="logo" src="assets/jh-logo.jpg" alt="JH logo">
-    <span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG study guides</small></span>
+    <span><b>NUCOR TEAM ACADEMY</b><small>BA101 · BA201 · BA-TAG · IQ puzzles</small></span>
   </a>
   <div class="search"><input id="q" type="search" placeholder="Search all courses…" autocomplete="off" aria-label="Search"><div class="sres" id="sres"></div></div>
   <button class="iconbtn" id="theme" aria-label="Toggle theme"><i id="ticon">☾</i><span id="tlabel">Dark</span></button>
@@ -703,6 +738,8 @@ a.crs-h{text-decoration:none}
 <!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->
 <script src="batag/data/course.js"></script><script src="batag/data/glossary.js"></script><script src="batag/data/ch1.js"></script><script src="batag/data/ch2.js"></script><script src="batag/data/ch3.js"></script><script src="batag/data/ch4.js"></script><script src="batag/data/ch5.js"></script><script src="batag/data/ch6.js"></script><script src="batag/data/ch7.js"></script><script src="batag/data/ch8.js"></script><script src="batag/data/videos.js"></script>
 <script>window.MBATAG=window.MBA;window.MBA={};</script>
+<!-- IQ Brain Puzzles (iq/puzzles.js): original puzzles, generated from fixed seeds -->
+<script src="iq/puzzles.js"></script>
 <script>
 /* Nucor Team Academy: the courses on this page, and the words that differ between them.
    Each course's content is loaded first into window.MBA101 / window.MBA201 / window.MBATAG (see make_academy.py).
@@ -950,6 +987,13 @@ function renderSide(){
       :'<a class="crs-h'+(open?'':' shut')+'" href="#'+id+'/home" title="Go to '+esc(cfg.code+' · '+cfg.name)+'">'+head+'</a>')
       +'<div class="crs-b" id="crs-'+id+'"'+(open?'':' hidden')+'>'+hrefIn(r.nav,id)+'</div></div>';
   });
+  // the fourth tab: IQ Brain Puzzles
+  if(IQ){const open=!!A.open.iq,here=route==='iq';
+    const head='<span class="code">IQ</span><span class="nm">Brain Puzzles</span><span class="pg">'+IQ.pct()+'%</span><span class="chev" aria-hidden="true">▾</span>';
+    h+='<div class="crs'+(here?' here':'')+'">'+(here
+      ?'<button type="button" class="crs-h'+(open?'':' shut')+'" data-crs="iq" aria-expanded="'+open+'" aria-controls="crs-iq" title="'+(open?'Minimize':'Show')+' IQ Brain Puzzles">'+head+'</button>'
+      :'<a class="crs-h'+(open?'':' shut')+'" href="#iq/home" title="Go to IQ Brain Puzzles">'+head+'</a>')
+      +'<div class="crs-b" id="crs-iq"'+(open?'':' hidden')+'>'+IQ.nav(here?iqRoute:'')+'</div></div>'}
   $('#side').innerHTML=h;
   // keep where you are in view in the ribbon
   const sd=$('#side'),el=sd.querySelector('.crs.here .nav-a.on')||sd.querySelector('.crs.here');
@@ -996,6 +1040,7 @@ let route='home',glFilter='';
 function parseHash(){
   const h=(location.hash||'').replace(/^#/,''),m=h.match(/^([a-z0-9]{3})(?:\/(.*))?$/);
   if(m&&COURSES[m[1]])return {c:m[1],r:m[2]||'home'};
+  if(/^iq(\/|$)/.test(h))return {c:'iq',r:h.slice(3)||'home'};
   if(!h||h==='academy')return {c:null,r:'academy'};
   return {c:CUR||'201',r:h};
 }
@@ -1004,10 +1049,15 @@ function go(){
   hidePop(true);
   if(!p.c){leaveCourse();route='academy';curCh=null;document.title='Nucor Team Academy · BA101, BA201 and BA-TAG study guides';renderAcademy();renderSide();
     document.body.classList.remove('nav-open');window.scrollTo(0,0);return}
+  if(p.c==='iq'){leaveCourse();route='iq';curCh=null;iqRoute=p.r;
+    if(!A.open.iq){CIDS.forEach(id=>{A.open[id]=false});A.open.iq=true;saveA()}
+    document.title='IQ Brain Puzzles · Nucor Team Academy';
+    if(IQ)IQ.render(p.r);else $('#main').innerHTML='<div class="card"><h2>IQ Brain Puzzles</h2><p class="muted">The puzzles didn\'t load. Refresh the page to try again.</p></div>';
+    renderSide();document.body.classList.remove('nav-open');window.scrollTo(0,0);return}
   const want='#'+p.c+'/'+p.r;
   if(location.hash!==want&&history.replaceState)history.replaceState(null,'',want);
   // entering a course shows its list in the ribbon and folds the other; inside a course, a minimized list stays minimized
-  if(p.c!==CUR){useCourse(p.c);curCh=null;CIDS.forEach(id=>{A.open[id]=id===p.c});saveA()}
+  if(p.c!==CUR){useCourse(p.c);curCh=null;CIDS.forEach(id=>{A.open[id]=id===p.c});A.open.iq=false;saveA()}
   document.title=CFG.code+' · '+CFG.name+' · Nucor Team Academy';
   const h=p.r;
   const m=h.match(/^chapter-(\d)(?:\/(\d+\.\d+))?$/);
@@ -1036,16 +1086,16 @@ function typeset(){
 /* ---------- home ---------- */
 /* ---------- academy home: both courses ---------- */
 function renderAcademy(){
-  let h='<div class="hero"><div class="eyebrow">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';
+  let h='<div class="hero"><div class="eyebrow">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. Each course has its own lessons, quick checks, review plan and final assessment. For a break, try the IQ Brain Puzzles.</p></div>';
   h+='<div class="grid acgrid">'+CIDS.map(id=>withCourse(id,()=>{
     const q=qStats(),t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0),pc=t?Math.round(100*d/t):0,last=S.last&&CH[S.last.n]?S.last:null;
     return '<div class="card acard"><div class="eyebrow">'+esc(CFG.code+' · '+CFG.tag)+'</div><h2>'+CFG.icon+' '+esc(CFG.name)+'</h2><p class="muted">'+esc(CFG.blurb)+'</p>'
       +'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="muted acstat">'+pc+'% complete · '+d+' of '+t+' lessons · '+q.ans+' of '+q.tot+' checks answered</div>'
       +'<div class="capactions"><a class="btn" href="'+(last?secHash(last.n,last.id):'#'+id+'/chapter-'+CHN[0])+'">'+(last?'▶ Continue: '+esc(last.id)+' '+esc(last.title):'▶ '+esc(CFG.text.start||'Start here'))+'</a>'
       +'<a class="btn ghost" href="#'+id+'/home">Course dashboard</a></div></div>';
-  })).join('')+'</div>';
+  })).join('')+(IQ?IQ.card():'')+'</div>';
   h+='<h2 style="margin-top:32px">How the academy works</h2><div class="grid g2">'+[['1 · Pick a course','Click a course in the left ribbon to go to it. Click the course you’re in to minimize its list, or to show it again.'],['2 · The same tools in every course','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan and a final assessment. BA101 and BA201 each end with a capstone.'],['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
-  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';
+  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. The IQ Brain Puzzles are original puzzles made for this page. Your progress is saved in this browser only.</footer>';
   $('#main').innerHTML=h;
 }
 function renderHome(){
@@ -1700,6 +1750,138 @@ function capCard(){
 return {render:renderCapstone,card:capCard,nav:(COURSES['201'].text&&COURSES['201'].text.capNav)||'Capstone'};
 })();
 const CAPM=()=>CAPMODS[CUR]||null;
+/* ---------- IQ Brain Puzzles: the academy's fourth tab (not a course). Puzzles come from iq/puzzles.js ---------- */
+const IQ=(function(){
+  const P=window.IQPUZ;if(!P)return null;
+  const KEY='nucor-iq-v1',L='ABCD',N=P.TESTS,PER=P.PER;
+  let st={tests:{},cur:null};
+  try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const cache={},test=n=>cache[n]||(cache[n]=P.test(n));
+  const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+  const levelName=n=>['','Warm-up','Moderate','Hard'][P.levelOf(n)];
+  const taken=()=>Object.keys(st.tests).length;
+  const pct=()=>Math.round(100*taken()/N);
+  const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
+  const note=s=>s===PER?'Perfect score!':s>=12?'Excellent work.':s>=9?'Good work.':s>=6?'Solid start: try the hints on the ones you missed.':'Keep practicing: the hints and the answer key below will help.';
+  function start(n){st.cur={test:n,order:shuffle([...Array(PER).keys()]),perms:Array.from({length:PER},()=>shuffle([0,1,2,3])),ans:{},hints:{},i:0,start:Date.now()};save()}
+  function pickRandom(){
+    const open=[...Array(N).keys()].map(i=>i+1).filter(n=>!st.tests[n]);
+    const last=Object.entries(st.tests).sort((a,b)=>b[1].when-a[1].when).map(e=>+e[0])[0];
+    const pool=open.length?open:[...Array(N).keys()].map(i=>i+1).filter(n=>n!==last);
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+  // one option tile; `mark` adds the answer-key colours
+  const opt=(svg,k,sel,mark)=>'<button type="button" class="iqopt'+(sel?' sel':'')+(mark?' '+mark:'')+'" data-k="'+k+'" aria-pressed="'+(!!sel)+'" aria-label="Option '+L[k]+'">'+svg+'<b>'+L[k]+(mark==='right'?' ✓':mark==='wrong'?' ✗':'')+'</b></button>';
+  const stem=q=>q.stem?'<div class="iqstem iqstem-'+q.type+'">'+q.stem+'</div>':'';
+
+  /* ---------- the ribbon list, the home card ---------- */
+  function nav(rt){
+    rt=rt||'';
+    let h='<a class="nav-a'+(rt==='home'?' on':'')+'" href="#iq/home"><span class="n">🧩</span>All tests</a>'
+      +'<a class="nav-a" href="#iq/random"><span class="n">🎲</span>Random test</a>';
+    if(st.cur)h+='<a class="nav-a'+(rt==='test/'+st.cur.test?' on':'')+'" href="#iq/test/'+st.cur.test+'"><span class="n">▶</span>Resume Test '+st.cur.test+'</a>';
+    h+='<h5>Tests</h5><div class="iqnav">';
+    for(let n=1;n<=N;n++){const t=st.tests[n],on=rt==='test/'+n||rt==='results/'+n;
+      h+='<a href="#iq/'+(t?'results/':'test/')+n+'" class="'+(t?'done':'')+(on?' on':'')+'" title="Test '+n+' · '+levelName(n)+(t?' · best '+t.best+'/'+PER:'')+'">'+n+'</a>'}
+    return h+'</div>';
+  }
+  function card(){
+    const t=taken(),bests=Object.values(st.tests).map(x=>x.best),avg=bests.length?Math.round(100*bests.reduce((a,b)=>a+b,0)/(bests.length*PER)):0;
+    return '<div class="card acard"><div class="eyebrow">IQ · Brain puzzles</div><h2>🧩 IQ Brain Puzzles</h2>'
+      +'<p class="muted">20 tests of 15 visual puzzles: dots in shapes, odd one out, what comes next, grids, analogies and mirror images. A hint on every puzzle, and the answers at the end.</p>'
+      +'<div class="bar"><i style="width:'+pct()+'%"></i></div><div class="muted acstat">'+t+' of '+N+' tests taken'+(t?' · average best score '+avg+'%':'')+'</div>'
+      +'<div class="capactions"><a class="btn" href="#iq/'+(st.cur?'test/'+st.cur.test:'random')+'">'+(st.cur?'▶ Resume Test '+st.cur.test:'🎲 Random test')+'</a><a class="btn ghost" href="#iq/home">All tests</a></div></div>';
+  }
+
+  /* ---------- pages ---------- */
+  function home(){
+    let h='<div class="hero"><div class="eyebrow">IQ Brain Puzzles · '+N+' tests · '+PER+' puzzles each</div><h1>🧩 IQ Brain Puzzles</h1>'
+      +'<p>Visual puzzles in the style of IQ tests. Every puzzle has a hint button, and the answers come at the end of each test. The puzzles and the answer choices are shuffled every time you take a test.</p></div>';
+    h+='<div class="capactions iqacts"><a class="btn" href="#iq/random">🎲 Start a random test</a>'+(st.cur?'<a class="btn ghost" href="#iq/test/'+st.cur.test+'">▶ Resume Test '+st.cur.test+' ('+Object.keys(st.cur.ans).length+' of '+PER+' answered)</a>':'')+'</div>';
+    h+='<h2 style="margin-top:22px">Tests</h2><div class="iqtests">';
+    for(let n=1;n<=N;n++){const t=st.tests[n];
+      h+='<div class="card iqtest"><div class="eyebrow">'+levelName(n)+'</div><h3>Test '+n+'</h3><div class="muted">'+(t?'Best '+t.best+'/'+PER+' · last '+t.last+'/'+PER+' · taken '+t.attempts+'×':'Not taken yet')+'</div>'
+        +'<div class="iqtest-a"><a class="btn sm" href="#iq/test/'+n+'">'+(st.cur&&st.cur.test===n?'Resume':t?'Retake':'Start')+'</a>'+(t?'<a class="btn sm ghost" href="#iq/results/'+n+'">Answers</a>':'')+'</div></div>'}
+    h+='</div><h2 style="margin-top:28px">How it works</h2><div class="grid g2">'
+      +[['15 puzzles a test','Six kinds of puzzle: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests 1–7 are a warm-up, 8–14 are moderate and 15–20 are hard.'],
+        ['A hint on every puzzle','Stuck? Press 💡 Hint. It points you at what to look for without giving the answer away.'],
+        ['Answers at the end','Finish the test to see your score and every puzzle with its answer and a short explanation.'],
+        ['Shuffled every time','Each attempt shuffles the order of the puzzles and of the A–D choices. Your best score for each test is saved in this browser only.']]
+      .map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>'
+      +'<p class="muted iqsmall">These are practice puzzles in the style of IQ tests, made for this academy. They are for fun and practice and don\'t measure your IQ.</p>';
+    $('#main').innerHTML=h;
+  }
+  function runner(n){
+    if(!st.cur||st.cur.test!==n)start(n);
+    const c=st.cur,ps=test(n),i=Math.max(0,Math.min(PER-1,c.i||0)),q=ps[c.order[i]],perm=c.perms[i],sel=c.ans[i],done=Object.keys(c.ans).length;
+    let h='<div class="iqtop"><a href="#iq/home">← All tests</a><b>Test '+n+' · '+levelName(n)+'</b><span class="muted">'+done+' of '+PER+' answered</span></div>';
+    h+='<div class="iqdots" role="group" aria-label="Puzzles">';
+    for(let k=0;k<PER;k++)h+='<button type="button" data-go="'+k+'" class="'+(k===i?'cur ':'')+(c.ans[k]!==undefined?'ans':'')+'" aria-label="Puzzle '+(k+1)+(c.ans[k]!==undefined?', answered':'')+'">'+(k+1)+'</button>';
+    h+='</div><div class="card iqq"><div class="eyebrow">Puzzle '+(i+1)+' of '+PER+' · '+esc(q.title)+'</div><h2>'+esc(q.prompt)+'</h2>'+stem(q)
+      +'<div class="iqopts">'+perm.map((o,k)=>opt(q.options[o],k,sel===k)).join('')+'</div>'
+      +'<div class="iqhint"'+(c.hints[i]?'':' hidden')+'><b>💡 Hint:</b> '+esc(q.hint)+'</div>'
+      +'<div class="iqctl"><button type="button" class="btn ghost sm" data-iq="hint"'+(c.hints[i]?' disabled':'')+'>💡 '+(c.hints[i]?'Hint shown':'Hint')+'</button><span class="grow"></span>'
+      +'<button type="button" class="btn ghost sm" data-iq="prev"'+(i===0?' disabled':'')+'>← Previous</button>'
+      +(i<PER-1?'<button type="button" class="btn sm" data-iq="next">Next →</button>':'<button type="button" class="btn sm" data-iq="finish">Finish and see answers</button>')+'</div></div>'
+      +(i<PER-1?'<div class="iqfin"><button type="button" class="linklike" data-iq="finish">Finish the test now ('+(PER-done)+' unanswered)</button></div>':'');
+    $('#main').innerHTML=h;
+  }
+  function finish(){
+    const c=st.cur;if(!c)return;
+    const n=c.test,ps=test(n),un=PER-Object.keys(c.ans).length;
+    if(un&&!confirm(un+' puzzle'+(un>1?'s are':' is')+' unanswered. Finish anyway and see the answers?'))return;
+    let score=0;for(let i=0;i<PER;i++)if(c.ans[i]!==undefined&&c.perms[i][c.ans[i]]===ps[c.order[i]].answer)score++;
+    const prev=st.tests[n]||{best:0,attempts:0};
+    st.tests[n]={best:Math.max(prev.best,score),last:score,attempts:prev.attempts+1,when:Date.now(),
+      review:{order:c.order,perms:c.perms,ans:c.ans,hints:c.hints,secs:Math.round((Date.now()-c.start)/1000)}};
+    st.cur=null;save();
+    if(location.hash==='#iq/results/'+n)go();else location.hash='#iq/results/'+n;
+  }
+  function results(n){
+    const t=st.tests[n];
+    if(!t){$('#main').innerHTML='<div class="card"><h2>Test '+n+'</h2><p class="muted">You haven\'t finished this test yet.</p><a class="btn" href="#iq/test/'+n+'">Start Test '+n+'</a></div>';return}
+    const R=t.review,ps=test(n),hints=Object.keys(R.hints||{}).length;
+    let h='<div class="hero"><div class="eyebrow">Test '+n+' · '+levelName(n)+' · your last attempt</div><h1>'+t.last+' / '+PER+'</h1>'
+      +'<p>'+Math.round(100*t.last/PER)+'% · '+mmss(R.secs)+' · '+hints+' hint'+(hints===1?'':'s')+' used · best '+t.best+'/'+PER+'. '+note(t.last)+'</p></div>'
+      +'<div class="capactions iqacts"><a class="btn" href="#iq/test/'+n+'">↻ Retake Test '+n+'</a><a class="btn ghost" href="#iq/random">🎲 Random test</a><a class="btn ghost" href="#iq/home">All tests</a></div>'
+      +'<h2 style="margin-top:22px">Answers</h2>';
+    for(let i=0;i<PER;i++){
+      const q=ps[R.order[i]],perm=R.perms[i],a=R.ans[i],right=perm.indexOf(q.answer),Ls=[];perm.forEach((o,k)=>{Ls[o]=L[k]});
+      const ok=a===right,status=a===undefined?'<span class="iqst skip">– Skipped</span>':ok?'<span class="iqst good">✓ Correct</span>':'<span class="iqst miss">✗ You chose '+L[a]+'</span>';
+      h+='<div class="card iqq iqrev"><div class="eyebrow">Puzzle '+(i+1)+' · '+esc(q.title)+' '+status+(R.hints&&R.hints[i]?' <span class="iqst skip">💡 hint used</span>':'')+'</div><h3>'+esc(q.prompt)+'</h3>'+stem(q)
+        +'<div class="iqopts">'+perm.map((o,k)=>opt(q.options[o],k,false,k===right?'right':k===a?'wrong':'')).join('')+'</div>'
+        +'<div class="iqwhy"><b>Answer: '+L[right]+'.</b> '+esc(q.why(Ls))+'</div></div>';
+    }
+    $('#main').innerHTML=h;
+  }
+  function render(r){
+    const m=String(r||'home').match(/^(test|results)\/(\d+)/),n=m?+m[2]:0;
+    if(r==='random'){const k=pickRandom();if(!st.cur||st.cur.test!==k)start(k);location.replace('#iq/test/'+k);return}
+    if(m&&n>=1&&n<=N){if(m[1]==='test')runner(n);else results(n)}
+    else home();
+  }
+  /* ---------- clicks and keys in the runner ---------- */
+  $('#main').addEventListener('click',e=>{
+    if(!/^#iq\/test\//.test(location.hash)||!st.cur)return;
+    const c=st.cur,b=e.target.closest('.iqopt,[data-iq],[data-go]');if(!b)return;
+    if(b.classList.contains('iqopt')){if(b.closest('.iqrev'))return;c.ans[c.i]=+b.dataset.k;save();runner(c.test);renderSide();const nb=$('#main .iqopt[data-k="'+b.dataset.k+'"]');if(nb)nb.focus();return}
+    if(b.dataset.go!==undefined){c.i=+b.dataset.go;save();runner(c.test);window.scrollTo(0,0);return}
+    const a=b.dataset.iq;
+    if(a==='hint'){c.hints[c.i]=true;save();runner(c.test);return}
+    if(a==='prev'||a==='next'){c.i+=a==='next'?1:-1;save();runner(c.test);window.scrollTo(0,0);return}
+    if(a==='finish')finish();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!/^#iq\/test\//.test(location.hash)||!st.cur||e.altKey||e.ctrlKey||e.metaKey||/input|textarea|select/i.test((e.target.tagName||'')))return;
+    const c=st.cur,k='abcd'.indexOf(e.key.toLowerCase());
+    if(k>=0){c.ans[c.i]=k;save();runner(c.test);renderSide();e.preventDefault()}
+    else if(e.key==='ArrowRight'&&c.i<PER-1){c.i++;save();runner(c.test)}
+    else if(e.key==='ArrowLeft'&&c.i>0){c.i--;save();runner(c.test)}
+  });
+  return {render,nav,card,pct};
+})();
+let iqRoute='home';
 /* ---------- review plan & final assessment ---------- */
 const PASS=0.8;
 const FIN={quick:{label:'Quick mix',per:2},full:{label:'Full final',per:5}};
