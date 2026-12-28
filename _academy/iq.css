@@ -28,8 +28,16 @@
 .iqwhy{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--surface2);line-height:1.55}
 .iqst{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;letter-spacing:.02em;text-transform:none}
 .iqst.good{background:var(--ok-soft);color:var(--ok)}.iqst.miss{background:var(--bad-soft);color:var(--bad)}.iqst.skip{background:var(--surface2);color:var(--text2)}
-.iqnav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px 10px 10px}
-.iqnav a{display:flex;align-items:center;justify-content:center;height:30px;border-radius:8px;border:1px solid var(--line);color:var(--text2);text-decoration:none;font-weight:700;font-size:13px}
+.iqnav{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:2px 10px 8px}
+.iqnav a{display:flex;align-items:center;justify-content:center;height:28px;border-radius:7px;border:1px solid var(--line);color:var(--text2);text-decoration:none;font-weight:700;font-size:12px}
 .iqnav a.done{background:var(--soft);color:var(--text);border-color:var(--accent)}
 .iqnav a.on{outline:2px solid var(--accent);outline-offset:1px;color:var(--text)}
 @media (max-width:640px){.iqopts{grid-template-columns:repeat(2,minmax(0,1fr))}.iqctl .grow{flex-basis:100%;order:3}}
+/* tiers: a coloured dot beside each tier's name */
+.iqt1{--tier:var(--ok)}.iqt2{--tier:var(--blue)}.iqt3{--tier:var(--warn)}.iqt4{--tier:var(--bad)}
+.iqtier{display:flex;justify-content:space-between;align-items:baseline;margin:6px 10px 3px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2)}
+.iqtier small{font-size:11px;letter-spacing:0;font-weight:600}
+.iqtier span::before,.iqtierh span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--tier);vertical-align:1px}
+.iqtierh small{font-size:14px;font-weight:600;color:var(--text2)}.iqtiernote{margin:2px 0 10px}
+.iqtest.iqt4{border-color:var(--bad)}
+.iqstem-count svg{max-width:250px}.iqstem-dot2 svg{max-width:160px}.iqstem-xor svg{max-width:270px}

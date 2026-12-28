@@ -7,7 +7,12 @@ const IQ=(function(){
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
   const cache={},test=n=>cache[n]||(cache[n]=P.test(n));
   const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-  const levelName=n=>['','Warm-up','Moderate','Hard'][P.levelOf(n)];
+  const levelName=n=>P.LEVELS[P.levelOf(n)];
+  const TIERS=[1,2,3,4].map(l=>({l,name:P.LEVELS[l],tests:[...Array(N).keys()].map(i=>i+1).filter(n=>P.levelOf(n)===l)})).filter(t=>t.tests.length);
+  const span=t=>t.tests[0]+(t.tests.length>1?'–'+t.tests[t.tests.length-1]:'');
+  const TIER_NOTE={1:'Gentle puzzles to learn each kind.',2:'Ovals and rectangles, bigger steps, and grids with two changing rules.',
+    3:'Upside-down triangles, every overlap, diagonal moves and the trickiest grid rules.',
+    4:'For puzzle lovers: two dots at once, lines that cancel out, two changes in one analogy, reflect-then-turn and triangle counting. Expect to use the hints.'};
   const taken=()=>Object.keys(st.tests).length;
   const pct=()=>Math.round(100*taken()/N);
   const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s)%60).padStart(2,'0');
@@ -29,15 +34,19 @@ const IQ=(function(){
     let h='<a class="nav-a'+(rt==='home'?' on':'')+'" href="#iq/home"><span class="n">🧩</span>All tests</a>'
       +'<a class="nav-a" href="#iq/random"><span class="n">🎲</span>Random test</a>';
     if(st.cur)h+='<a class="nav-a'+(rt==='test/'+st.cur.test?' on':'')+'" href="#iq/test/'+st.cur.test+'"><span class="n">▶</span>Resume Test '+st.cur.test+'</a>';
-    h+='<h5>Tests</h5><div class="iqnav">';
-    for(let n=1;n<=N;n++){const t=st.tests[n],on=rt==='test/'+n||rt==='results/'+n;
-      h+='<a href="#iq/'+(t?'results/':'test/')+n+'" class="'+(t?'done':'')+(on?' on':'')+'" title="Test '+n+' · '+levelName(n)+(t?' · best '+t.best+'/'+PER:'')+'">'+n+'</a>'}
-    return h+'</div>';
+    h+='<h5>Tests</h5>';
+    TIERS.forEach(tr=>{
+      h+='<div class="iqtier iqt'+tr.l+'"><span>'+tr.name+'</span><small>'+span(tr)+'</small></div><div class="iqnav">';
+      tr.tests.forEach(n=>{const t=st.tests[n],on=rt==='test/'+n||rt==='results/'+n;
+        h+='<a href="#iq/'+(t?'results/':'test/')+n+'" class="'+(t?'done':'')+(on?' on':'')+'" title="Test '+n+' · '+tr.name+(t?' · best '+t.best+'/'+PER:'')+'">'+n+'</a>'});
+      h+='</div>';
+    });
+    return h;
   }
   function card(){
     const t=taken(),bests=Object.values(st.tests).map(x=>x.best),avg=bests.length?Math.round(100*bests.reduce((a,b)=>a+b,0)/(bests.length*PER)):0;
     return '<div class="card acard"><div class="eyebrow">IQ · Brain puzzles</div><h2>🧩 IQ Brain Puzzles</h2>'
-      +'<p class="muted">20 tests of 15 visual puzzles: dots in shapes, odd one out, what comes next, grids, analogies and mirror images. A hint on every puzzle, and the answers at the end.</p>'
+      +'<p class="muted">'+N+' tests of 15 visual puzzles, from warm-up to extreme: dots in shapes, odd one out, what comes next, grids, analogies and mirror images. A hint on every puzzle, and the answers at the end.</p>'
       +'<div class="bar"><i style="width:'+pct()+'%"></i></div><div class="muted acstat">'+t+' of '+N+' tests taken'+(t?' · average best score '+avg+'%':'')+'</div>'
       +'<div class="capactions"><a class="btn" href="#iq/'+(st.cur?'test/'+st.cur.test:'random')+'">'+(st.cur?'▶ Resume Test '+st.cur.test:'🎲 Random test')+'</a><a class="btn ghost" href="#iq/home">All tests</a></div></div>';
   }
@@ -47,12 +56,15 @@ const IQ=(function(){
     let h='<div class="hero"><div class="eyebrow">IQ Brain Puzzles · '+N+' tests · '+PER+' puzzles each</div><h1>🧩 IQ Brain Puzzles</h1>'
       +'<p>Visual puzzles in the style of IQ tests. Every puzzle has a hint button, and the answers come at the end of each test. The puzzles and the answer choices are shuffled every time you take a test.</p></div>';
     h+='<div class="capactions iqacts"><a class="btn" href="#iq/random">🎲 Start a random test</a>'+(st.cur?'<a class="btn ghost" href="#iq/test/'+st.cur.test+'">▶ Resume Test '+st.cur.test+' ('+Object.keys(st.cur.ans).length+' of '+PER+' answered)</a>':'')+'</div>';
-    h+='<h2 style="margin-top:22px">Tests</h2><div class="iqtests">';
-    for(let n=1;n<=N;n++){const t=st.tests[n];
-      h+='<div class="card iqtest"><div class="eyebrow">'+levelName(n)+'</div><h3>Test '+n+'</h3><div class="muted">'+(t?'Best '+t.best+'/'+PER+' · last '+t.last+'/'+PER+' · taken '+t.attempts+'×':'Not taken yet')+'</div>'
-        +'<div class="iqtest-a"><a class="btn sm" href="#iq/test/'+n+'">'+(st.cur&&st.cur.test===n?'Resume':t?'Retake':'Start')+'</a>'+(t?'<a class="btn sm ghost" href="#iq/results/'+n+'">Answers</a>':'')+'</div></div>'}
-    h+='</div><h2 style="margin-top:28px">How it works</h2><div class="grid g2">'
-      +[['15 puzzles a test','Six kinds of puzzle: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests 1–7 are a warm-up, 8–14 are moderate and 15–20 are hard.'],
+    TIERS.forEach(tr=>{
+      h+='<h2 class="iqtierh iqt'+tr.l+'" style="margin-top:24px"><span>'+tr.name+'</span> <small>Test'+(tr.tests.length>1?'s ':' ')+span(tr)+'</small></h2><p class="muted iqtiernote">'+TIER_NOTE[tr.l]+'</p><div class="iqtests">';
+      tr.tests.forEach(n=>{const t=st.tests[n];
+        h+='<div class="card iqtest iqt'+tr.l+'"><div class="eyebrow">'+tr.name+'</div><h3>Test '+n+'</h3><div class="muted">'+(t?'Best '+t.best+'/'+PER+' · last '+t.last+'/'+PER+' · taken '+t.attempts+'×':'Not taken yet')+'</div>'
+          +'<div class="iqtest-a"><a class="btn sm" href="#iq/test/'+n+'">'+(st.cur&&st.cur.test===n?'Resume':t?'Retake':'Start')+'</a>'+(t?'<a class="btn sm ghost" href="#iq/results/'+n+'">Answers</a>':'')+'</div></div>'});
+      h+='</div>';
+    });
+    h+='<h2 style="margin-top:28px">How it works</h2><div class="grid g2">'
+      +[['15 puzzles a test','Six kinds of puzzle: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests '+TIERS.map(tr=>span(tr)+' '+tr.name.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' and $1')+'.'],
         ['A hint on every puzzle','Stuck? Press 💡 Hint. It points you at what to look for without giving the answer away.'],
         ['Answers at the end','Finish the test to see your score and every puzzle with its answer and a short explanation.'],
         ['Shuffled every time','Each attempt shuffles the order of the puzzles and of the A–D choices. Your best score for each test is saved in this browser only.']]

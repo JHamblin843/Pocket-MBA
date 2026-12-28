@@ -14,13 +14,15 @@ All three courses are built the same way: chapters with key takeaways, hover-and
 
 ## IQ Brain Puzzles
 
-The fourth tab in the ribbon, **IQ Brain Puzzles** (https://jhamblin843.github.io/Pocket-MBA/#iq/home), holds 20 tests of 15 original visual puzzles in six kinds: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. Tests 1–7 are a warm-up, 8–14 moderate and 15–20 hard.
+The fourth tab in the ribbon, **IQ Brain Puzzles** (https://jhamblin843.github.io/Pocket-MBA/#iq/home), holds 22 tests of 15 original visual puzzles in six kinds: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. The ribbon and the tests page group them by tier: **Warm-up** (tests 1–7), **Moderate** (8–14), **Hard** (15–20) and **Extreme** (21–22).
+
+The two Extreme tests use harder kinds modeled on the toughest classic test items: two dots that must both match, odd-one-out figures with two markers, sequences whose steps grow or zigzag, grids where lines that appear twice cancel out, analogies with two changes at once, reflect-then-turn figures, and counting every triangle in a divided figure.
 
 - Every puzzle has a **💡 Hint** button. Finishing a test shows the score and every puzzle with its answer and an explanation.
 - Each test always holds the same 15 puzzles (they're generated from fixed seeds), but every attempt **shuffles the puzzle order and the A–D choices**. **🎲 Random test** picks a test you haven't taken yet.
 - Scores are saved in each person's browser (key `nucor-iq-v1`), like the courses' progress.
 - Files: `iq/puzzles.js` makes and draws the puzzles; `_academy/iq.js` and `_academy/iq.css` are the tab's screens, added to the page by `_academy/make_academy.py`.
-- `node iq/check.js` re-checks all 300 puzzles with separately written geometry and logic: exactly one right answer per puzzle, no two choices alike, and every dot well clear of the lines. Run it after any change to `iq/puzzles.js`.
+- `node iq/check.js` re-checks all 330 puzzles with separately written geometry and logic: exactly one right answer per puzzle, no two choices alike, and every dot well clear of the lines. Run it after any change to `iq/puzzles.js`.
 - These are practice puzzles in the style of IQ tests; they don't measure IQ.
 
 ## Links

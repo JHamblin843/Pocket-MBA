@@ -1,4 +1,4 @@
-// Checks all 300 IQ puzzles with geometry and logic written separately from puzzles.js.
+// Checks every IQ puzzle (22 tests x 15) with geometry and logic written separately from puzzles.js.
 // Run from the repository root: node iq/check.js   (exits 1 and lists problems if any check fails)
 'use strict';
 const P = require('./puzzles.js');
@@ -44,10 +44,12 @@ function checkDot(q) {
 
 // ---------------------------------------------------------------- grid figures: points under rotation and reflection
 const normSet = pts => { const mx = Math.min(...pts.map(p => p[0])), my = Math.min(...pts.map(p => p[1])); return pts.map(p => [p[0] - mx, p[1] - my]); };
-const sig = F => { const cells = normSet(F.cells.concat([F.dot])); const d = cells.pop(); return cells.map(p => p.join(',')).sort().join(';') + '|' + d.join(','); };
-const turn = F => ({ cells: F.cells.map(([x, y]) => [-y, x]), dot: [-F.dot[1], F.dot[0]] });
-const flipX = F => ({ cells: F.cells.map(([x, y]) => [-x, y]), dot: [-F.dot[0], F.dot[1]] });
-const flipY = F => ({ cells: F.cells.map(([x, y]) => [x, -y]), dot: [F.dot[0], -F.dot[1]] });
+const marks = F => [F.dot].concat(F.ring ? [F.ring] : []);
+const sig = F => { const all = normSet(F.cells.concat(marks(F))), ms = all.splice(F.cells.length); return all.map(p => p.join(',')).sort().join(';') + '|' + ms.map(p => p.join(',')).join('|'); };
+const mapF = (F, f) => { const o = { cells: F.cells.map(f), dot: f(F.dot) }; if (F.ring) o.ring = f(F.ring); return o; };
+const turn = F => mapF(F, ([x, y]) => [-y, x]);   // a quarter turn clockwise on screen (y points down)
+const flipX = F => mapF(F, ([x, y]) => [-x, y]);
+const flipY = F => mapF(F, ([x, y]) => [x, -y]);
 const turns = F => { const out = []; let x = F; for (let k = 0; k < 4; k++) { out.push(sig(x)); x = turn(x); } return out; };
 function checkOdd(q) {
   const figs = q.meta.figs, groups = [];
@@ -57,13 +59,14 @@ function checkOdd(q) {
   else if (!turns(flipX(figs[triple[0][0]])).includes(sig(figs[q.answer]))) bad(q.id, 'odd figure is not a mirror image of the others');
 }
 function checkMirror(q) {
-  const want = sig(flipX(q.meta.base)), got = q.meta.figs.map(sig);
+  const want = q.meta.ext ? sig(turn(flipX(q.meta.base))) : sig(flipX(q.meta.base)), got = q.meta.figs.map(sig);
   if (got[q.answer] !== want) bad(q.id, 'answer is not the left-right mirror image');
   if (got.filter(g => g === want).length !== 1) bad(q.id, 'more than one option is the mirror image');
   if (new Set(got).size !== 4) bad(q.id, 'two options are the same figure');
   if (got.includes(sig(q.meta.base))) bad(q.id, 'an option is the unchanged example');
   const other = got.filter((g, i) => i !== q.answer);
-  if (!other.includes(sig(flipY(q.meta.base)))) bad(q.id, 'no upside-down decoy');
+  if (!q.meta.ext && !other.includes(sig(flipY(q.meta.base)))) bad(q.id, 'no upside-down decoy');
+  if (q.meta.ext && !other.includes(sig(flipX(q.meta.base)))) bad(q.id, 'no reflect-only decoy');
 }
 
 // ---------------------------------------------------------------- sequences: infer each step from the frames, then predict
@@ -73,6 +76,17 @@ function predict(kind, fr) {
   if (kind === 'arrow') { const da = step('a', 8), ds = step('s', 4); return da === null || ds === null ? null : { a: md(fr[3].a + da, 8), s: md(fr[3].s + ds, 4) }; }
   if (kind === 'pie') { const dp = step('p', 8), dq = step('q', 8); return dp === null || dq === null ? null : { p: md(fr[3].p + dp, 8), q: md(fr[3].q + dq, 8) }; }
   if (kind === 'clock') { const dl = step('l', 8), ds = step('s', 8); return dl === null || ds === null ? null : { l: md(fr[3].l + dl, 8), s: md(fr[3].s + ds, 8) }; }
+  if (kind === 'pie2') { const db = step('b', 8), dg = step('g', 8); return db === null || dg === null ? null : { b: md(fr[3].b + db, 8), g: md(fr[3].g + dg, 8) }; }
+  if (kind === 'accel') {
+    const d = [1, 2, 3].map(t => md(fr[t].p - fr[t - 1].p, 8)), dq = step('q', 8);
+    if (dq === null || md(d[1] - d[0], 8) !== 1 || md(d[2] - d[1], 8) !== 1) return null;
+    return { p: md(fr[3].p + d[2] + 1, 8), q: md(fr[3].q + dq, 8) };
+  }
+  if (kind === 'zigzag') {
+    const d = [1, 2, 3].map(t => md(fr[t].a - fr[t - 1].a, 8)), ds = step('s', 4);
+    if (ds === null || d[0] !== d[2] || d[0] === d[1]) return null;   // forward, back, forward: next comes the back step
+    return { a: md(fr[3].a + d[1], 8), s: md(fr[3].s + ds, 4) };
+  }
   if (kind === 'poly') {
     const ok = [1, 2, 3].every(t => fr[t].n === fr[t - 1].n + 1 && fr[t].mid !== fr[t - 1].mid);
     return ok ? { n: fr[3].n + 1, mid: !fr[3].mid } : null;
@@ -142,8 +156,85 @@ function checkAnalogy(q) {
   if (new Set(opts.map(key)).size !== 4) bad(q.id, 'analogy: duplicate options');
 }
 
+// ---------------------------------------------------------------- extreme: two dots
+function checkDot2(q) {
+  const m = q.meta, regionOf = (t, pt) => ['C', 'S', 'T'].filter(k => inPoly(poly(t.shapes.find(s => s.k === k)), pt.x, pt.y)).join('');
+  for (const t of [m.example].concat(m.tiles)) {
+    for (const pt of [t.b, t.w]) {
+      const clear = Math.min(...t.shapes.map(s => distPoly(poly(s), pt.x, pt.y)));
+      if (clear < 8) bad(q.id, `a dot is only ${clear.toFixed(1)}px from an outline`);
+    }
+    if (Math.hypot(t.b.x - t.w.x, t.b.y - t.w.y) < 16) bad(q.id, 'the two dots are too close together');
+  }
+  if (regionOf(m.example, m.example.b) !== m.M1 || regionOf(m.example, m.example.w) !== m.M2) bad(q.id, 'example dots are not where intended');
+  const hits = m.tiles.map((t, i) => (regionOf(t, t.b) === m.M1 && regionOf(t, t.w) === m.M2 ? i : -1)).filter(i => i >= 0);
+  if (hits.length !== 1 || hits[0] !== q.answer) bad(q.id, `two-dot options matching the example: ${hits} (answer ${q.answer})`);
+}
+
+// ---------------------------------------------------------------- extreme: lines that cancel, checked with sets of named lines
+function checkXor(q) {
+  const toSet = m => new Set(['across', 'upright', 'diag1', 'diag2', 'circle'].filter((n, i) => m & (1 << i)));
+  const ops = {
+    onlyOne: (a, b) => new Set([...a, ...b].filter(x => a.has(x) !== b.has(x))),
+    either: (a, b) => new Set([...a, ...b]),
+    both: (a, b) => new Set([...a].filter(x => b.has(x))),
+    firstOnly: (a, b) => new Set([...a].filter(x => !b.has(x))),
+    secondOnly: (a, b) => new Set([...b].filter(x => !a.has(x))),
+  };
+  const g = q.meta.grid.map(row => row.map(toSet)), key = st => [...st].sort().join('+');
+  const preds = new Set(); let xorFits = false;
+  for (const [name, f] of Object.entries(ops)) {
+    if ([0, 1].every(i => key(g[i][2]) === key(f(g[i][0], g[i][1])))) { preds.add(key(f(g[2][0], g[2][1]))); if (name === 'onlyOne') xorFits = true; }
+    if ([0, 1].every(j => key(g[2][j]) === key(f(g[0][j], g[1][j])))) preds.add(key(f(g[0][2], g[1][2])));
+  }
+  if (!xorFits || preds.size !== 1) { bad(q.id, `cancel grid: ${preds.size} different answers fit`); return; }
+  const want = [...preds][0], hits = q.meta.opts.map((m, i) => (key(toSet(m)) === want ? i : -1)).filter(i => i >= 0);
+  if (hits.length !== 1 || hits[0] !== q.answer) bad(q.id, `cancel grid: options matching ${hits} (answer ${q.answer})`);
+  if (q.meta.opts.some(m => !m)) bad(q.id, 'cancel grid: an empty option');
+}
+
+// ---------------------------------------------------------------- extreme: count the triangles by brute force
+function checkCount(q) {
+  const { apex: [ax, ay], base: by, xs, ys, T } = q.meta, xL = y => ax - 48 * (y - ay) / (by - ay), xR = y => ax + 48 * (y - ay) / (by - ay);
+  const segs = xs.map(x => [[ax, ay], [x, by]]).concat(ys.concat([by]).map(y => [[xL(y), y], [xR(y), y]]));
+  const onSeg = (s, p) => { const [[x1, y1], [x2, y2]] = s, cr = (x2 - x1) * (p[1] - y1) - (y2 - y1) * (p[0] - x1); return Math.abs(cr) < 1e-6 * Math.hypot(x2 - x1, y2 - y1) * 100 && p[0] >= Math.min(x1, x2) - 1e-6 && p[0] <= Math.max(x1, x2) + 1e-6 && p[1] >= Math.min(y1, y2) - 1e-6 && p[1] <= Math.max(y1, y2) + 1e-6; };
+  const pts = [];
+  const addPt = p => { if (!pts.some(o => Math.hypot(o[0] - p[0], o[1] - p[1]) < 1e-6)) pts.push(p); };
+  for (const s of segs) { addPt(s[0]); addPt(s[1]); }
+  for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+    const [[x1, y1], [x2, y2]] = segs[i], [[x3, y3], [x4, y4]] = segs[j], den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+    if (Math.abs(den) < 1e-9) continue;
+    const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den, p = [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+    if (onSeg(segs[i], p) && onSeg(segs[j], p)) addPt(p);
+  }
+  const joined = (a, b) => segs.some(s => onSeg(s, a) && onSeg(s, b));
+  let count = 0;
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) for (let k = j + 1; k < pts.length; k++) {
+    const [a, b, c] = [pts[i], pts[j], pts[k]], area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (Math.abs(area) > 1e-6 && joined(a, b) && joined(b, c) && joined(a, c)) count++;
+  }
+  if (count !== T) bad(q.id, `triangle count is ${count}, puzzle says ${T}`);
+  if (q.meta.opts[q.answer] !== count) bad(q.id, `answer option shows ${q.meta.opts[q.answer]}, real count ${count}`);
+  if (q.meta.opts.filter(v => v === count).length !== 1) bad(q.id, 'the real count appears more than once');
+}
+
+// ---------------------------------------------------------------- extreme: analogies with every turn, flip and swap combination
+function checkAnalogy4(q) {
+  const { A, B, C, opts } = q.meta, key = s => `${s.big}|${s.d}|${s.o}|${s.h}`;
+  const maps = { id: d => d, r90: d => d + 90, r180: d => d + 180, r270: d => d + 270, flipLR: d => -d, flipTB: d => 180 - d, diagTLBR: d => 270 - d, diagTRBL: d => 90 - d };
+  const go = (s, m, sw) => { const f = x => norm360(maps[m](x * 45)) / 45; const d = f(s.d), o = f(s.o); return { big: s.big, d: sw ? o : d, o: sw ? d : o, h: f(s.h) }; };
+  const fitsAB = [];
+  for (const m of Object.keys(maps)) for (const sw of [false, true]) if ((m !== 'id' || sw) && key(go(A, m, sw)) === key(B)) fitsAB.push([m, sw]);
+  if (fitsAB.length !== 1) { bad(q.id, `extreme analogy: ${fitsAB.length} changes turn A into B`); return; }
+  const want = key(go(C, fitsAB[0][0], fitsAB[0][1]));
+  const hits = opts.map((o, i) => (key(o) === want ? i : -1)).filter(i => i >= 0);
+  if (hits.length !== 1 || hits[0] !== q.answer) bad(q.id, `extreme analogy: options matching ${hits} (answer ${q.answer})`);
+  if (new Set(opts.map(key)).size !== 4) bad(q.id, 'extreme analogy: duplicate options');
+}
+
 // ---------------------------------------------------------------- run
-const CHECK = { dot: checkDot, odd: checkOdd, mirror: checkMirror, sequence: checkSeq, grid: checkGrid, analogy: checkAnalogy };
+const CHECK = { dot: checkDot, odd: checkOdd, mirror: checkMirror, sequence: checkSeq, grid: checkGrid, analogy: q => (q.meta.ext ? checkAnalogy4(q) : checkAnalogy(q)),
+  dot2: checkDot2, xor: checkXor, count: checkCount };
 const L = ['A', 'B', 'C', 'D'];
 let total = 0;
 for (let n = 1; n <= P.TESTS; n++) {
