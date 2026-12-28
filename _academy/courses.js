@@ -17,7 +17,7 @@
     '201':{id:'201',code:'BA201',name:'Pocket MBA',icon:'🎓',store:'nucor-pocket-mba-v1',data:window.MBA201||{},
       tag:'Strategy, management, marketing, law, economics, finance and IT',
       blurb:'The Pocket MBA, made practical: seven chapters from business strategy and operations to IT, with the book’s own review questions.',
-      course:{eyebrow:'BA201 · Pocket MBA · Nucor team edition · built by JH',headline:'The Pocket MBA, made practical.',
+      course:{eyebrow:'BA201 · Pocket MBA · Nucor team edition',headline:'The Pocket MBA, made practical.',
         lede:'Seven chapters. Every lesson opens with what you will learn, highlights the vocabulary that matters, tests you as you go, and ties the ideas back to how Nucor does business.',
         footer:'Source: Pocket MBA (pp. 1–300 as supplied). Reading text, tables, figures, glossary definitions and review questions are reproduced from the supplied book; takeaways, Nucor lens examples, quick checks, equations and diagrams are added study aids. Illustrative numbers are not Nucor data.',
         chapters:Object.keys(ch201).map(Number).sort((a,b)=>a-b).map(n=>({n,badge:String(n),title:ch201[n].title,tagline:ch201[n].tagline||''}))},

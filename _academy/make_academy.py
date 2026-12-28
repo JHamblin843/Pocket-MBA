@@ -252,7 +252,7 @@ rep("<li>Questions come from the lessons’ quick checks, mixed across every cha
 rep("function renderHome(){",
     "/* ---------- academy home: both courses ---------- */\n"
     "function renderAcademy(){\n"
-    "  let h='<div class=\"hero\"><div class=\"eyebrow\">Nucor team edition · built by JH</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. "
+    "  let h='<div class=\"hero\"><div class=\"eyebrow\">Nucor team edition</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. "
     "Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. "
     "Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';\n"
     "  h+='<div class=\"grid acgrid\">'+CIDS.map(id=>withCourse(id,()=>{\n"
