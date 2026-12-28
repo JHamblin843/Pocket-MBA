@@ -1,4 +1,4 @@
-# Nucor Team Academy: BA101 Business Acumen, BA201 Pocket MBA and BA-TAG
+# Nucor Team Academy: BA101 Business Acumen, BA201 Pocket MBA, BA-TAG and IQ Brain Puzzles
 
 **One page, three study guides:** https://jhamblin843.github.io/Pocket-MBA/
 
