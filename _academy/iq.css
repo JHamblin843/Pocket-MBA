@@ -14,6 +14,7 @@
 .iqstem-dot svg{max-width:150px}.iqstem-mirror svg{max-width:210px}.iqstem-grid svg{max-width:270px}
 .iqstem-sequence svg,.iqstem-analogy svg{max-width:720px}
 .iqopts{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:12px}
+.iqopts.n5{grid-template-columns:repeat(5,minmax(0,160px));gap:10px}
 .iqopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:12px;border:2px solid transparent;background:transparent;cursor:pointer;color:var(--text)}
 .iqopt svg{display:block;width:100%;height:auto;border-radius:6px}
 .iqopt b{font-size:18px;line-height:1}
@@ -32,7 +33,7 @@
 .iqnav a{display:flex;align-items:center;justify-content:center;height:28px;border-radius:7px;border:1px solid var(--line);color:var(--text2);text-decoration:none;font-weight:700;font-size:12px}
 .iqnav a.done{background:var(--soft);color:var(--text);border-color:var(--accent)}
 .iqnav a.on{outline:2px solid var(--accent);outline-offset:1px;color:var(--text)}
-@media (max-width:640px){.iqopts{grid-template-columns:repeat(2,minmax(0,1fr))}.iqctl .grow{flex-basis:100%;order:3}}
+@media (max-width:640px){.iqopts{grid-template-columns:repeat(2,minmax(0,1fr))}.iqopts.n5{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.iqctl .grow{flex-basis:100%;order:3}}
 /* tiers: a coloured dot beside each tier's name */
 .iqt1{--tier:var(--ok)}.iqt2{--tier:var(--blue)}.iqt3{--tier:var(--warn)}.iqt4{--tier:var(--bad)}
 .iqtier{display:flex;justify-content:space-between;align-items:baseline;margin:6px 10px 3px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2)}

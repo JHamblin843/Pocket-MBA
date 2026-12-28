@@ -232,10 +232,76 @@ function checkAnalogy4(q) {
   if (new Set(opts.map(key)).size !== 4) bad(q.id, 'extreme analogy: duplicate options');
 }
 
+// ---------------------------------------------------------------- which one doesn't belong: every rule re-derived from the drawing specs
+const vertsOf = p => Array.from({ length: p.n }, (_, i) => { const a = (p.rot - 90 + i * 360 / p.n + (p.jit ? p.jit[i] : 0)) * Math.PI / 180, rr = p.r * (p.irr ? p.irr[i] : 1); return [p.cx + rr * Math.cos(a), p.cy + rr * Math.sin(a)]; });
+const widest = V => Math.max(...V.map((p, i) => { const a = V[(i + V.length - 1) % V.length], b = V[(i + 1) % V.length]; const u = [a[0] - p[0], a[1] - p[1]], w = [b[0] - p[0], b[1] - p[1]]; return Math.acos((u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w))) * 180 / Math.PI; }));
+function oneOut(q, rule, attrs) {  // the rule must split 4-1 with the answer alone; no other attribute may single out another figure
+  const split = vals => { const c = {}; vals.forEach(v => { c[JSON.stringify(v)] = (c[JSON.stringify(v)] || 0) + 1; }); return vals.map((v, i) => (c[JSON.stringify(v)] === 1 ? i : -1)).filter(i => i >= 0); };
+  const kinds = new Set(rule.map(v => JSON.stringify(v))).size, lone = split(rule);
+  if (kinds !== 2 || lone.length !== 1 || lone[0] !== q.answer) bad(q.id, `${q.meta.fam}: rule values ${JSON.stringify(rule)} don't single out the answer (${q.answer})`);
+  for (const [name, vals] of Object.entries(attrs)) { const l = split(vals); if (l.length === 1 && l[0] !== q.answer) bad(q.id, `${q.meta.fam}: '${name}' singles out figure ${l[0]}, not the answer`); }
+}
+function checkOddx(q) {
+  const F = q.meta.figs, fam = q.meta.fam;
+  if (q.options.length !== 5 || F.length !== 5) { bad(q.id, 'odd-one-out puzzles need five figures'); return; }
+  const parts = (f, k) => f.filter(x => x.k === k);
+  if (fam === 'inside') {
+    oneOut(q, F.map(f => inPoly(vertsOf(f[0]), f[1].cx, f[1].cy)), { parity: F.map(f => f[0].n % 2) });
+    F.forEach(f => { if (distPoly(vertsOf(f[0]), f[1].cx, f[1].cy) < 8) bad(q.id, 'inside: a dot is too close to its outline'); });
+  } else if (fam === 'sides') {
+    oneOut(q, F.map(f => f[0].n), { fill: F.map(f => f[0].fill) });
+    F.forEach(f => { if (widest(vertsOf(f[0])) > 162) bad(q.id, 'sides: a corner is too flat to see'); });
+  } else if (fam === 'balance') {
+    const b = F.map(f => f.filter(x => x.black).length), w = F.map(f => f.filter(x => !x.black).length);
+    oneOut(q, b.map((v, i) => v === w[i]), { total: b.map((v, i) => v + w[i]) });
+  } else if (fam === 'inner') {
+    oneOut(q, F.map(f => f[0].n === f[1].n), {});
+    F.forEach(f => { const V = vertsOf(f[0]); if (!vertsOf(f[1]).every(([x, y]) => inPoly(V, x, y))) bad(q.id, 'inner: the small shape pokes out'); });
+  } else if (fam === 'dotsides') {
+    const d = F.map(f => parts(f, 'dot').length);
+    oneOut(q, F.map((f, i) => d[i] === f[0].n), { sides: F.map(f => f[0].n), dots: d });
+    F.forEach(f => { const V = vertsOf(f[0]); if (!parts(f, 'dot').every(x => inPoly(V, x.cx, x.cy))) bad(q.id, 'dotsides: a dot is outside its shape'); });
+  } else if (fam === 'count') {
+    const blk = F.map(f => f.filter(x => x.k === 'dot' || x.black).length);
+    oneOut(q, F.map(f => f.length), { black: blk, white: F.map((f, i) => f.length - blk[i]) });
+    F.forEach(f => f.forEach((a, i) => f.slice(i + 1).forEach(b => { if (Math.hypot(a.cx - b.cx, a.cy - b.cy) < 17) bad(q.id, 'count: two circles overlap'); })));
+  } else if (fam === 'mirror5') {
+    const figs = F.map(f => f[0].F), groups = [];
+    figs.forEach((f, i) => { const g = groups.find(gr => turns(figs[gr[0]]).includes(sig(f))); g ? g.push(i) : groups.push([i]); });
+    const four = groups.find(g => g.length === 4), one = groups.find(g => g.length === 1);
+    if (!four || !one || one[0] !== q.answer) bad(q.id, `mirror5: rotation groups ${JSON.stringify(groups)} (answer ${q.answer})`);
+    else if (!turns(flipX(figs[four[0]])).includes(sig(figs[q.answer]))) bad(q.id, 'mirror5: the odd one is not a mirror image');
+    else if (new Set(four.map(i => sig(figs[i]))).size !== 4) bad(q.id, 'mirror5: two figures are turned the same way');
+  } else if (fam === 'arc') {
+    oneOut(q, F.map(f => f[0].dir), {});
+  } else if (fam === 'sym') {
+    const g = F.map(f => f[0]), n = g[0].n, m = n - 1, has = (G, r, c) => G.cells.includes(r * n + c);
+    const lines = G => [[(r, c) => [r, m - c]], [(r, c) => [m - r, c]], [(r, c) => [c, r]], [(r, c) => [m - c, m - r]]].map(([f]) => G.cells.every(i => { const [a, b] = f(Math.floor(i / n), i % n); return has(G, a, b); }));
+    const half = G => G.cells.every(i => has(G, m - Math.floor(i / n), m - (i % n)));
+    oneOut(q, g.map(G => lines(G).some(Boolean)), { centre: g.map(G => (n === 3 ? G.cells.includes(4) : null)), corners: g.map(G => G.cells.filter(i => [0, m, n * m, n * n - 1].includes(i)).length), turned: g.map(half) });
+    if (half(g[q.answer])) bad(q.id, 'sym: the odd grid looks the same turned halfway round');
+  } else if (fam === 'pointer') {
+    const target = F.map(f => {
+      const A = f[0], ux = A.x2 - A.x1, uy = A.y2 - A.y1, ang = (x, y) => { const vx = x - A.x2, vy = y - A.y2; return Math.acos((ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy))) * 180 / Math.PI; };
+      const d = ang(f[1].cx, f[1].cy), s = ang(f[2].cx, f[2].cy);
+      if (Math.min(d, s) > 4 || Math.max(d, s) < 30) bad(q.id, `pointer: arrow aims are unclear (${d.toFixed(1)}°, ${s.toFixed(1)}°)`);
+      return d < s ? 'dot' : 'square';
+    });
+    const nearer = F.map(f => Math.hypot(f[1].cx - f[0].x2, f[1].cy - f[0].y2) < Math.hypot(f[2].cx - f[0].x2, f[2].cy - f[0].y2));
+    oneOut(q, target, { dotNearer: nearer });
+  } else if (fam === 'corners') {
+    const K = { C: 0, T: 3, S: 4, P: 5, H: 6 }, kinds = F.map(f => f.map(x => x.kind));
+    const at = {}; for (const k of 'CTSPH') at[k] = kinds.map(ks => ks.filter(x => x === k).length);
+    oneOut(q, kinds.map(ks => ks.reduce((a, k) => a + K[k], 0)), Object.assign({ shapes: kinds.map(ks => ks.length), kinds: kinds.map(ks => new Set(ks).size) }, at));
+  } else if (fam === 'arc2') {
+    oneOut(q, F.map(f => f[0].dir === f[1].dir), { outer: F.map(f => f[0].dir), inner: F.map(f => f[1].dir) });
+  } else bad(q.id, 'unknown odd-one-out family ' + fam);
+}
+
 // ---------------------------------------------------------------- run
 const CHECK = { dot: checkDot, odd: checkOdd, mirror: checkMirror, sequence: checkSeq, grid: checkGrid, analogy: q => (q.meta.ext ? checkAnalogy4(q) : checkAnalogy(q)),
-  dot2: checkDot2, xor: checkXor, count: checkCount };
-const L = ['A', 'B', 'C', 'D'];
+  dot2: checkDot2, xor: checkXor, count: checkCount, oddx: checkOddx };
+const L = ['A', 'B', 'C', 'D', 'E'];
 let total = 0;
 for (let n = 1; n <= P.TESTS; n++) {
   const ps = P.test(n);
@@ -243,8 +309,9 @@ for (let n = 1; n <= P.TESTS; n++) {
   if (new Set(ps.map(q => q.id)).size !== ps.length) bad(`test ${n}`, 'duplicate ids');
   for (const q of ps) {
     total++; counts[q.type] = (counts[q.type] || 0) + 1;
-    if (!(q.answer >= 0 && q.answer < 4) || q.options.length !== 4) bad(q.id, 'bad answer index or option count');
-    if (new Set(q.options).size !== 4) bad(q.id, 'two options draw the same picture');
+    const want = q.type === 'oddx' ? 5 : 4;
+    if (!(q.answer >= 0 && q.answer < want) || q.options.length !== want) bad(q.id, 'bad answer index or option count');
+    if (new Set(q.options).size !== q.options.length) bad(q.id, 'two options draw the same picture');
     if (!q.hint || q.hint.length < 30) bad(q.id, 'missing hint');
     const why = q.why(L);
     if (!why.includes(L[q.answer])) bad(q.id, 'explanation does not name the answer');

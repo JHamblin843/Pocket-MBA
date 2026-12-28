@@ -14,15 +14,17 @@ All three courses are built the same way: chapters with key takeaways, hover-and
 
 ## IQ Brain Puzzles
 
-The fourth tab in the ribbon, **IQ Brain Puzzles** (https://jhamblin843.github.io/Pocket-MBA/#iq/home), holds 22 tests of 15 original visual puzzles in six kinds: the dot in the shapes, odd one out, what comes next, complete the grid, analogies and mirror images. The ribbon and the tests page group them by tier: **Warm-up** (tests 1–7), **Moderate** (8–14), **Hard** (15–20) and **Extreme** (21–22).
+The fourth tab in the ribbon, **IQ Brain Puzzles** (https://jhamblin843.github.io/Pocket-MBA/#iq/home), holds 22 tests of 15 original visual puzzles. **11 of every 15 are “Which one doesn’t belong?”**: five figures (A–E), four of which follow the same rule. The other 4 keep a mix of the earlier kinds: the dot in the shapes, what comes next, complete the grid, analogies and mirror images (four choices each). The ribbon and the tests page group them by tier: **Warm-up** (tests 1–7), **Moderate** (8–14), **Hard** (15–20) and **Extreme** (21–22).
+
+The “Which one doesn’t belong?” puzzles come in 12 rule families that get harder by tier: a dot inside its shape, the same number of sides, as many black circles as white, a small shape that copies the big one, as many dots as sides, the same dot count, mirror images among turned copies, arrows that all turn the same way, a line of symmetry (3×3, then 4×4), an arrow aimed at the dot, corners that add up to the same total, and pairs of arrows turning opposite ways.
 
 The two Extreme tests use harder kinds modeled on the toughest classic test items: two dots that must both match, odd-one-out figures with two markers, sequences whose steps grow or zigzag, grids where lines that appear twice cancel out, analogies with two changes at once, reflect-then-turn figures, and counting every triangle in a divided figure.
 
 - Every puzzle has a **💡 Hint** button. Finishing a test shows the score and every puzzle with its answer and an explanation.
-- Each test always holds the same 15 puzzles (they're generated from fixed seeds), but every attempt **shuffles the puzzle order and the A–D choices**. **🎲 Random test** picks a test you haven't taken yet.
-- Scores are saved in each person's browser (key `nucor-iq-v1`), like the courses' progress.
+- Each test always holds the same 15 puzzles (they're generated from fixed seeds), but every attempt **shuffles the puzzle order and the answer choices**. **🎲 Random test** picks a test you haven't taken yet.
+- Scores are saved in each person's browser (key `nucor-iq-v1`), like the courses' progress. When the puzzles change, bump `VERSION` in `iq/puzzles.js`: saved scores are then labeled "New puzzles since you took it", their old answer keys are dropped, and the next attempt replaces them.
 - Files: `iq/puzzles.js` makes and draws the puzzles; `_academy/iq.js` and `_academy/iq.css` are the tab's screens, added to the page by `_academy/make_academy.py`.
-- `node iq/check.js` re-checks all 330 puzzles with separately written geometry and logic: exactly one right answer per puzzle, no two choices alike, and every dot well clear of the lines. Run it after any change to `iq/puzzles.js`.
+- `node iq/check.js` re-checks all 330 puzzles with separately written geometry and logic: exactly one right answer per puzzle, no two choices alike, and every dot well clear of the lines. For “Which one doesn’t belong?” it re-derives each figure's rule and its other features (shape, count, color mix and so on) and checks that only the answer stands out. Run it after any change to `iq/puzzles.js`.
 - These are practice puzzles in the style of IQ tests; they don't measure IQ.
 
 ## Links

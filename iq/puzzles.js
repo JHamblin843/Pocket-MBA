@@ -7,7 +7,7 @@
        hint, why(L) -> explanation, where L[i] is the letter now showing on option i, meta (for checking) } */
 (function (root) {
   'use strict';
-  const TESTS = 22, PER = 15;
+  const TESTS = 22, PER = 15, VERSION = 2;  // bump VERSION whenever any test's puzzles change
 
   // ---------------------------------------------------------------- seeded random numbers (mulberry32)
   function makeRng(seed) {
@@ -643,29 +643,297 @@
     }
   }
 
+
+  // ================================================================ 7. Which one doesn't belong? Five figures; four follow a rule, one breaks it
+  // Each family returns figure specs (drawn by drawSpec), the odd one's position, and per-figure attributes.
+  // A puzzle is kept only if the rule splits 4-1 and no other attribute singles out a different figure.
+  const NAME = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 7: 'heptagon', 8: 'octagon' };
+  const FILLC = { none: 'none', black: INK, gray: GRAY, white: '#fff' };
+  function polyVerts(p) {
+    const out = [];
+    for (let i = 0; i < p.n; i++) {
+      const a = (p.rot - 90 + i * 360 / p.n + (p.jit ? p.jit[i] : 0)) * Math.PI / 180, rr = p.r * (p.irr ? p.irr[i] : 1);
+      out.push([n1(p.cx + rr * Math.cos(a)), n1(p.cy + rr * Math.sin(a))]);
+    }
+    return out;
+  }
+  function inV(V, x, y) {
+    let c = false;
+    for (let i = 0, j = V.length - 1; i < V.length; j = i++) {
+      const [xi, yi] = V[i], [xj, yj] = V[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  const edgeV = (V, x, y) => Math.min(...V.map((p, i) => segDist(p, V[(i + 1) % V.length], x, y)));
+  const maxAngle = V => Math.max(...V.map((p, i) => {  // the widest interior angle, in degrees: near 180 means a corner is hard to see
+    const a = V[(i + V.length - 1) % V.length], b = V[(i + 1) % V.length], u = [a[0] - p[0], a[1] - p[1]], w = [b[0] - p[0], b[1] - p[1]];
+    return Math.acos((u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w))) * 180 / Math.PI;
+  }));
+  function arcSvg(cx, cy, R, a0, len, dir, w) {
+    const P = a => [cx + R * Math.sin(a * Math.PI / 180), cy - R * Math.cos(a * Math.PI / 180)], a1 = a0 + dir * len, [x0, y0] = P(a0), [x1, y1] = P(a1);
+    const rad = a1 * Math.PI / 180, tx = dir * Math.cos(rad), ty = dir * Math.sin(rad), nx = -ty, ny = tx;
+    return `<path d="M${n1(x0)} ${n1(y0)}A${R} ${R} 0 ${len > 180 ? 1 : 0} ${dir > 0 ? 1 : 0} ${n1(x1)} ${n1(y1)}" fill="none" stroke="${INK}" stroke-width="${w || 3}"/>` +
+      `<polygon points="${n1(x1 + 7 * tx)},${n1(y1 + 7 * ty)} ${n1(x1 - 7 * tx + 7 * nx)},${n1(y1 - 7 * ty + 7 * ny)} ${n1(x1 - 7 * tx - 7 * nx)},${n1(y1 - 7 * ty - 7 * ny)}" fill="${INK}"/>` + dot(x0, y0, 3.5);
+  }
+  function smallSvg(k, x, y) {
+    return k === 'C' ? `<circle cx="${x}" cy="${y}" r="12" ${S}/>` : k === 'T' ? `<polygon points="${pts(3, x, y + 2, 15, 0)}" ${S}/>` :
+      `<polygon points="${pts({ S: 4, P: 5, H: 6 }[k], x, y, 15, { S: 45, P: 0, H: 30 }[k])}" ${S}/>`;
+  }
+  const pts = (n, cx, cy, r, rot) => Array.from({ length: n }, (_, i) => { const a = (rot - 90 + i * 360 / n) * Math.PI / 180; return n1(cx + r * Math.cos(a)) + ',' + n1(cy + r * Math.sin(a)); }).join(' ');
+  function drawSpec(f) {
+    switch (f.k) {
+      case 'poly': return `<polygon points="${polyVerts(f).map(p => p.join(',')).join(' ')}" fill="${FILLC[f.fill || 'none']}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      case 'dot': return dot(f.cx, f.cy, f.r || 5);
+      case 'ball': return `<circle cx="${f.cx}" cy="${f.cy}" r="8.5" fill="${f.black ? INK : '#fff'}" stroke="${INK}" stroke-width="2.4"/>`;
+      case 'arc': return (f.track ? `<circle cx="${f.cx}" cy="${f.cy}" r="${f.R}" fill="none" stroke="#d6d6d6" stroke-width="2"/>` : '') + arcSvg(f.cx, f.cy, f.R, f.a0, f.len, f.dir, f.w);
+      case 'grid': { const cs = f.n === 3 ? 26 : 21, o = 60 - f.n * cs / 2; let h = ''; for (let i = 0; i < f.n * f.n; i++) h += `<rect x="${o + (i % f.n) * cs}" y="${o + Math.floor(i / f.n) * cs}" width="${cs}" height="${cs}" fill="${f.cells.includes(i) ? INK : '#fff'}" stroke="${INK}" stroke-width="2.2"/>`; return h; }
+      case 'arrow': { const dx = f.x2 - f.x1, dy = f.y2 - f.y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, bx = f.x2 - 12 * ux, by = f.y2 - 12 * uy;
+        return `<line x1="${n1(f.x1)}" y1="${n1(f.y1)}" x2="${n1(bx)}" y2="${n1(by)}" ${S}/><polygon points="${n1(f.x2)},${n1(f.y2)} ${n1(bx - 7 * uy)},${n1(by + 7 * ux)} ${n1(bx + 7 * uy)},${n1(by - 7 * ux)}" fill="${INK}"/>`; }
+      case 'sq': return `<rect x="${n1(f.cx - 6)}" y="${n1(f.cy - 6)}" width="12" height="12" fill="${INK}"/>`;
+      case 'polyo': return gridSvg(f.F, f.F.cells.length >= 6 ? 24 : 26);
+      case 'small': return smallSvg(f.kind, f.cx, f.cy);
+    }
+    return '';
+  }
+  const othersOf = (L, odd) => listWords([0, 1, 2, 3, 4].filter(i => i !== odd).map(i => L[i]));
+  function standsOutOnlyOdd(attrs, odd) {
+    for (const k of Object.keys(attrs[0])) {
+      const vals = attrs.map(a => JSON.stringify(a[k])), cnt = {};
+      vals.forEach(v => { cnt[v] = (cnt[v] || 0) + 1; });
+      const singles = vals.map((v, i) => (cnt[v] === 1 ? i : -1)).filter(i => i >= 0);
+      if (k === 'rule') { if (Object.keys(cnt).length !== 2 || singles.length !== 1 || singles[0] !== odd) return false; }
+      else if (singles.length === 1 && singles[0] !== odd) return false;
+    }
+    return true;
+  }
+  function spotIn(r, V, inside, clearance, tries) {
+    for (let t = 0; t < (tries || 400); t++) {
+      const x = r.int(10, 110), y = r.int(10, 110);
+      if (inV(V, x, y) === inside && edgeV(V, x, y) >= clearance) return [x, y];
+    }
+    return null;
+  }
+  function clusterDots(k, cx, cy) {
+    const per = k > 4 ? 3 : 2, rows = Math.ceil(k / per), out = [];
+    for (let i = 0; i < k; i++) { const row = Math.floor(i / per), inRow = Math.min(per, k - row * per), col = i - row * per; out.push({ k: 'dot', cx: n1(cx + (col - (inRow - 1) / 2) * 14), cy: n1(cy + (row - (rows - 1) / 2) * 14), r: 4.5 }); }
+    return out;
+  }
+  const FAM = {
+    inside(r) {  // the dot is inside the shape, except in one figure
+      const ns = r.shuffle([3, 4, 5, 6, 8]), odd = r.int(0, 4), figs = [];
+      for (let i = 0; i < 5; i++) {
+        const P = { k: 'poly', n: ns[i], cx: r.int(56, 64), cy: r.int(56, 64), r: r.int(34, 39), rot: r.int(0, 359) }, p = spotIn(r, polyVerts(P), i !== odd, 9);
+        if (!p) return null;
+        figs.push([P, { k: 'dot', cx: p[0], cy: p[1] }]);
+      }
+      return { figs, odd, attrs: ns.map((n, i) => ({ rule: i !== odd, parity: n % 2 })),
+        hint: 'Look at where the dot is in each figure, compared with its shape.',
+        why: L => `In every figure except ${L[odd]}, the dot is inside the shape. ${L[odd]}'s dot sits outside its ${NAME[ns[odd]]}.` };
+    },
+    sides(r, level) {  // all the same number of sides but one
+      const N = level === 1 ? r.pick([3, 4, 5]) : level === 2 ? r.pick([4, 5, 6]) : r.pick([5, 6, 7]);
+      const N2 = N === 3 ? 4 : r.pick([N - 1, N + 1].filter(v => v >= 3 && v <= 8)), odd = r.int(0, 4);
+      const fills = r.shuffle(level === 1 && r.f() < 0.4 ? ['none', 'none', 'none', 'none', 'none'] : ['gray', 'gray', 'none', 'none', 'none']), figs = [];
+      for (let i = 0; i < 5; i++) {
+        const n = i === odd ? N2 : N;
+        const P = { k: 'poly', n, cx: 60, cy: 60, r: r.int(34, 40), rot: r.int(0, 359), fill: fills[i] };
+        if (level >= 2) { P.irr = Array.from({ length: n }, () => r.int(74, 100) / 100); P.jit = Array.from({ length: n }, () => r.int(-9, 9)); }
+        if (maxAngle(polyVerts(P)) > 158) return null;  // every corner must be easy to see
+        figs.push([P]);
+      }
+      return { figs, odd, attrs: figs.map((f, i) => ({ rule: f[0].n === N, fill: f[0].fill })),
+        hint: 'Count the corners of every shape. Shading, size and tilt don\u2019t matter here.',
+        why: L => `${othersOf(L, odd)} each have ${N} sides. ${L[odd]} has ${N2}.` };
+    },
+    balance(r, level) {  // as many black circles as white, except one
+      const odd = r.int(0, 4), totals = level === 1 ? r.shuffle([2, 4, 6, 8]) : [0, 0, 0, 0].map(() => r.pick([4, 6, 8]));
+      const ot = r.pick(level === 1 ? [3, 5] : [5, 7]), figs = [], bw = [];
+      let k = 0;
+      for (let i = 0; i < 5; i++) {
+        const t = i === odd ? ot : totals[k++], b = i === odd ? (r.f() < 0.5 ? (t + 1) / 2 : (t - 1) / 2) : t / 2;
+        const seq = r.shuffle(Array.from({ length: t }, (_, j) => j < b)), rows = Math.ceil(t / 4);
+        figs.push(seq.map((black, j) => { const row = Math.floor(j / 4), inRow = Math.min(4, t - row * 4), col = j - row * 4; return { k: 'ball', black, cx: n1(60 + (col - (inRow - 1) / 2) * 22), cy: n1(60 + (row - (rows - 1) / 2) * 24) }; }));
+        bw.push([b, t - b]);
+      }
+      return { figs, odd, attrs: bw.map(([b, w]) => ({ rule: b === w, total: b + w })),
+        hint: 'Count the black circles and the white circles separately in each figure.',
+        why: L => `${othersOf(L, odd)} each have as many black circles as white ones. ${L[odd]} has ${bw[odd][0]} black and ${bw[odd][1]} white.` };
+    },
+    inner(r, level) {  // the small black shape is a smaller copy of the big one, except in one figure
+      const big = r.shuffle([3, 4, 5, 6, 8]), odd = r.int(0, 4), figs = [], inner = [];
+      for (let i = 0; i < 5; i++) {
+        const far = b => b !== big[i] && !(b + big[i] === 14 && b * big[i] === 48) && (level >= 3 || Math.abs(b - big[i]) >= 2);  // never a hexagon/octagon mix-up; easier tiers need 2+ sides' difference
+        const n = i === odd ? r.pick(big.filter(far)) : big[i], rot = level >= 3 ? r.int(0, 359) : (big[i] === 4 ? 45 : big[i] === 6 ? 30 : big[i] === 8 ? 22.5 : 0);
+        const B = { k: 'poly', n: big[i], cx: 60, cy: big[i] === 3 ? 66 : 60, r: big[i] === 3 ? 44 : 40, rot };
+        const V = polyVerts(B); let ok = null;
+        for (let t = 0; t < 300 && !ok; t++) {
+          const I = { k: 'poly', n, cx: r.int(38, 82), cy: r.int(38, 86), r: r.int(12, 15), rot: level >= 2 ? r.int(0, 359) : (n === 4 ? 45 : n === 6 ? 30 : n === 8 ? 22.5 : 0), fill: 'black' };
+          if (polyVerts(I).every(([x, y]) => inV(V, x, y) && edgeV(V, x, y) >= 3)) ok = I;
+        }
+        if (!ok) return null;
+        figs.push([B, ok]); inner.push(n);
+      }
+      return { figs, odd, attrs: big.map((b, i) => ({ rule: b === inner[i] })),
+        hint: 'Compare the small black shape in each figure with the big shape around it.',
+        why: L => `In ${othersOf(L, odd)}, the small black shape is a smaller copy of the big one. In ${L[odd]}, a ${NAME[inner[odd]]} sits inside a ${NAME[big[odd]]}.` };
+    },
+    dotsides(r, level) {  // as many dots as sides, except one
+      const pool = level === 1 ? [3, 4, 5, 6] : [3, 4, 5, 6, 7], ns = [0, 1, 2, 3, 4].map(() => r.pick(pool)), odd = r.int(0, 4), figs = [], ks = [];
+      if (new Set(ns).size < 3) return null;
+      for (let i = 0; i < 5; i++) {
+        const n = ns[i], k = i === odd ? r.pick([n - 1, n + 1].filter(v => v >= 2 && v <= 8)) : n;
+        const P = { k: 'poly', n, cx: 60, cy: n === 3 ? 66 : 60, r: n === 3 ? 46 : 44, rot: level >= 2 ? r.int(0, 359) : (n === 4 ? 45 : 0) };
+        const dots = clusterDots(k, 60, n === 3 ? 74 : 60), V = polyVerts(P);
+        if (!dots.every(d => inV(V, d.cx, d.cy) && edgeV(V, d.cx, d.cy) >= 7)) return null;
+        figs.push([P].concat(dots)); ks.push(k);
+      }
+      return { figs, odd, attrs: ns.map((n, i) => ({ rule: ks[i] === n, sides: n, dots: ks[i] })),
+        hint: 'Count two different things in each figure, then compare the two numbers.',
+        why: L => `In ${othersOf(L, odd)}, the number of dots matches the number of sides. ${L[odd]} is a ${NAME[ns[odd]]} with ${ks[odd]} dots.` };
+    },
+    count(r, level) {  // the same number of dots in each, except one
+      const K = level === 1 ? r.int(4, 6) : level === 2 ? r.int(6, 8) : r.int(8, 10), K2 = r.pick([K - 1, K + 1]), odd = r.int(0, 4), mixed = level >= 2, figs = [], blacks = [];
+      for (let i = 0; i < 5; i++) {
+        const k = i === odd ? K2 : K, ps = [];
+        for (let t = 0; t < 2000 && ps.length < k; t++) { const x = r.int(16, 104), y = r.int(16, 104); if (ps.every(p => Math.hypot(p[0] - x, p[1] - y) >= 19)) ps.push([x, y]); }
+        if (ps.length < k) return null;
+        const nb = mixed ? r.int(1, k - 1) : k;
+        figs.push(ps.map((p, j) => (mixed ? { k: 'ball', black: j < nb, cx: p[0], cy: p[1] } : { k: 'dot', cx: p[0], cy: p[1], r: 6 }))); blacks.push(nb);
+      }
+      return { figs, odd, attrs: figs.map((f, i) => ({ rule: f.length === K, black: blacks[i], white: f.length - blacks[i] })),
+        hint: mixed ? 'Count everything in each figure. The colours are a distraction.' : 'Count the dots in each figure.',
+        why: L => `${othersOf(L, odd)} each have ${K} ${mixed ? 'circles' : 'dots'}. ${L[odd]} has ${K2}.` };
+    },
+    mirror5(r, level) {  // four are the same figure turned; one is a mirror image
+      const F = level >= 3 ? polyomino(r, 6, true) : polyomino(r, 5), odd = r.int(0, 4), turns = r.shuffle([0, 1, 2, 3]), figs = [];
+      let t = 0;
+      for (let i = 0; i < 5; i++) figs.push([{ k: 'polyo', F: i === odd ? rotK(apply(F, mirX), r.int(0, 3)) : rotK(F, turns[t++]) }]);
+      return { figs, odd, attrs: figs.map((f, i) => ({ rule: i !== odd })),
+        hint: 'Turn the figures around in your head. Four are the same shape, just turned; one would have to be flipped over to match.',
+        why: L => `${L[odd]} is a mirror image of the others, so turning it can't make it match. ${othersOf(L, odd)} are the same figure turned around.` };
+    },
+    arc(r) {  // the arrows all go the same way round, except one
+      const dir = r.pick([1, -1]), odd = r.int(0, 4), starts = r.shuffle([0, 72, 144, 216, 288]), lens = r.shuffle([200, 220, 240, 260, 280]), figs = [];
+      for (let i = 0; i < 5; i++) figs.push([{ k: 'arc', cx: 60, cy: 60, R: 36, a0: starts[i] + r.int(-20, 20), len: lens[i], dir: i === odd ? -dir : dir, track: true }]);
+      const word = d => (d > 0 ? 'clockwise' : 'counter-clockwise');
+      return { figs, odd, attrs: figs.map(f => ({ rule: f[0].dir })),
+        hint: 'Start at the small dot on each arrow and follow it to the arrowhead. Which way round does it go?',
+        why: L => `${othersOf(L, odd)} run ${word(dir)} around their circles. ${L[odd]} runs ${word(-dir)}.` };
+    },
+    sym(r, level) {  // each grid has a line of symmetry, except one
+      const n = level >= 4 ? 4 : 3, k = n === 3 ? 4 : 6, m = n - 1;
+      const refl = [(a, b) => [a, m - b], (a, b) => [m - a, b], (a, b) => [b, a], (a, b) => [m - b, m - a]];
+      const cellsOf = set => [...set].map(i => [Math.floor(i / n), i % n]);
+      const symOf = set => refl.map(f => cellsOf(set).every(([a, b]) => { const [x, y] = f(a, b); return set.has(x * n + y); }));
+      const rot2 = set => cellsOf(set).every(([a, b]) => set.has((m - a) * n + (m - b)));
+      const rand = () => new Set(r.shuffle([...Array(n * n).keys()]).slice(0, k));
+      const odd = r.int(0, 4), figs = [], seen = new Set(), info = [];
+      for (let i = 0; i < 5; i++) {
+        let set = null;
+        for (let t = 0; t < 4000 && !set; t++) {
+          const s = rand(), sy = symOf(s), key = [...s].sort((a, b) => a - b).join(',');
+          if (seen.has(key)) continue;
+          if (i === odd ? (!sy.some(Boolean) && !rot2(s)) : sy.some(Boolean)) { set = s; seen.add(key); info.push({ sy, rot: rot2(s) }); }
+        }
+        if (!set) return null;
+        figs.push([{ k: 'grid', n, cells: [...set].sort((a, b) => a - b) }]);
+      }
+      return { figs, odd,
+        attrs: figs.map((f, i) => ({ rule: i !== odd, centre: n === 3 ? f[0].cells.includes(4) : null, corners: f[0].cells.filter(c => [0, m, n * m, n * n - 1].includes(c)).length, rot: info[i].rot })),
+        hint: 'Imagine folding each grid along a straight line: down the middle, across the middle, or corner to corner. Which one can\u2019t be folded so the black squares meet?',
+        why: L => `${othersOf(L, odd)} each have a line of symmetry. ${L[odd]} has none: no fold makes its black squares meet.` };
+    },
+    pointer(r) {  // the arrow points at the dot, except in one figure where it points at the square
+      const odd = r.int(0, 4), figs = [], near = [];
+      for (let i = 0; i < 5; i++) {
+        let fig = null;
+        for (let t = 0; t < 600 && !fig; t++) {
+          const a = r.f() * Math.PI * 2, ux = Math.cos(a), uy = Math.sin(a), len = r.int(30, 40);
+          const x1 = r.int(22, 98), y1 = r.int(22, 98), x2 = x1 + len * ux, y2 = y1 + len * uy;
+          const dt = r.int(20, 32), tx = x2 + dt * ux, ty = y2 + dt * uy;  // the thing it points at
+          const b = a + (r.f() < 0.5 ? 1 : -1) * (r.int(45, 110) * Math.PI / 180), dd = r.int(26, 44), ox = x2 + dd * Math.cos(b), oy = y2 + dd * Math.sin(b);  // the other thing
+          const inside = (x, y, m) => x > m && x < 120 - m && y > m && y < 120 - m;
+          if (![[x1, y1], [x2, y2]].every(([x, y]) => inside(x, y, 10)) || !inside(tx, ty, 12) || !inside(ox, oy, 12) || Math.hypot(tx - ox, ty - oy) < 22) continue;
+          if (Math.min(segDist([x1, y1], [x2, y2], ox, oy), segDist([x1, y1], [x2, y2], tx, ty)) < 12) continue;
+          const atDot = i !== odd, D = atDot ? [tx, ty] : [ox, oy], Q = atDot ? [ox, oy] : [tx, ty];
+          fig = [{ k: 'arrow', x1, y1, x2: n1(x2), y2: n1(y2) }, { k: 'dot', cx: n1(D[0]), cy: n1(D[1]), r: 6 }, { k: 'sq', cx: n1(Q[0]), cy: n1(Q[1]) }];
+          near.push(Math.hypot(D[0] - x2, D[1] - y2) < Math.hypot(Q[0] - x2, Q[1] - y2));
+        }
+        if (!fig) return null;
+        figs.push(fig);
+      }
+      return { figs, odd, attrs: figs.map((f, i) => ({ rule: i !== odd, dotNearer: near[i] })),
+        hint: 'Follow the direction of each arrow. What does it point at?',
+        why: L => `In ${othersOf(L, odd)}, the arrow points at the dot. In ${L[odd]}, it points at the square.` };
+    },
+    corners(r, level) {  // the corners of all the shapes add up to the same total, except in one figure
+      const K = { C: 0, T: 3, S: 4, P: 5, H: 6 }, X = level >= 4 ? r.pick([12, 14]) : r.pick([10, 12]), diff = level >= 4 ? r.pick([1, -1, 2]) : r.pick([1, -1]);
+      const sum = c => c.split('').reduce((a, k) => a + K[k], 0);
+      const good = COMBOS.filter(c => sum(c) === X), bad = COMBOS.filter(c => sum(c) === X + diff);
+      if (good.length < 4 || !bad.length) return null;
+      const four = r.shuffle(good).slice(0, 4), oddC = r.pick(bad), odd = r.int(0, 4), sets = four.slice(0, odd).concat([oddC]).concat(four.slice(odd));
+      const attr = c => { const a = { n: c.length, kinds: new Set(c).size }; for (const k of 'CTSPH') a[k] = c.split(k).length - 1; return a; };
+      const figs = sets.map(c => { const ks = r.shuffle(c.split('')), slots = ks.length === 3 ? [[34, 36], [86, 36], [60, 88]] : ks.length === 4 ? [[34, 36], [86, 36], [34, 88], [86, 88]] : [[32, 32], [88, 32], [60, 62], [32, 92], [88, 92]];
+        return ks.map((k, j) => ({ k: 'small', kind: k, cx: slots[j][0], cy: slots[j][1] })); });
+      const parts = oddC.split('').filter(k => K[k]).map(k => K[k]);
+      return { figs, odd, attrs: sets.map(c => Object.assign({ rule: sum(c) === X }, attr(c))),
+        hint: 'Counting the shapes won\u2019t help. Try adding something up across all the shapes in each figure. A circle counts as zero.',
+        why: L => `${othersOf(L, odd)} each have ${X} corners in total, counting every shape (circles have none). ${L[odd]} has ${parts.join(' + ')} = ${X + diff}.` };
+    },
+    arc2(r) {  // the two arrows go opposite ways round, except in one figure
+      const odd = r.int(0, 4), outer = r.shuffle([1, 1, 1, -1, -1]), figs = [], same = [];
+      for (let i = 0; i < 5; i++) {
+        const o = outer[i], inn = i === odd ? o : -o;
+        figs.push([{ k: 'arc', cx: 60, cy: 60, R: 42, a0: r.int(0, 359), len: r.int(200, 260), dir: o }, { k: 'arc', cx: 60, cy: 60, R: 22, a0: r.int(0, 359), len: r.int(200, 250), dir: inn }]);
+        same.push(o === inn);
+      }
+      const word = d => (d > 0 ? 'clockwise' : 'counter-clockwise');
+      return { figs, odd, attrs: figs.map((f, i) => ({ rule: same[i], outer: f[0].dir, inner: f[1].dir })),
+        hint: 'Look at the two arrows in each figure together. Do they go the same way round, or opposite ways?',
+        why: L => `In ${othersOf(L, odd)}, the two arrows go opposite ways round. In ${L[odd]}, both go ${word(figs[odd][0].dir)}.` };
+    },
+  };
+  const COMBOS = (() => { const out = []; const rec = (pre, from, n) => { if (pre.length === n) { out.push(pre); return; } for (let i = from; i < 5; i++) rec(pre + 'CTSPH'[i], i, n); }; for (const n of [3, 4, 5]) rec('', 0, n); return out; })();
+  function oddxPuzzle(r, level, fam) {
+    for (let tries = 0; tries < 400; tries++) {
+      const g = FAM[fam](r, level);
+      if (!g || !standsOutOnlyOdd(g.attrs, g.odd)) continue;
+      const opts = g.figs.map(f => tile(f.map(drawSpec).join('')));
+      if (new Set(opts).size !== 5) continue;
+      return { type: 'oddx', title: 'Which one doesn\u2019t belong?', prompt: 'Four of these figures follow the same rule. Which one doesn\u2019t belong?', stem: null,
+        options: opts, answer: g.odd, hint: g.hint, why: g.why, meta: { fam, figs: g.figs, odd: g.odd } };
+    }
+    throw new Error('odd-one-out ' + fam);
+  }
+
   // ================================================================ tests
   const SEQ_KINDS = ['arrow', 'pie', 'poly', 'dots', 'clock'];
-  const MAKERS = { dot: dotPuzzle, odd: oddPuzzle, seq: seqPuzzle, mat: matPuzzle, ana: anaPuzzle, mir: mirPuzzle, dot2: dot2Puzzle, xor: xorPuzzle, ana4: ana4Puzzle, mir4: mir4Puzzle, tri: triPuzzle };
+  const MAKERS = { oddx: oddxPuzzle, dot: dotPuzzle, odd: oddPuzzle, seq: seqPuzzle, mat: matPuzzle, ana: anaPuzzle, mir: mirPuzzle, dot2: dot2Puzzle, xor: xorPuzzle, ana4: ana4Puzzle, mir4: mir4Puzzle, tri: triPuzzle };
   const levelOf = n => (n <= 7 ? 1 : n <= 14 ? 2 : n <= 20 ? 3 : 4);
   function test(n) {
     if (!(n >= 1 && n <= TESTS)) throw new Error('no test ' + n);
     const level = levelOf(n), r0 = makeRng(7919 * n + 13);
     const targets = r0.shuffle(level === 1 ? ['C', 'S', 'T', 'CS', 'CT', 'ST'] : SETS).slice(0, 4);
     const seqs = [0, 1, 2].map(i => SEQ_KINDS[(n + i * 2) % 5]);
-    let plan = [['dot', targets[0]], ['dot', targets[1]], ['dot', targets[2]], ['dot', targets[3]], ['odd'], ['odd'],
-      ['seq', seqs[0]], ['seq', seqs[1]], ['seq', seqs[2]], ['mat'], ['mat'], ['ana'], ['ana'], ['mir'], ['mir']];
-    if (level === 4) {  // the extreme tests use the harder kinds throughout
-      const pairs = r0.shuffle(SETS.flatMap(a => SETS.filter(b => b !== a).map(b => [a, b]))).slice(0, 3);
-      plan = [['dot2', pairs[0]], ['dot2', pairs[1]], ['dot2', pairs[2]], ['odd'], ['odd'], ['seq', 'accel'], ['seq', 'zigzag'], ['seq', 'pie2'],
-        ['xor'], ['xor'], ['ana4'], ['ana4'], ['mir4'], ['tri'], ['tri']];
-    }
+    // 11 of the 15 puzzles are 'which one doesn't belong?'; the other four keep a mix of the other kinds
+    const ODDX = {
+      1: ['inside', 'inside', 'sides', 'sides', 'balance', 'balance', 'inner', 'dotsides', 'count', 'mirror5', 'sym'],
+      2: ['sides', 'inner', 'inner', 'dotsides', 'dotsides', 'count', 'mirror5', 'mirror5', 'arc', 'sym', 'balance'],
+      3: ['arc', 'arc', 'sym', 'sym', 'pointer', 'pointer', 'mirror5', 'mirror5', 'dotsides', 'inner', 'corners'],
+      4: ['corners', 'corners', 'corners', 'arc2', 'arc2', 'sym', 'sym', 'mirror5', 'mirror5', 'pointer', 'count'],
+    }[level];
+    const rest = level === 4
+      ? [['dot2', r0.shuffle(SETS.flatMap(a => SETS.filter(b => b !== a).map(b => [a, b])))[0]], ['seq', ['accel', 'zigzag', 'pie2'][n % 3]], ['xor'], [n % 2 ? 'tri' : 'ana4']]
+      : [['dot', targets[0]], ['seq', seqs[0]], ['mat'], [n % 2 ? 'ana' : 'mir']];
+    const plan = ODDX.map(f => ['oddx', f]).concat(rest);
     return plan.map(([type, arg], i) => {
       const p = MAKERS[type](makeRng(n * 1000 + i * 101 + 17), level, arg, i);
       p.id = `t${n}-${i + 1}`; p.level = level; return p;
     });
   }
   const LEVELS = ['', 'Warm-up', 'Moderate', 'Hard', 'Extreme'];
-  const api = { TESTS, PER, LEVELS, test, levelOf, _internal: { inside, memb, edgeDist, rotK, apply, mirX, mirY, fkey, TR, anaKey, SEQ, D4, T4, do4 } };
+  const api = { TESTS, PER, VERSION, LEVELS, test, levelOf, _internal: { inside, memb, edgeDist, rotK, apply, mirX, mirY, fkey, TR, anaKey, SEQ, D4, T4, do4 } };
   root.IQPUZ = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
