@@ -42,3 +42,10 @@
 .iqtierh small{font-size:14px;font-weight:600;color:var(--text2)}.iqtiernote{margin:2px 0 10px}
 .iqtest.iqt4{border-color:var(--bad)}
 .iqstem-count svg{max-width:250px}.iqstem-dot2 svg{max-width:160px}.iqstem-xor svg{max-width:270px}
+/* right or wrong, shown as soon as a puzzle is answered */
+.iqfb{margin:14px 0 0;padding:10px 14px;border-radius:10px;border:1px solid;line-height:1.5;color:var(--text);outline:none}
+.iqfb.ok{background:var(--ok-soft);border-color:var(--ok)}.iqfb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.iqfb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.iqdots button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--text)}.iqdots button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--text)}
+.iqopt.locked{cursor:default}.iqopt.locked:not(.right):not(.wrong):hover{border-color:transparent}
+.iqgood{color:var(--ok)}

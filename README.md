@@ -20,7 +20,7 @@ The “Which one doesn’t belong?” puzzles come in 12 rule families that get 
 
 The two Extreme tests use harder kinds modeled on the toughest classic test items: two dots that must both match, odd-one-out figures with two markers, sequences whose steps grow or zigzag, grids where lines that appear twice cancel out, analogies with two changes at once, reflect-then-turn figures, and counting every triangle in a divided figure.
 
-- Every puzzle has a **💡 Hint** button. Finishing a test shows the score and every puzzle with its answer and an explanation.
+- Every puzzle has a **💡 Hint** button. As soon as you pick an answer, the page says whether it's right, marks the right choice and explains why; the answer then locks in. Finishing a test shows the score and every puzzle again with its answer and explanation.
 - Each test always holds the same 15 puzzles (they're generated from fixed seeds), but every attempt **shuffles the puzzle order and the answer choices**. **🎲 Random test** picks a test you haven't taken yet.
 - Scores are saved in each person's browser (key `nucor-iq-v1`), like the courses' progress. When the puzzles change, bump `VERSION` in `iq/puzzles.js`: saved scores are then labeled "New puzzles since you took it", their old answer keys are dropped, and the next attempt replaces them.
 - Files: `iq/puzzles.js` makes and draws the puzzles; `_academy/iq.js` and `_academy/iq.css` are the tab's screens, added to the page by `_academy/make_academy.py`.
