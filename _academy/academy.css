@@ -18,3 +18,10 @@ a.crs-h{text-decoration:none}
 .acard .acstat{font-size:13px;margin-top:6px}
 .acard .capactions{margin-top:auto;padding-top:12px}
 .acgrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+/* BA101 editions: which one you're studying, and a switch to the other */
+.edbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.edlbl{font-weight:700;color:var(--text2);font-size:13px;margin-right:2px}
+.edbtn{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:14px;text-decoration:none}
+.edbtn small{font-weight:600;color:var(--text2);font-size:12px}
+.edbtn.on{border-color:var(--accent);background:var(--soft)}
+a.edbtn:hover{border-color:var(--accent)}

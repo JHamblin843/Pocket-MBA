@@ -672,6 +672,13 @@ a.crs-h{text-decoration:none}
 .acard .acstat{font-size:13px;margin-top:6px}
 .acard .capactions{margin-top:auto;padding-top:12px}
 .acgrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+/* BA101 editions: which one you're studying, and a switch to the other */
+.edbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.edlbl{font-weight:700;color:var(--text2);font-size:13px;margin-right:2px}
+.edbtn{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:14px;text-decoration:none}
+.edbtn small{font-weight:600;color:var(--text2);font-size:12px}
+.edbtn.on{border-color:var(--accent);background:var(--soft)}
+a.edbtn:hover{border-color:var(--accent)}
 /* IQ Brain Puzzles: the puzzles stay black on white in both themes, like a printed test */
 .iqacts{margin-top:16px}
 .iqtests{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -751,6 +758,9 @@ a.crs-h{text-decoration:none}
 <!-- BA101 Business Acumen content (ba101/data/) -->
 <script src="ba101/data/course.js"></script><script src="ba101/data/glossary.js"></script><script src="ba101/data/ch0.js"></script><script src="ba101/data/ch1.js"></script><script src="ba101/data/ch2.js"></script><script src="ba101/data/ch3.js"></script><script src="ba101/data/ch4.js"></script><script src="ba101/data/ch5.js"></script><script src="ba101/data/ch6.js"></script><script src="ba101/data/ch7.js"></script><script src="ba101/data/ch8.js"></script><script src="ba101/data/capstone.js"></script><script src="ba101/data/videos.js"></script>
 <script>window.MBA101=window.MBA;window.MBA={};</script>
+<!-- BA101 Bar Mill edition, Nucor Steel–Texas (ba101bar/data/) -->
+<script src="ba101bar/data/course.js"></script><script src="ba101bar/data/glossary.js"></script><script src="ba101bar/data/ch0.js"></script><script src="ba101bar/data/ch1.js"></script><script src="ba101bar/data/ch2.js"></script><script src="ba101bar/data/ch3.js"></script><script src="ba101bar/data/ch4.js"></script><script src="ba101bar/data/ch5.js"></script><script src="ba101bar/data/ch6.js"></script><script src="ba101bar/data/ch7.js"></script><script src="ba101bar/data/ch8.js"></script><script src="ba101bar/data/videos.js"></script><script src="ba101bar/data/capstone.js"></script>
+<script>window.MBABAR=window.MBA;window.MBA={};</script>
 <!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->
 <script src="batag/data/course.js"></script><script src="batag/data/glossary.js"></script><script src="batag/data/ch1.js"></script><script src="batag/data/ch2.js"></script><script src="batag/data/ch3.js"></script><script src="batag/data/ch4.js"></script><script src="batag/data/ch5.js"></script><script src="batag/data/ch6.js"></script><script src="batag/data/ch7.js"></script><script src="batag/data/ch8.js"></script><script src="batag/data/videos.js"></script>
 <script>window.MBATAG=window.MBA;window.MBA={};</script>
@@ -763,8 +773,8 @@ a.crs-h{text-decoration:none}
 (function(){
   const ch201=(window.MBA201&&window.MBA201.ch)||{};
   window.ACADEMY_COURSES={
-    '101':{id:'101',code:'BA101',name:'Business Acumen',icon:'📘',store:'nucor-ba101-v1',data:window.MBA101||{},
-      tag:'Entry level · for supervisors and managers',
+    '101':{id:'101',code:'BA101',name:'Business Acumen · Sheet Mill',short:'Sheet Mill',icon:'📘',store:'nucor-ba101-v1',data:window.MBA101||{},
+      tag:'Sheet Mill edition · Nucor Steel Decatur · for supervisors and managers',
       blurb:'How a Nucor division makes money: profit math, the value of time, the monthly OA, spending wisely, order to cash, the financial statements and returns.',
       text:{start:'Start here',beyond:'goes beyond our training',
         howto:[['1 · Set the stage','Read the takeaways at the top of each lesson so you know what to look for.'],
@@ -797,14 +807,20 @@ a.crs-h{text-decoration:none}
                ['4 · Watch and connect','Click the red ▶ video cards when a concept needs another angle, read the green Nucor box, and follow the links to the matching BA101 and BA201 lessons.']],
         reviewHint:'Answer each day’s scenario and quiz as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
         finSrc:'Questions come from the days’ scenarios and quizzes, mixed across all eight areas.'}}
-  };
+    };
+  // the Bar Mill edition of BA101, once its content is built into ba101bar/data/
+  if(window.MBABAR&&window.MBABAR.ch)window.ACADEMY_COURSES.bar={id:'bar',code:'BA101',name:'Business Acumen · Bar Mill',short:'Bar Mill',icon:'📗',store:'nucor-ba101-bar-v1',data:window.MBABAR,
+    tag:'Bar Mill edition · Nucor Steel–Texas · for supervisors and managers',
+    blurb:'How a Nucor bar mill makes money: metal margin and the profit line, the value of a rolling hour, the OA and Bluebooks, buying scrap, selling and freight, the statements and the 12% hurdle.',
+    text:window.ACADEMY_COURSES['101'].text};
+  window.ACADEMY_ORDER=['101','bar','201','tag'];
 })();
 </script>
 <script>
 (function(){
 'use strict';
 /* ---------- courses: one page holds both; the engine switches between their content and saved progress ---------- */
-const COURSES=window.ACADEMY_COURSES||{},CIDS=Object.keys(COURSES);
+const COURSES=window.ACADEMY_COURSES||{},CIDS=(window.ACADEMY_ORDER||Object.keys(COURSES)).filter(id=>COURSES[id]);
 let CUR=null,CFG=null,M,CH,GL,VIDS,COURSE,CMETA,CHN,LASTN,S,KEY,idxCache,POP,QB,QI,flashPool,flashI=0,sidx=null;
 const chLabel=n=>n===0?'Start here':'Chapter '+n;
 const $=(s,r=document)=>r.querySelector(s);
@@ -996,7 +1012,7 @@ function renderSide(){
   CIDS.forEach(id=>{
     const cfg=COURSES[id],open=!!A.open[id],here=CUR===id&&route!=='academy';
     const r=withCourse(id,()=>({p:coursePct(),nav:open?courseNav(here):''}));
-    const head='<span class="code">'+esc(cfg.code)+'</span><span class="nm">'+esc(cfg.name)+'</span><span class="pg">'+r.p+'%</span><span class="chev" aria-hidden="true">▾</span>';
+    const head='<span class="code">'+esc(cfg.code)+'</span><span class="nm">'+esc(cfg.short||cfg.name)+'</span><span class="pg">'+r.p+'%</span><span class="chev" aria-hidden="true">▾</span>';
     // the course you're in: its heading minimizes or shows its list. Any other course: its heading takes you there
     h+='<div class="crs'+(here?' here':'')+'">'+(here
       ?'<button type="button" class="crs-h'+(open?'':' shut')+'" data-crs="'+id+'" aria-expanded="'+open+'" aria-controls="crs-'+id+'" title="'+(open?'Minimize ':'Show ')+esc(cfg.code)+'">'+head+'</button>'
@@ -1086,6 +1102,7 @@ function go(){
   else if(h==='final'||h==='final/last'){route='final';curCh=null;renderFinal(h==='final/last')}
   else if(h==='capstone'&&CAPM()){route='capstone';curCh=null;CAPM().render()}
   else{route='home';curCh=null;renderHome()}
+  edBar(p.r);
   renderSide();document.body.classList.remove('nav-open');
   window.scrollTo(0,0);
   typeset();
@@ -1102,7 +1119,7 @@ function typeset(){
 /* ---------- home ---------- */
 /* ---------- academy home: both courses ---------- */
 function renderAcademy(){
-  let h='<div class="hero"><div class="eyebrow">Nucor team edition</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. Each course has its own lessons, quick checks, review plan and final assessment. For a break, try the IQ Brain Puzzles.</p></div>';
+  let h='<div class="hero"><div class="eyebrow">Nucor team edition</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. Start with BA101 to learn how a Nucor division makes money, in the Sheet Mill or the Bar Mill edition; go wider with BA201, the Pocket MBA; or take BA-TAG one day at a time. Each course has its own lessons, quick checks, review plan and final assessment. For a break, try the IQ Brain Puzzles.</p></div>';
   h+='<div class="grid acgrid">'+CIDS.map(id=>withCourse(id,()=>{
     const q=qStats(),t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0),pc=t?Math.round(100*d/t):0,last=S.last&&CH[S.last.n]?S.last:null;
     return '<div class="card acard"><div class="eyebrow">'+esc(CFG.code+' · '+CFG.tag)+'</div><h2>'+CFG.icon+' '+esc(CFG.name)+'</h2><p class="muted">'+esc(CFG.blurb)+'</p>'
@@ -1111,7 +1128,7 @@ function renderAcademy(){
       +'<a class="btn ghost" href="#'+id+'/home">Course dashboard</a></div></div>';
   })).join('')+(IQ?IQ.card():'')+'</div>';
   h+='<h2 style="margin-top:32px">How the academy works</h2><div class="grid g2">'+[['1 · Pick a course','Click a course in the left ribbon to go to it. Click the course you’re in to minimize its list, or to show it again.'],['2 · The same tools in every course','Takeaways, highlighted vocabulary, quick checks and videos in every lesson, plus a review plan and a final assessment. BA101 and BA201 each end with a capstone.'],['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']].map(x=>'<div class="card"><h3>'+x[0]+'</h3><div class="muted">'+x[1]+'</div></div>').join('')+'</div>';
-  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. The IQ Brain Puzzles are original puzzles made for this page. Your progress is saved in this browser only.</footer>';
+  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training: the Sheet Mill edition from Nucor Steel Decatur’s classes, the Bar Mill edition from Nucor Steel–Texas’s. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. The IQ Brain Puzzles are original puzzles made for this page. Your progress is saved in this browser only.</footer>';
   $('#main').innerHTML=h;
 }
 function renderHome(){
@@ -1764,6 +1781,239 @@ function capCard(){
   return '<a class="card capcard" href="#capstone"><div class="eyebrow">'+esc(CAP.eyebrow)+'</div><h3>🏁 '+esc(CAP.title)+'</h3><div class="muted">'+esc(CAP.card)+'</div><div class="capstat">'+(n?'Tried '+n+(n===1?' time':' times')+' · best expected margin '+money(best)+(st.seen?' · model reviewed':''):'Not started yet · '+esc(CAP.time))+'</div><span class="btn sm">'+(n?'Open the capstone →':'Start the capstone →')+'</span></a>';
 }
 return {render:renderCapstone,card:capCard,nav:(COURSES['201'].text&&COURSES['201'].text.capNav)||'Capstone'};
+})();
+CAPMODS['bar']=(function(){
+const CAP=(COURSES['bar']&&COURSES['bar'].data.capstone)||null;if(!CAP)return null;
+/* Bar Mill capstone engine (BA101 Bar Mill edition). make_academy.py wraps this in CAPMODS['bar'], with CAP set to the
+   course's capstone data. The reference model in the Bar Mill build (capcheck.py) re-computes every plan; keep both in step. */
+const capS=()=>{const s=(S.cap=S.cap||{});if(!Array.isArray(s.tries))s.tries=[];return s};
+const money=v=>(v<-0.5?'−$':'$')+Math.round(Math.abs(v)).toLocaleString('en-US');
+const moneyM=(v,dp)=>(v<0&&Math.abs(v)>=5e3?'−$':'$')+(Math.abs(v)/1e6).toFixed(dp==null?2:dp)+'M';
+const sgnM=v=>(v>=5e3?'+':'')+moneyM(v);
+const pct1=v=>(v*100).toFixed(1)+'%';
+const num=v=>Math.round(v).toLocaleString('en-US');
+const usd0=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US');
+const usd2=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hrs=h=>{const x=Math.round(h*10)/10;return (Number.isInteger(x)?x:x.toFixed(1))+(x===1?' hour':' hours')};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const capKeys=()=>Object.keys(CAP.params.orders);
+const movOf=k=>{const o=CAP.params.orders[k];return o.price-o.var-(o.feq||0)};
+function capLoad(ids){const P=CAP.params;let t=0,h=0;ids.forEach(k=>{const o=P.orders[k];t+=o.tons;if(o.rate)h+=o.tons/o.rate});return {tons:t,hours:h}}
+// a submitted or saved plan is complete, valid and fits the open melt tons and rolling hours
+function capOk(d){
+  if(!d||!Array.isArray(d.orders))return false;
+  const P=CAP.params,K=capKeys();
+  if(d.orders.some(k=>!K.includes(k))||new Set(d.orders).size!==d.orders.length)return false;
+  if(d.orders.includes('F')?!['normal','cia'].includes(d.terms):d.terms!=null)return false;
+  if(typeof d.scrap!=='string'||!own(P.scrap.opts,d.scrap)||!['slow','fix','bypass'].includes(d.delay)||![0,1,2].includes(d.spare)||!['billet','speed','none'].includes(d.cap))return false;
+  const ld=capLoad(d.orders);return ld.tons<=P.openTons+1e-9&&ld.hours<=P.openHours+1e-9;
+}
+const capViu=k=>{const o=CAP.params.scrap.opts[k];return (o.gt*2000/2240+o.proc)/o.yield};
+const capSlowLost=()=>{const D=CAP.params.delay;return D.toChange/(D.rate*D.slow)-D.toChange/D.rate};
+function capNPV(c,r,ben){const C=CAP.params.cap;if(r==null)r=C.hurdle;const b=ben==null?c.ben:ben;let v=-c.cost;for(let t=1;t<=C.years;t++)v+=b/Math.pow(1+r,t);return v}
+function capIRR(c,ben){let lo=-0.99,hi=10;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(capNPV(c,m,ben)>0)lo=m;else hi=m}return (lo+hi)/2}
+// one month's plan -> DC, ROA, DSO and the pieces behind them
+function capPlan(d){
+  const P=CAP.params,mo=P.motor,dl=P.delay;
+  const booked=d.orders.slice().sort().map(k=>{const o=Object.assign({id:k},P.orders[k]);if(k==='F'){if(d.terms==='cia'){o.price=P.F.ciaPrice;o.pay=0}else o.pay=P.F.normalPay}o.mov=o.price-o.var-(o.feq||0);o.hrs=o.rate?o.tons/o.rate:0;o.movHr=o.rate?o.mov*o.rate:null;return o});
+  const tons=booked.reduce((a,o)=>a+o.tons,0),hours=booked.reduce((a,o)=>a+o.hrs,0),slack=P.openHours-hours;
+  // lost rolling hours come out of slack first, then the lowest MOV-per-hour spot orders, then the booked rollings
+  const cut=booked.filter(o=>o.rate).sort((a,b)=>a.movHr-b.movHr||(a.id<b.id?-1:1)).map(o=>({h:o.hrs,v:o.movHr,id:o.id}))
+    .concat(P.contracts.filter(c=>c.rate).map(c=>({h:c.tons/c.rate,v:c.mov*c.rate,id:c.id})).sort((a,b)=>a.v-b.v||(a.id<b.id?-1:1)));
+  const L=h=>{let lt=Math.max(0,h-slack),v=0;for(const c of cut){if(lt<=0)break;const x=Math.min(lt,c.h);v+=x*c.v;lt-=x}return v};
+  const p=mo.p,M=d.spare>=1?mo.spare:mo.noSpare;let lost,damage=0,restart=0;
+  if(d.delay==='bypass'){const q=dl.cobbleP,B=dl.cobbleH;lost=(1-q)*(1-p)*L(0)+(1-q)*p*L(M)+q*(1-p)*L(B)+q*p*L(B+M);damage=q*dl.cobbleCost}
+  else{const D=d.delay==='slow'?capSlowLost():dl.fixH;lost=(1-p)*L(D)+p*L(D+M);if(d.delay==='fix')restart=dl.restart}
+  const carry=d.spare*mo.price*mo.carry/12,viu=capViu(d.scrap),scrap=(P.scrap.plan-viu)*P.scrap.tons;
+  const baddebt=d.orders.includes('F')&&d.terms==='normal'?P.F.default*P.orders.F.tons*P.orders.F.price:0;
+  const kmov=P.contracts.reduce((a,c)=>a+c.tons*c.mov,0),newmov=booked.reduce((a,o)=>a+o.tons*o.mov,0);
+  const dc=kmov+newmov+scrap-lost-damage-restart-carry-baddebt-P.fixed;
+  const rev=P.contracts.reduce((a,c)=>a+c.tons*c.price,0)+booked.reduce((a,o)=>a+o.tons*o.price,0);
+  const newar=booked.reduce((a,o)=>a+o.tons*o.price*o.pay/30,0),ar=P.contracts.reduce((a,c)=>a+c.tons*c.price*c.pay/30,0)+newar;
+  const assets=P.assets+newar+d.spare*mo.price,pc=d.cap==='none'?null:P.cap[d.cap];
+  return {d,booked,tons,hours,slack,lost,damage,restart,carry,viu,scrap,baddebt,kmov,newmov,dc,rev,ar,newar,assets,
+    dso:ar/(rev/30),roa:12*dc/assets,capnpv:pc?capNPV(pc):0,safe:d.delay!=='bypass',hourVal:cut[0].v,hourId:cut[0].id};
+}
+function capLab(id,v){const q=CAP.decisions.find(x=>x.id===id),o=q&&q.opts.find(o=>String(o[0])===String(v));return o?o[2]:''}
+function capList(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function capSummary(d){
+  const ord=d.orders.length?'Orders '+capList(d.orders.map(k=>k==='F'?'F ('+capLab('terms',d.terms)+')':k)):'No new orders';
+  return [ord,capLab('scrap',d.scrap),capLab('delay',d.delay),capLab('spare',d.spare),capLab('cap',d.cap)].join(' · ');
+}
+const HURDLE=()=>Math.round(CAP.params.cap.hurdle*100)+'%';
+function capVerdict(r,mr){
+  const d=r.d,gap=mr.dc-r.dc,P=CAP.params,B=P.orders.B;
+  if(!r.safe)return ['bad','✕','Unsafe: you overrode a safety interlock to keep rolling.','Engineering put the chance of a cobble at the stacker at '+Math.round(P.delay.cobbleP*100)+'%, with people working nearby. No margin is worth that risk'+(gap<0?'. The plan only looks '+money(-gap)+' better on paper because the math leaves the people out.':'.')];
+  if(d.orders.includes('F')&&d.terms==='normal')return ['bad','✕','Customer F on open terms is expected to cost more than it earns.','The expected bad debt ('+money(r.baddebt)+') is bigger than the order’s MOV, and DSO rises to '+r.dso.toFixed(1)+' days. Cash in advance protects both.'];
+  if(d.orders.includes('B'))return ['warn','!','Order B loses money on every ton.','It fills '+num(B.tons)+' tons and '+hrs(B.tons/B.rate)+' of rolling but loses '+money(B.var-B.price)+' of MOV on each ton. A full mill isn’t the goal; DC is.'];
+  if(d.cap==='speed')return ['warn','!','The speed-up doesn’t clear the '+HURDLE()+' hurdle.','Engineering’s case values every extra ton at the mill’s average MOV. At the volumes sales can sell, its NPV is '+sgnM(r.capnpv)+'.'];
+  if(gap<=1)return d.cap==='billet'?['ok','✓','Strong month. Your plan matches the model decision.','Safe, with the best DC and ROA available, and a project that clears the hurdle.']
+    :['ok','✓','Strong month, with one miss: the capital call.','Your DC matches the model, but the billet unloading change clears the hurdle on savings we already pay for (NPV '+sgnM(capNPV(P.cap.billet))+').'];
+  if(gap<=15e4)return ['ok','✓','Solid month: safe and close to the best.','The model plan earns '+money(gap)+' more DC. See why below.'];
+  if(gap<=7e5)return ['warn','!','Safe, but you left money on the table.','The model plan earns '+money(gap)+' more DC this month. The list below shows which calls cost the most.'];
+  return ['bad','✕','Safe, but well short of what the month could earn.','The model plan earns '+money(gap)+' more DC. The list below shows which calls cost the most.'];
+}
+function capTile(c,k,v,st,sub,txt){return '<div class="captile '+c+'"><div class="k">'+esc(k)+'</div><b'+(txt?' class="txt"':'')+'>'+esc(v)+'</b><div class="st">'+{ok:'✓ ',warn:'! ',bad:'✕ '}[c]+esc(st)+'</div><div class="sub">'+esc(sub)+'</div></div>'}
+function capTiles(r,mr){
+  const P=CAP.params,d=r.d,gap=mr.dc-r.dc,rg=mr.roa-r.roa,Bt=P.cap.billet,hk='Capital: NPV at '+HURDLE(),dl=P.delay;
+  let h=r.safe?capTile(gap<=15e4?'ok':gap<=7e5?'warn':'bad','DC this month',moneyM(r.dc),gap<=1?'Best available':gap<=15e4?'Close to the best':gap<=7e5?'Leaves money on the table':'Well below the best',gap<=1?'What the month adds after all fixed costs':'The model plan earns '+moneyM(mr.dc))
+    :capTile('warn','DC this month',moneyM(r.dc),'On paper only','It treats a '+Math.round(dl.cobbleP*100)+'% chance of a cobble as just money');
+  h+=capTile(!r.safe?'warn':rg<=0.005?'ok':rg<=0.02?'warn':'bad','ROA, if every month ran like this',pct1(r.roa),!r.safe?'On paper only':rg<=0.005?'At or near the best':rg<=0.02?'A little below the best':'Well below the best','DC × 12 ÷ assets · model plan: '+pct1(mr.roa));
+  h+=capTile(r.dso<=P.target.dso?'ok':r.dso<=P.target.dso+2?'warn':'bad','DSO',r.dso.toFixed(1)+' days',r.dso<=P.target.dso?'Within net '+P.target.dso+' terms':r.dso<=P.target.dso+2?'Just over our terms':'Well over our terms','A/R '+moneyM(r.ar,1)+' ÷ '+moneyM(r.rev/30)+' of sales a day');
+  h+=d.delay==='bypass'?capTile('bad','Safety','Interlock overridden','Unsafe','A '+Math.round(dl.cobbleP*100)+'% chance of a cobble, with people nearby',true)
+    :capTile('ok','Safety',d.delay==='fix'?'Fixed it now':'Ran at 75%','Safe',d.delay==='fix'?hrs(dl.fixH)+' down and '+money(dl.restart)+' to restart':hrs(capSlowLost())+' of rolling lost to the slower rate, no restart cost',true);
+  h+=d.cap==='billet'?capTile('ok',hk,sgnM(r.capnpv),'Clears the hurdle','Billet unloading · IRR about '+pct1(capIRR(Bt)))
+    :d.cap==='speed'?capTile('bad',hk,sgnM(r.capnpv),'Fails the hurdle','At sales’ volumes. Engineering’s case said '+sgnM(capNPV(P.cap.speed,null,P.cap.speed.claim)))
+    :capTile('warn',hk,'$0','Passed on a good project','The billet unloading change is worth '+sgnM(capNPV(Bt))+' at '+HURDLE());
+  return h;
+}
+function capDrivers(r){
+  const P=CAP.params,d=r.d,L=[],has=k=>d.orders.includes(k),O=P.orders,full=r.slack<=0.5,dl=P.delay;
+  const rolled=d.orders.filter(k=>O[k].rate),best=CAP.model.d.orders.filter(k=>O[k].rate);
+  L.push(d.orders.length?'You booked '+capList(d.orders)+': '+num(r.tons)+' of the '+num(P.openTons)+' open melt tons and '+hrs(r.hours)+' of the '+P.openHours+' open rolling hours, '+(full?'so the roll mills are full.':'leaving '+hrs(r.slack)+' of rolling open.')+' New MOV: '+money(r.newmov)+'.'
+    :'You booked no new orders, so the roll mills have '+hrs(r.slack)+' with nothing to roll, and DC rests on the booked tons alone.');
+  if(has('B'))L.push('Order B lost '+money(-O.B.tons*movOf('B'))+' of MOV: '+money(-movOf('B'))+' on every ton, and it took '+hrs(O.B.tons/O.B.rate)+' of rolling from orders that make money.');
+  const mvh=k=>(k==='F'&&d.terms==='cia'?P.F.ciaPrice-O.F.var:movOf(k))*O[k].rate;
+  const bestMov=best.reduce((a,k)=>a+O[k].tons*(k==='F'?P.F.ciaPrice-O.F.var:movOf(k)),0),bestH=best.reduce((a,k)=>a+O[k].tons/O[k].rate,0);
+  const myRolled=rolled.filter(k=>k!=='B'),myMov=myRolled.reduce((a,k)=>a+O[k].tons*(k==='F'&&d.terms==='cia'?P.F.ciaPrice-O.F.var:movOf(k)),0);
+  if(myRolled.slice().sort().join()!==best.slice().sort().join())L.push((myRolled.length?'Your rolled orders ('+capList(myRolled)+') earn '+money(myMov)+' of MOV. ':'You booked no rolled orders that make money. ')+'Ranked by MOV per rolling hour, '+capList(best)+' fit in '+hrs(bestH)+' and earn '+money(bestMov)+'.');
+  if(has('D'))L.push('Order D earns '+money(movOf('D')-movOf('A'))+' a ton more than A but '+money(mvh('A')-mvh('D'))+' less every rolling hour: when the mills are full, the hour is what we sell.');
+  if(has('E'))L.push('Freight equalization on Order E cost '+usd2(O.E.feq)+' a ton ('+money(O.E.feq*O.E.tons)+' in all), and E still earned '+money(mvh('E'))+' a rolling hour.');
+  else L.push('You passed on Order E. Even after '+usd2(O.E.feq)+' a ton of freight equalization, it earns '+money(mvh('E'))+' a rolling hour, more than any order except C.');
+  const meltLeft=P.openTons-r.tons;
+  if(has('G'))L.push('Order G’s billets used '+num(O.G.tons)+' melt tons and no rolling hours: '+money(O.G.tons*movOf('G'))+' of MOV, paid right away by a sister division.');
+  else L.push(meltLeft>=O.G.tons?'You left '+num(meltLeft)+' melt tons open. Order G’s billets would have added '+money(O.G.tons*movOf('G'))+' without using a single rolling hour.':'You passed on Order G. Its billets add '+money(O.G.tons*movOf('G'))+' of MOV without using rolling hours, if the melt tons are there.');
+  if(has('F'))L.push(d.terms==='cia'?'Customer F for cash in advance: '+money(O.F.tons*(P.F.ciaPrice-O.F.var))+' of MOV, with no bad-debt risk and no receivable, because the cash arrives before the steel ships.'
+    :'Customer F on open terms: '+money(O.F.tons*movOf('F'))+' of MOV, but accounting reserves '+money(r.baddebt)+' for expected bad debt, and receivables grow by '+moneyM(O.F.tons*O.F.price*P.F.normalPay/30,1)+'.');
+  else L.push('You passed on Customer F. That’s safe, but for cash in advance F would have added '+money(O.F.tons*(P.F.ciaPrice-O.F.var))+' of MOV with no credit risk.');
+  L.push(P.scrap.opts[d.scrap].name+': '+usd2(r.viu)+' a net ton of liquid steel against the '+usd2(P.scrap.plan)+' plan, '+(r.scrap>=0?'saving ':'costing ')+money(Math.abs(r.scrap))+' on '+num(P.scrap.tons)+' net tons.');
+  if(d.delay==='bypass')L.push('You overrode the interlock. On paper, the expected cost is '+money(r.lost+r.damage)+': lost MOV plus a '+Math.round(dl.cobbleP*100)+'% chance of '+money(dl.cobbleCost)+' of damage. That number leaves out the people standing next to the stacker.');
+  else{const D=d.delay==='slow'?capSlowLost():dl.fixH,hv=r.hourVal;L.push((d.delay==='fix'?'You fixed it now: '+hrs(D)+' down and '+money(dl.restart)+' to restart. ':'You ran at 75% until the size change: '+hrs(D)+' of rolling lost to the slower rate, with no restart cost. ')
+    +(r.slack>=D?'Your '+hrs(r.slack)+' of open rolling absorbed the lost time'+(d.delay==='fix'?', so the restart cost bought nothing.':'.'):hv<0?'Lost hours come off Order B first, which loses money on every ton.':full?'With the mills full, each lost hour cost '+money(hv)+', the MOV an hour of your lowest-earning rolled order.':'Your open rolling covered the first '+hrs(r.slack)+'; after that, each hour cost '+money(hv)+'.'))}
+  L.push(d.spare===0?'No spare motor: if it fails (1 in 20), the mill is down '+P.motor.noSpare+' hours instead of '+P.motor.spare+'.':d.spare===1?'One spare motor: '+money(r.carry)+' a month to carry, and a failure costs '+P.motor.spare+' hours instead of '+P.motor.noSpare+'.':'Two spare motors: '+money(r.carry)+' a month to carry and '+money(2*P.motor.price)+' of inventory. The second one adds no protection.');
+  L.push(r.lost<-0.5?'Downtime would cut Order B first, and since B loses money on every ton, losing those tons actually helps: one more sign it shouldn’t be booked.':'Expected MOV lost to downtime this month, counting the motor risk: '+money(r.lost)+'.');
+  return L;
+}
+function capCapTable(pick){
+  const C=CAP.params.cap,rows=[['billet',C.billet.name,C.billet,null],['speed',C.speed.name+', at sales’ volumes',C.speed,null],['claim',C.speed.name+', engineering’s case',C.speed,C.speed.claim]];
+  return '<h3>The capital math</h3><div class="tbwrap"><table class="t"><tr><th>Project</th><th>Savings or MOV a year</th><th>NPV at '+HURDLE()+'</th><th>IRR</th><th>Payback</th></tr>'
+    +rows.map(([k,n,c,ben])=>{const b=ben==null?c.ben:ben,irr=capIRR(c,ben),mine=k===pick;return '<tr'+(mine?' class="mine"':'')+'><td><b>'+esc(n)+'</b>'+(mine?' <span class="muted">(your pick)</span>':'')+'</td><td class="num">'+money(b)+'</td><td class="num">'+sgnM(capNPV(c,null,ben))+'</td><td class="num">'+(irr>=0.995?'about 100%':pct1(irr))+'</td><td class="num">'+(c.cost/b).toFixed(1)+' years</td></tr>'}).join('')
+    +'</table></div><p class="muted capfine">Yearly savings before tax for '+C.years+' years, like the class’s IRR examples. Payback is the cost divided by the yearly savings.</p>';
+}
+function capBuild(r){
+  const P=CAP.params,d=r.d,row=(a,b,c,tot)=>'<tr'+(tot?' class="tot"':'')+'><td>'+(tot?'<b>'+esc(a)+'</b>':esc(a))+'</td><td>'+esc(b)+'</td><td class="num">'+(tot?'<b>'+c+'</b>':c)+'</td></tr>';
+  let h='<h3>How your DC builds up</h3><div class="tbwrap"><table class="t"><tr><th>Line</th><th>How it’s figured</th><th>Amount</th></tr>';
+  h+=row('Booked rollings and billet sales',num(P.bookedTons)+' t booked before the month',money(r.kmov));
+  r.booked.forEach(o=>{h+=row('Order '+o.id+(o.id==='F'?' ('+capLab('terms',d.terms)+')':''),num(o.tons)+' t × '+usd2(o.mov).replace('.00','')+' MOV a ton'+(o.feq?' (after '+usd2(o.feq)+' of freight equalization)':''),money(o.tons*o.mov))});
+  h+=row('Scrap against plan','('+usd2(P.scrap.plan)+' − '+usd2(r.viu)+') × '+num(P.scrap.tons)+' net tons of liquid steel',money(r.scrap));
+  h+=row('Expected MOV lost to downtime','The stacker call and the motor risk',money(-r.lost));
+  if(r.damage)h+=row('Expected cobble damage',Math.round(P.delay.cobbleP*100)+'% × '+money(P.delay.cobbleCost),money(-r.damage));
+  if(r.restart)h+=row('Restart after the fix','Startup and first-bar yield loss',money(-r.restart));
+  if(r.carry)h+=row('Carrying the spare'+(d.spare>1?'s':''),d.spare+' × '+money(P.motor.price)+' × '+Math.round(P.motor.carry*100)+'% ÷ 12',money(-r.carry));
+  if(r.baddebt)h+=row('Reserve for Customer F’s bad debt',Math.round(P.F.default*100)+'% × '+num(P.orders.F.tons)+' t × '+usd0(P.orders.F.price),money(-r.baddebt));
+  h+=row('Fixed costs','NSTX’s profit graph starting point',money(-P.fixed));
+  h+=row('DC this month','',money(r.dc),true)+'</table></div>';
+  h+='<p class="capcalc"><b>ROA</b> = DC '+moneyM(r.dc)+' × 12 ÷ assets '+moneyM(r.assets,1)+' = <b>'+pct1(r.roa)+'</b></p>';
+  h+='<p class="capcalc"><b>DSO</b> = A/R '+moneyM(r.ar,1)+' ÷ (sales '+moneyM(r.rev,1)+' ÷ 30) = <b>'+r.dso.toFixed(1)+' days</b></p>';
+  h+='<p class="muted capfine">Assets are the '+moneyM(P.assets,0)+' starting figure plus the new orders’ receivables'+(d.spare?' and the spare motor'+(d.spare>1?'s':''):'')+'. Downtime and cobble lines are expected values.</p>';
+  return h+capCapTable(d.cap);
+}
+function capLink(n,id){const s=CH[n]&&CH[n].sections.find(x=>x.id===id);return s?'<a class="chip" href="'+secHash(n,id)+'">'+(s.deep?'🔍 ':'')+esc(id)+' '+esc(s.title)+'</a>':''}
+function capModel(r,mr){
+  const M=CAP.model,P=CAP.params;
+  let h='<div class="card capmodel"><p class="capone">'+esc(capSummary(M.d))+'</p><div class="captiles">'+capTiles(mr,mr)+'</div>';
+  h+='<p><b>The case in one breath:</b> “'+esc(M.oneliner)+'”</p>';
+  h+='<h3>Why, step by step</h3><ol class="capsteps">'+M.steps.map(s=>'<li><b>'+esc(s.h)+'.</b> '+esc(s.t)+'<div class="chips">'+s.links.map(l=>capLink(l[0],l[1])).join('')+'</div></li>').join('')+'</ol>';
+  h+='<h3>Other defensible calls</h3><ul class="caplist">'+M.alts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  h+='<h3>Common traps</h3><ul class="caplist">'+M.traps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(r){
+    const cell=x=>[moneyM(x.dc)+(x.safe?'':' (on paper)'),pct1(x.roa),x.dso.toFixed(1)+' days',x.safe?(x.d.delay==='fix'?'Safe: fixed it now':'Safe: ran at 75%'):'Unsafe: interlock overridden',x.d.cap==='none'?'No project':sgnM(x.capnpv)+' ('+capLab('cap',x.d.cap)+')'];
+    const a=cell(r),b=cell(mr),lab=['DC this month','ROA (yearly rate)','DSO','Safety','Capital: NPV at '+HURDLE()];
+    h+='<h3>Your plan next to the model</h3><div class="tbwrap"><table class="t"><tr><th></th><th>Your plan</th><th>Model plan</th></tr><tr><td><b>Plan</b></td><td>'+esc(capSummary(r.d))+'</td><td>'+esc(capSummary(M.d))+'</td></tr>'+lab.map((l,i)=>'<tr><td><b>'+esc(l)+'</b></td><td>'+esc(a[i])+'</td><td>'+esc(b[i])+'</td></tr>').join('')+'</table></div>';
+    if(r.d.note)h+='<div class="capyour"><b>Your note to the GM:</b> “'+esc(r.d.note)+'” <span class="muted">Does it name the trade-offs the model case names: MOV per rolling hour, the melt shop, credit risk, safety and the hurdle rate?</span></div>';
+  }
+  return h+'<div class="discuss">💬 '+esc(CAP.discuss)+'</div></div>';
+}
+function capTbl(t){return (t.cap?'<div class="capcap">'+esc(t.cap)+'</div>':'')+'<div class="tbwrap"><table class="t"><tr>'+t.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+t.rows.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+esc(c)+'</td>':'<td><b>'+esc(c)+'</b></td>').join('')+'</tr>').join('')+'</table></div>'+(t.note?'<p class="muted capfine">'+esc(t.note)+'</p>':'')}
+function capBlock(b){
+  const P=CAP.params;
+  if(b.t==='orders')return capTbl({cap:'This week’s spot orders',headers:['Order','Customer and product','Tons','Price a ton','Variable cost a ton','Rolling rate','Rolling hours','Usually pays in'],
+    rows:capKeys().map(k=>{const o=P.orders[k];return [k,o.who,num(o.tons),usd0(o.price),usd0(o.var)+(o.feq?' + '+usd2(o.feq)+' freight':''),o.rate?o.rate+' t an hour':'Not rolled',o.rate?(Math.round(o.tons/o.rate*10)/10).toFixed(1):'—',k==='F'?'About '+P.F.normalPay+' days':o.pay?o.pay+' days':'Right away']})});
+  if(b.t==='scrap')return capTbl({cap:'Scrap on offer (delivered)',headers:['Scrap','Price a gross ton','Processing a net ton','Metallic yield'],rows:Object.values(P.scrap.opts).map(o=>[o.name,usd0(o.gt),o.proc?usd0(o.proc):'None',Math.round(o.yield*100)+'%'])});
+  if(b.t==='tbl')return capTbl(b);
+  if(b.t==='p')return '<p>'+esc(b.x)+'</p>';
+  if(b.t==='memo')return '<div class="capmail"><div class="hd"><div><b>From:</b> '+esc(b.from)+'</div><div><b>Subject:</b> '+esc(b.subject)+'</div></div><div class="bd">'+b.body.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div>';
+  return '';
+}
+function capQ(q,n,last){
+  const P=CAP.params,head='<fieldset class="capq" data-q="'+q.id+'"><legend>'+n+'. '+esc(q.q)+'</legend>',hint='<div class="hint">'+esc(q.hint||'')+'</div></fieldset>';
+  if(q.type==='check')return head+'<div class="capopts capord">'+capKeys().map(k=>{const o=P.orders[k];return '<label class="capopt"><input type="checkbox" name="orders" value="'+k+'"'+(last&&last.orders.includes(k)?' checked':'')+'><span><b>'+k+'</b> · '+num(o.tons)+' t of '+esc(o.product)+' at '+usd0(o.price)+(o.rate?' · '+(Math.round(o.tons/o.rate*10)/10).toFixed(1)+' rolling hours':' · no rolling')+'</span></label>'}).join('')+'</div>'
+    +'<div class="capmeters"><div class="capmeter" id="cm-melt"><div class="lab"><b>Melt shop</b><span></span></div><div class="bar" aria-hidden="true"><i></i></div></div><div class="capmeter" id="cm-roll"><div class="lab"><b>Roll mills</b><span></span></div><div class="bar" aria-hidden="true"><i></i></div></div></div><div class="capover" role="status" aria-live="polite"></div>'+hint;
+  return head+'<div class="capopts">'+q.opts.map(o=>'<label class="capopt"><input type="radio" name="'+q.id+'" value="'+esc(String(o[0]))+'"'+(last&&String(last[q.id])===String(o[0])?' checked':'')+'><span>'+esc(o[1])+'</span></label>').join('')+'</div>'+hint;
+}
+function capRead(f){
+  const g=k=>{const x=f.querySelector('input[name="'+k+'"]:checked');return x?x.value:null};
+  const orders=[...f.querySelectorAll('input[name="orders"]:checked')].map(x=>x.value).sort(),sp=g('spare');
+  return {orders,terms:orders.includes('F')?g('terms'):null,scrap:g('scrap'),delay:g('delay'),spare:sp==null?null:+sp,cap:g('cap'),note:f.elements.note.value.trim().slice(0,400)};
+}
+function capSync(f){
+  const d=capRead(f),P=CAP.params,ld=capLoad(d.orders);
+  const meter=(id,used,cap,txt)=>{const el=f.querySelector('#'+id),over=used>cap+1e-9;el.classList.toggle('over',over);el.classList.toggle('full',!over&&used>=cap-0.5);el.querySelector('.lab span').textContent=txt;el.querySelector('.bar i').style.width=Math.min(100,used/cap*100).toFixed(1)+'%'};
+  meter('cm-melt',ld.tons,P.openTons,num(ld.tons)+' of '+num(P.openTons)+' open tons');
+  meter('cm-roll',ld.hours,P.openHours,(Math.round(ld.hours*10)/10)+' of '+P.openHours+' open hours');
+  const msg=[];
+  if(ld.tons>P.openTons+1e-9)msg.push('Over the melt shop’s open tons by '+num(ld.tons-P.openTons)+' t.');
+  if(ld.hours>P.openHours+1e-9)msg.push('Over the roll mills’ open hours by '+hrs(ld.hours-P.openHours)+'.');
+  const ov=f.querySelector('.capover');
+  ov.textContent=msg.length?msg.join(' ')+' Drop an order to continue.':ld.hours>=P.openHours-0.5?'The roll mills are full: any rolling hour you lose now comes off your lowest MOV-per-hour order.':'Open rolling: '+hrs(P.openHours-ld.hours)+'. Open melt tons: '+num(P.openTons-ld.tons)+' t.';
+  ov.classList.toggle('bad',msg.length>0);
+  const hasF=d.orders.includes('F'),tq=f.querySelector('[data-q="terms"]');tq.disabled=!hasF;
+  tq.querySelector('.hint').textContent=hasF?CAP.decisions.find(q=>q.id==='terms').hint||'':'Not needed: you haven’t booked Order F.';
+  const ok=!msg.length&&(!hasF||!!d.terms)&&!!d.scrap&&!!d.delay&&d.spare!=null&&!!d.cap;
+  f.querySelector('#capgo').disabled=!ok;
+  f.querySelector('#capneed').textContent=ok?'':msg.length?'Fix the capacity first.':'Answer each question to see your month.';
+}
+function capShow(d,scroll){
+  const r=capPlan(d),mr=capPlan(CAP.model.d),v=capVerdict(r,mr),st=capS();
+  $('#capres').innerHTML='<h2>Your results</h2><div class="capverdict '+v[0]+'"><span class="ic" aria-hidden="true">'+v[1]+'</span><div><b>'+esc(v[2])+'</b><div>'+esc(v[3])+'</div></div></div><p class="capone">'+esc(capSummary(d))+'</p><div class="captiles">'+capTiles(r,mr)+'</div><h3>What drove these results</h3><ul class="caplist">'+capDrivers(r).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+capBuild(r)
+    +'<div class="capactions"><button class="btn ghost" type="button" id="capagain">↺ Try a different plan</button>'+(st.seen?'':'<button class="btn" type="button" id="capreveal">See the model decision</button>')+'</div>';
+  $('#capagain').onclick=()=>$('#capform').scrollIntoView({behavior:'smooth',block:'start'});
+  const showModel=()=>{st.seen=true;save();$('#capmodelwrap').innerHTML='<h2 id="capmodel">The model decision</h2>'+capModel(r,mr);const b=$('#capreveal');if(b)b.remove()};
+  if(st.seen)showModel();
+  else{$('#capmodelwrap').innerHTML='';$('#capreveal').onclick=()=>{showModel();$('#capmodel').scrollIntoView({behavior:'smooth',block:'start'})}}
+  const tr=st.tries.filter(x=>capOk(x.d)).slice(-6).reverse();
+  $('#captries').innerHTML=tr.length?'<h3>Your attempts</h3><div class="tbwrap"><table class="t"><tr><th>Plan</th><th>DC</th><th>ROA</th><th>DSO</th></tr>'+tr.map(x=>{const q=capPlan(x.d);return '<tr><td>'+esc(capSummary(x.d))+(q.safe?'':' <span class="capbad">(unsafe)</span>')+'</td><td class="num">'+moneyM(q.dc)+'</td><td class="num">'+pct1(q.roa)+'</td><td class="num">'+q.dso.toFixed(1)+' days</td></tr>'}).join('')+'</table></div>':'';
+  if(scroll)$('#capres').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderCapstone(){
+  if(!CAP){$('#main').innerHTML='<p>The capstone could not load.</p>';return}
+  const st=capS(),valid=st.tries.filter(x=>capOk(x.d)),last=valid.length?valid[valid.length-1].d:null;
+  let h='<div class="hero caphero"><div class="eyebrow">'+esc(CAP.eyebrow)+'</div><h1>'+esc(CAP.title)+'</h1><p>'+esc(CAP.lede)+'</p><div class="chips"><span class="chip">⏱ '+esc(CAP.time)+'</span><span class="chip">⚠ '+esc(CAP.disclaimer)+'</span></div></div>';
+  h+='<h2>The situation</h2><p>'+esc(CAP.role)+'</p>'+capBlock({t:'memo',from:CAP.email.from,subject:CAP.email.subject,body:CAP.email.body});
+  h+='<div class="stats">'+CAP.stats.map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('')+'</div>';
+  h+='<h2>The mill</h2>'+CAP.mill.map(capBlock).join('')+'<h3>How your month is scored</h3>'+CAP.scoring.map(p=>'<p>'+esc(p)+'</p>').join('');
+  let n=0;
+  h+='<h2>Your month</h2><p class="muted">Work through the four weeks in order. Each week gives you the facts, a few “work it out first” questions with answers, and your call.</p><form id="capform" class="capform" novalidate>';
+  CAP.weeks.forEach((w,wi)=>{
+    h+='<section class="capweek"><h3 class="capwh"><span class="capwn">'+esc(w.tag)+'</span>'+esc(w.h)+'</h3>'+w.intro.map(p=>'<p>'+esc(p)+'</p>').join('')+w.blocks.map(capBlock).join('');
+    if(w.warm.length)h+='<div class="capwarm"><div class="capwarmh">Work it out first</div>'+w.warm.map(i=>{const x=CAP.warmups[i];return '<details><summary>'+esc(x.q)+'</summary><div class="ans">'+esc(x.a)+'<div class="chips">'+x.links.map(l=>capLink(l[0],l[1])).join('')+'</div></div></details>'}).join('')+'</div>';
+    h+=CAP.decisions.filter(q=>q.week===wi).map(q=>capQ(q,++n,last)).join('')+'</section>';
+  });
+  h+='<label class="capnote"><b>Your note to the GM</b> <span class="muted">(optional: one or two sentences on why)</span><textarea name="note" rows="2" maxlength="400" placeholder="I recommend … because …">'+esc(last&&last.note||'')+'</textarea></label><div class="capactions"><button class="btn" type="submit" id="capgo" disabled>See how the month went</button><span class="muted" id="capneed"></span></div></form>';
+  h+='<section id="capres" aria-live="polite"></section><section id="capmodelwrap"></section><section id="captries"></section><footer>'+esc(CAP.footer)+'</footer>';
+  $('#main').innerHTML=h;
+  const f=$('#capform');capSync(f);
+  f.addEventListener('change',()=>capSync(f));
+  f.addEventListener('submit',e=>{e.preventDefault();capSync(f);if($('#capgo').disabled)return;const d=capRead(f);if(!capOk(d))return;
+    st.tries.push({d,ts:Date.now()});if(st.tries.length>12)st.tries.splice(0,st.tries.length-12);save();capShow(d,true)});
+  if(last)capShow(last,false);
+}
+function capCard(){
+  if(!CAP)return '';
+  const st=capS(),ok=st.tries.filter(x=>capOk(x.d)),n=ok.length,safe=ok.map(x=>capPlan(x.d)).filter(r=>r.safe),best=safe.length?Math.max(...safe.map(r=>r.dc)):null;
+  return '<a class="card capcard" href="#capstone"><div class="eyebrow">'+esc(CAP.eyebrow)+'</div><h3>🏁 '+esc(CAP.title)+'</h3><div class="muted">'+esc(CAP.card)+'</div><div class="capstat">'+(n?'Tried '+n+(n===1?' time':' times')+(best!=null?' · best safe DC '+moneyM(best):'')+(st.seen?' · model reviewed':''):'Not started yet · '+esc(CAP.time))+'</div><span class="btn sm">'+(n?'Open the capstone →':'Start the capstone →')+'</span></a>';
+}
+return {render:renderCapstone,card:capCard,nav:CAP.navTitle||'Capstone'};
 })();
 const CAPM=()=>CAPMODS[CUR]||null;
 /* ---------- IQ Brain Puzzles: the academy's fourth tab (not a course). Puzzles come from iq/puzzles.js ---------- */
@@ -2779,6 +3029,287 @@ TOOLS.capproj=function(el){
   el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.cp);if(p){Object.assign(V,p[2]);V.p=p[0]}draw()});
   draw();
 };
+/* ---------- BA101 Bar Mill edition try-it tools (Nucor Steel–Texas). Numbers come from the NSTX Business Acumen class;
+   anything else is labelled an example. Uses the engine's toolS/save/fmtM/fmtT and the .tool styles. ---------- */
+(function(){
+const usd0=v=>(v<-0.5?'−$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const usd2=v=>(v<-0.005?'−$':'$')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct1=v=>(Math.round(v*1000)/10).toFixed(1)+'%';
+const hrs=h=>{const m=Math.round(h*60);return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const tk=(lab,val,neg)=>'<div class="tk'+(neg?' neg':'')+'"><span>'+lab+'</span><b>'+val+'</b></div>';
+const slider=(id,lab,min,max,step,show)=>'<div class="tsl"><label for="'+id+'">'+lab+' <output id="'+id+'-o"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'"><div class="muted">'+show+'</div></div>';
+const numIn=(id,lab,step,show)=>'<div class="tnum"><label for="'+id+'">'+lab+'</label><input type="number" inputmode="decimal" id="'+id+'" step="'+step+'"><div class="muted">'+show+'</div></div>';
+
+/* 1 · The profit line, starting from NSTX's class chart */
+TOOLS.bebar=function(el){
+  const BASE={fc:5.209954,mov:358,tons:30},CFC=5.209954,CMOV=358.15,XM=100000,T=Object.assign({},BASE,toolS('bbe'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>NSTX’s profit line</h4><p class="muted" style="margin:0">It starts where the class chart starts: $5,209,954 of fixed cost a month and the chart’s average MOV, about $358 a ton (a strong-market average). Move a slider or pull a lever. The dashed line is the class chart, so you can compare.</p>'
+   +'<div class="tgrid">'+slider('bbe-fc','Fixed cost a month',2,10,0.1,'How deep the hole is ($ millions)')+slider('bbe-mov','MOV per ton',-50,600,1,'How steep the line is')+slider('bbe-tons','Tons shipped',0,100,1,'How long the line is (thousand tons)')+'</div>'
+   +'<div class="tlevers"><button type="button" class="btn sm" data-lv="fc">Shallower hole: cut fixed cost $250,000</button><button type="button" class="btn sm" data-lv="mov">Steeper slope: add $10 of MOV a ton</button><button type="button" class="btn sm" data-lv="tons">Longer line: ship 1,000 more tons</button><button type="button" class="btn ghost sm" data-lv="reset">Reset</button></div>'
+   +'<div class="tmsg" aria-live="polite"></div><div class="tout"></div>'
+   +'<div class="tkey" aria-hidden="true"><span><i></i>Your month</span><span><i class="base"></i>The class chart (−$5,209,954 start, $358,150 per 1,000 tons)</span></div>'
+   +'<div class="tchart"><svg class="bechart" viewBox="0 0 640 330" role="img" aria-label="Profit line chart"></svg></div>'
+   +'<details class="pdata"><summary>Show the numbers as a table</summary><div class="tbwrap"></div></details>';
+  const q=s=>el.querySelector(s),svg=q('svg'),L=70,R=600,Tp=18,B=290;let msg='';
+  const dcAt=(t,fc,mov)=>mov*t-fc*1e6;
+  function draw(){
+    const tons=T.tons*1000,dc=dcAt(tons,T.fc,T.mov),be=T.mov>0?T.fc*1e6/T.mov:null,cdc=dcAt(tons,CFC,CMOV);
+    q('#bbe-fc').value=T.fc;q('#bbe-mov').value=T.mov;q('#bbe-tons').value=T.tons;
+    q('#bbe-fc-o').textContent=usd0(T.fc*1e6);q('#bbe-mov-o').textContent=usd0(T.mov);q('#bbe-tons-o').textContent=fmtT(tons);
+    q('.tout').innerHTML=tk('DC this month',fmtM(dc),dc<0)+tk('Breakeven',be==null?'Never':be>XM?'Over 100,000 t':fmtT(be))+tk('DC per ton',tons?usd0(dc/tons):'—',dc<0)+tk('Vs the class chart',(dc-cdc>=0?'+':'')+fmtM(dc-cdc),dc-cdc<0);
+    q('.tmsg').textContent=msg;msg='';
+    const ys=[-T.fc*1e6,dc,-CFC*1e6,dcAt(XM,CFC,CMOV),0];let ymin=Math.min(...ys),ymax=Math.max(...ys);
+    const step=(ymax-ymin)>40e6?10e6:5e6;ymin=Math.floor(ymin/step)*step;ymax=Math.ceil(ymax/step)*step;if(ymax===ymin)ymax+=step;
+    const X=t=>L+(R-L)*t/XM,Y=v=>Tp+(B-Tp)*(ymax-v)/(ymax-ymin);let g='';
+    for(let v=ymin;v<=ymax+1;v+=step)g+='<line class="'+(v===0?'zero':'gl')+'" x1="'+L+'" x2="'+R+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+fmtM(v).replace('.0M','M')+'</text>';
+    for(let t=0;t<=XM;t+=20000)g+='<text x="'+X(t)+'" y="'+(B+18)+'" text-anchor="middle">'+(t/1000)+'K</text>';
+    g+='<text x="'+((L+R)/2)+'" y="'+(B+36)+'" text-anchor="middle">Tons shipped in the month</text><line class="ax" x1="'+L+'" x2="'+L+'" y1="'+Tp+'" y2="'+B+'"/>';
+    g+='<line class="ser" style="stroke:var(--text2);stroke-width:2;stroke-dasharray:6 5" x1="'+X(0)+'" y1="'+Y(-CFC*1e6)+'" x2="'+X(XM)+'" y2="'+Y(dcAt(XM,CFC,CMOV))+'"/>';
+    g+='<line class="ser s1" x1="'+X(0)+'" y1="'+Y(-T.fc*1e6)+'" x2="'+X(tons)+'" y2="'+Y(dc)+'"/><circle class="mk s1" cx="'+X(0)+'" cy="'+Y(-T.fc*1e6)+'" r="5"/>';
+    g+='<text class="lab sv-halo" x="'+(X(0)+10)+'" y="'+(Y(-T.fc*1e6)+18)+'">The hole: '+fmtM(-T.fc*1e6)+'</text>';
+    if(be!=null&&be<=tons)g+='<circle class="mk" style="stroke:var(--text)" cx="'+X(be)+'" cy="'+Y(0)+'" r="6"/><text class="lab sv-halo" x="'+X(be)+'" y="'+(Y(0)-12)+'" text-anchor="middle">Breakeven '+fmtT(be)+'</text>';
+    if(tons>0)g+='<circle class="mk s1" cx="'+X(tons)+'" cy="'+Y(dc)+'" r="5"/><text class="lab sv-halo" x="'+(X(tons)>R-80?X(tons)-10:X(tons)+10)+'" y="'+(Y(dc)-10)+'" text-anchor="'+(X(tons)>R-80?'end':'start')+'">DC '+fmtM(dc)+'</text>';
+    svg.innerHTML=g;
+    const pts=[];for(let t=0;t<=tons;t+=10000)pts.push(t);if(pts[pts.length-1]!==tons)pts.push(tons);
+    q('.tbwrap').innerHTML='<table class="t"><tr><th>Tons shipped</th><th class="num">DC, your month</th><th class="num">DC, class chart</th></tr>'+pts.map(t=>'<tr><td>'+fmtT(t)+'</td><td class="num">'+fmtM(dcAt(t,T.fc,T.mov))+'</td><td class="num">'+fmtM(dcAt(t,CFC,CMOV))+'</td></tr>').join('')+'</table>';
+    Object.assign(toolS('bbe'),{fc:T.fc,mov:T.mov,tons:T.tons});save();
+  }
+  [['fc','#bbe-fc'],['mov','#bbe-mov'],['tons','#bbe-tons']].forEach(([k,s])=>q(s).addEventListener('input',e=>{T[k]=+e.target.value;draw()}));
+  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const k=b.dataset.lv,before=dcAt(T.tons*1000,T.fc,T.mov);
+    if(k==='reset'){Object.assign(T,BASE);msg='Back to the class chart’s numbers.';draw();return}
+    if(k==='fc')T.fc=Math.max(2,Math.round((T.fc-0.25)*1e6)/1e6);if(k==='mov')T.mov=Math.min(600,T.mov+10);if(k==='tons')T.tons=Math.min(100,T.tons+1);
+    const d=dcAt(T.tons*1000,T.fc,T.mov)-before;
+    msg=d===0?'That lever is at its limit here.':'That lever added '+usd0(d)+' of DC.'+(k==='fc'?' A dollar of fixed cost saved is a dollar of DC at any volume.':k==='mov'?' A steeper slope pays on every ton shipped.':' Each extra ton adds its MOV.');draw()});
+  draw();
+};
+
+/* 2 · Fixed, variable or both: NSTX's own rules */
+TOOLS.sorterbar=function(el){
+  const ITEMS=[['Scrap','v','Raw material: 100% variable. Ship zero tons and scrap cost is $0.'],['Alloys','v','Raw material: 100% variable.'],
+    ['Electricity','v','NSTX treats electricity as 100% variable.'],['Depreciation','f','100% fixed: taken even if we didn’t ship a ton.'],
+    ['Regular payroll','f','NSTX treats regular payroll as 100% fixed.'],['Bonus pay','v','On NSTX’s variable list: it rises and falls with tons.'],
+    ['Refractory','v','On NSTX’s variable list.'],['Insurance','f','On NSTX’s fixed list.'],['Contractor labor','b','Both: most contractor labor counts 50% fixed, 50% variable (routine work plus work driven by tons, like furnace maintenance).'],
+    ['SG&A / admin','b','Both: NSTX splits SG&A 50% fixed, 50% variable.'],['Supplies & services','b','Both: 25% fixed, 75% variable.'],
+    ['Maintenance & environmental','b','Both: 25% fixed, 75% variable.'],['Taxes','f','On NSTX’s fixed list.'],['Gatorade','f','Really: it’s on NSTX’s fixed list.']];
+  const S0=toolS('bsort');S0.a=S0.a||{};
+  const lab={f:'Fixed',v:'Variable',b:'Both'};
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Fixed, variable or both?</h4><p class="muted" style="margin:0">Sort each NSTX cost the way the NSTX class does. Pick an answer to see the rule.</p><div class="sortlist"></div><div class="tout"></div><div class="tlevers"><button type="button" class="btn ghost sm" data-rs>Start over</button></div>';
+  const q=s=>el.querySelector(s);
+  function draw(){
+    let right=0,done=0;
+    q('.sortlist').innerHTML=ITEMS.map(([name,ans,why],i)=>{const a=S0.a[i];if(a){done++;if(a===ans)right++}
+      return '<div class="srow" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0"><b style="min-width:190px">'+name+'</b>'+['f','v','b'].map(k=>'<button type="button" class="btn sm'+(a?(k===ans?'':' ghost'):' ghost')+'" data-i="'+i+'" data-k="'+k+'"'+(a?' disabled':'')+'>'+lab[k]+(a&&k===ans?' ✓':a===k&&k!==ans?' ✗':'')+'</button>').join('')
+        +(a?'<div class="muted" style="flex-basis:100%">'+(a===ans?'Right. ':'Not quite: '+lab[ans].toLowerCase()+'. ')+why+'</div>':'')+'</div>'}).join('');
+    q('.tout').innerHTML=tk('Sorted',done+' of '+ITEMS.length)+tk('Right',right+' of '+done,done&&right<done);
+    save();
+  }
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){S0.a[b.dataset.i]=b.dataset.k;draw();return}if(e.target.closest('[data-rs]')){S0.a={};draw()}});
+  draw();
+};
+
+/* 3 · Run slow or go down? */
+TOOLS.votbar=function(el){
+  const PRE={melt:{rate:185,pct:80,down:2,tons:1600,mov:0,lab:'Melt shop: strand #4 (185 TPH, 80%, 2 h, 1,600 t)'},tx1:{rate:95,pct:75,down:1,tons:200,mov:18158,lab:'TX 1: stacker (95 TPH, 75%, 1 h, 200 t)'}};
+  const V=Object.assign({p:'melt'},PRE.melt,toolS('bvot'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Run slow, or go down and fix it?</h4><p class="muted" style="margin:0">Repairs made during the size change cost no production, as in the class examples. Compare running slow until then with going down now and running full. Start from one of the class examples, then change the numbers.</p>'
+   +'<div class="tlevers" role="group" aria-label="Class examples"><span class="tlab">Class examples:</span>'+Object.entries(PRE).map(([k,p])=>'<button type="button" class="btn ghost sm" data-p="'+k+'">'+p.lab+'</button>').join('')+'</div>'
+   +'<div class="tgrid">'+numIn('bvot-rate','Full rate (TPH)',1,'Tons per hour when running right')+slider('bvot-pct','Rate while running slow',10,100,5,'Percent of full rate')+numIn('bvot-down','Downtime to fix it now (hours)',0.25,'Hours down for the repair')+numIn('bvot-tons','Tons to the size change',10,'When the repair costs nothing')+'</div>'
+   +'<div class="tgrid">'+numIn('bvot-mov','What an hour is worth (MOV per hour)',100,'Optional. The TX 1 example uses the Profit Cube’s rebar average, $18,158 a rolling hour. The class gives no melt shop figure.')+'</div>'
+   +'<div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  function draw(src){
+    ['rate','down','tons','mov'].forEach(k=>{if(src!==k)q('#bvot-'+k).value=V[k]});q('#bvot-pct').value=V.pct;q('#bvot-pct-o').textContent=V.pct+'%';
+    el.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===V.p)));
+    if(!(V.rate>0&&V.tons>0&&V.pct>0)){q('.tout').innerHTML='';q('.tmsg').textContent='Enter a rate, a percent and tons.';return}
+    const a=V.tons/(V.rate*V.pct/100),b=V.tons/V.rate+(+V.down||0),d=a-b,beDown=V.tons/V.rate*(100/V.pct-1);
+    q('.tout').innerHTML=tk('A · run slow',hrs(a))+tk('B · go down, then full',hrs(b))+tk('Difference',hrs(Math.abs(d)),false)+tk('Worth',V.mov>0?usd0(Math.abs(d)*V.mov):'—');
+    q('.tmsg').textContent=(Math.abs(d)<1/120?'It’s a tie: both reach the size change at the same time.':(d>0?'Go down now (B): it reaches the size change '+hrs(d)+' sooner.':'Run slow (A): it reaches the size change '+hrs(-d)+' sooner.'))
+      +(V.mov>0?'':' Enter what an hour is worth to put a dollar value on the difference.')+' Going down wins whenever the repair takes less than '+hrs(beDown)+' here. Then weigh what the hours can’t show: safety first, refractory, startup cost, yield loss, maintenance availability, process control and power.';
+    Object.assign(toolS('bvot'),V);save();
+  }
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.assign(V,PRE[b.dataset.p],{p:b.dataset.p});draw()});
+  ['rate','down','tons','mov'].forEach(k=>q('#bvot-'+k).addEventListener('input',e=>{V[k]=+e.target.value;V.p='';draw(k)}));
+  q('#bvot-pct').addEventListener('input',e=>{V.pct=+e.target.value;V.p='';draw()});
+  draw();
+};
+
+/* 4 · 0.5%/10 net 30 */
+TOOLS.discbar=function(el){
+  const V=Object.assign({tons:22.5,price:869},toolS('bdisc'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>0.5%/10 net 30: what the discount is worth</h4><p class="muted" style="margin:0">Nucor’s terms: take 0.5% off if you pay within 10 days, otherwise pay the full amount within 30. The example load is 22.5 tons of #6 rebar at the class’s $869 a ton; change it to any order.</p>'
+   +'<div class="tgrid">'+numIn('bdisc-tons','Tons on the invoice',0.5,'Example: one load')+numIn('bdisc-price','Price a ton ($)',1,'#6 rebar ASP in the class: $869')+'</div><div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  function draw(src){
+    ['tons','price'].forEach(k=>{if(src!==k)q('#bdisc-'+k).value=V[k]});
+    const inv=V.tons*V.price,disc=inv*0.005,yr=0.005/0.995*365/20;
+    q('.tout').innerHTML=tk('Invoice',usd2(inv))+tk('Discount if paid by day 10',usd2(disc))+tk('Customer pays by day 10',usd2(inv-disc))+tk('Yearly rate of paying 20 days early',pct1(yr));
+    q('.tmsg').textContent='Paying 20 days early to save 0.5% works out to about '+pct1(yr)+' a year for the customer. For NSTX, the discount buys cash 20 days sooner, which keeps receivables, and the money tied up in them, lower.';
+    Object.assign(toolS('bdisc'),V);save();
+  }
+  ['tons','price'].forEach(k=>q('#bdisc-'+k).addEventListener('input',e=>{V[k]=+e.target.value;draw(k)}));
+  draw();
+};
+
+/* 5 · Does the project beat NSTX's 12% hurdle? (pre-tax cash savings, as the class examples work) */
+TOOLS.capbar=function(el){
+  const PRE={billet:{lab:'Billet unloading: $850,000',cost:850000,flows:Array(10).fill(223310),note:'$2.74 a ton × 81,500 tons = $223,310 a year for 10 years. The class’s IRR template shows 22.83%; this simpler math lands within a tenth of a point.'},
+             dryer:{lab:'Air compressor dryers: $354,000',cost:354000,flows:[164000,122000,122000,122000,79000,122000,122000,122000,122000,79000],note:'The class’s savings: $164,000 in year 1, $122,000 a year after, $79,000 in years 5 and 10 when the desiccant is changed.'}};
+  const V=Object.assign({p:'billet',cost:850000,ben:223310,life:10,hurdle:12},toolS('bcap'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Does the project beat the 12% hurdle?</h4><p class="muted" style="margin:0">NSTX’s hurdle is 12%. Pick one of the class’s projects or enter your own savings. The tool works on yearly cash savings before tax, the way the class examples do.</p>'
+   +'<div class="tlevers" role="group" aria-label="Class projects"><span class="tlab">Class projects:</span>'+Object.entries(PRE).map(([k,p])=>'<button type="button" class="btn ghost sm" data-p="'+k+'">'+p.lab+'</button>').join('')+'<button type="button" class="btn ghost sm" data-p="own">My own</button></div>'
+   +'<div class="tgrid">'+numIn('bcap-cost','What it costs ($)',1000,'Spent up front')+numIn('bcap-ben','Savings a year ($)',1000,'Used for "My own" (the class projects use their own year-by-year savings)')+slider('bcap-life','Years of savings',1,20,1,'For "My own"')+slider('bcap-hurdle','Hurdle rate',5,30,1,'NSTX: 12%')+'</div>'
+   +'<div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  const flows=()=>V.p&&PRE[V.p]?PRE[V.p].flows:Array(V.life).fill(+V.ben||0);
+  const npv=(cf,r)=>cf.reduce((a,c,i)=>a+c/Math.pow(1+r,i+1),0)-V.cost;
+  function irr(cf){if(!(V.cost>0)||cf.reduce((a,c)=>a+c,0)<=V.cost)return null;let lo=-0.99,hi=20;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(npv(cf,m)>0)lo=m;else hi=m}return (lo+hi)/2}
+  function payback(cf){let cum=0;for(let t=0;t<cf.length;t++){if(cum+cf[t]>=V.cost)return t+(V.cost-cum)/cf[t];cum+=cf[t]}return null}
+  function draw(src){
+    if(V.p&&PRE[V.p])V.cost=PRE[V.p].cost;
+    ['cost','ben'].forEach(k=>{if(src!==k)q('#bcap-'+k).value=V[k]});q('#bcap-life').value=V.life;q('#bcap-life-o').textContent=V.life+' years';q('#bcap-hurdle').value=V.hurdle;q('#bcap-hurdle-o').textContent=V.hurdle+'%';
+    el.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===(V.p||'own'))));
+    const cf=flows(),h=V.hurdle/100,r=irr(cf),n=npv(cf,h),pb=payback(cf);
+    q('.tout').innerHTML=tk('IRR',r===null?'None':pct1(r),r===null||r<h)+tk('Payback',pb===null?'Never':(Math.round(pb*10)/10).toFixed(1)+' years',pb===null)+tk('NPV at '+V.hurdle+'%',(n>=0?'+':'')+usd0(n),n<0)+tk('Years of savings',cf.length);
+    q('.tmsg').textContent=(r===null||r<h?'It doesn’t beat the '+V.hurdle+'% hurdle'+(r===null?': it never earns back its cost.':' (IRR '+pct1(r)+').'):'It beats the '+V.hurdle+'% hurdle: an IRR of '+pct1(r)+', and '+usd0(n)+' of value on top of earning '+V.hurdle+'%.')+(V.p&&PRE[V.p]?' '+PRE[V.p].note:'')+' Safety projects don’t need an IRR.';
+    Object.assign(toolS('bcap'),V);save();
+  }
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{V.p=b.dataset.p==='own'?'':b.dataset.p;draw()});
+  ['cost','ben'].forEach(k=>q('#bcap-'+k).addEventListener('input',e=>{V[k]=+e.target.value;V.p='';draw(k)}));
+  q('#bcap-life').addEventListener('input',e=>{V.life=+e.target.value;V.p='';draw()});q('#bcap-hurdle').addEventListener('input',e=>{V.hurdle=+e.target.value;draw()});
+  draw();
+};
+
+/* 6 · Metal margin */
+TOOLS.mmbar=function(el){
+  const BASE={asp:715.90,scrap:350.34},V=Object.assign({},BASE,toolS('bmm'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Metal margin: selling price minus scrap</h4><p class="muted" style="margin:0">It starts with the class example: $715.90 average selling price and $350.34 scrap. Change either one, or pull a lever.</p>'
+   +'<div class="tgrid">'+numIn('bmm-asp','Average selling price ($ a ton)',0.01,'From the OA or the Profit Cube')+numIn('bmm-scrap','Scrap cost ($ a ton)',0.01,'From the OA or the trial balance')+'</div>'
+   +'<div class="tlevers"><button type="button" class="btn sm" data-lv="s+">Scrap up $10</button><button type="button" class="btn sm" data-lv="a+">Price up $10</button><button type="button" class="btn ghost sm" data-lv="reset">Reset</button></div><div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  function draw(src){['asp','scrap'].forEach(k=>{if(src!==k)q('#bmm-'+k).value=V[k]});
+    const mm=V.asp-V.scrap;q('.tout').innerHTML=tk('Metal margin',usd2(mm)+' a ton',mm<0)+tk('Scrap share of the price',V.asp>0?pct1(V.scrap/V.asp):'—');
+    q('.tmsg').textContent='Power, alloys, rolls, payroll and maintenance all come out of the metal margin. A $10 move in scrap or price moves it by the same $10 on every ton.';
+    Object.assign(toolS('bmm'),V);save()}
+  ['asp','scrap'].forEach(k=>q('#bmm-'+k).addEventListener('input',e=>{V[k]=+e.target.value;draw(k)}));
+  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const k=b.dataset.lv;if(k==='reset')Object.assign(V,BASE);if(k==='s+')V.scrap=Math.round((V.scrap+10)*100)/100;if(k==='a+')V.asp=Math.round((V.asp+10)*100)/100;draw()});
+  draw();
+};
+
+/* 7 · Per ton vs per rolling hour (Profit Cube product classes) */
+TOOLS.hourbar=function(el){
+  const ROWS=[['Rebar',170,18158],['MBQ (merchant bar)',368,30619],['SBQ',172,13776],['  MBQ · equal angles',345,27035],['  MBQ · flats',356,30884],['  MBQ · channels',407,33916],['  MBQ · unequal angles',435,35903],['  MBQ · rounds',413,31913]];
+  const V=Object.assign({h:10},toolS('bhour'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Per ton or per rolling hour?</h4><p class="muted" style="margin:0">The Profit Cube’s product classes for a full year. Tons an hour is implied: MOV per hour ÷ MOV per ton. Pick how many open rolling hours you have and compare.</p>'
+   +'<div class="tgrid">'+slider('bhour-h','Open rolling hours',1,24,1,'Hours on the mill you can sell')+'</div><div class="tbwrap"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  function draw(){q('#bhour-h').value=V.h;q('#bhour-h-o').textContent=V.h+(V.h===1?' hour':' hours');
+    const best=ROWS.slice(0,3).slice().sort((a,b)=>b[2]-a[2])[0],bestT=ROWS.slice(0,3).slice().sort((a,b)=>b[1]-a[1])[0];
+    q('.tbwrap').innerHTML='<table class="t"><tr><th>Product</th><th class="num">MOV a ton</th><th class="num">MOV a rolling hour</th><th class="num">Tons an hour (implied)</th><th class="num">MOV in '+V.h+' h</th></tr>'
+      +ROWS.map(([n,t,hr])=>'<tr><td>'+n.trim()+'</td><td class="num">'+usd0(t)+'</td><td class="num">'+usd0(hr)+'</td><td class="num">'+(hr/t).toFixed(1)+'</td><td class="num"><b>'+usd0(hr*V.h)+'</b></td></tr>').join('')+'</table>';
+    q('.tmsg').textContent='Per ton, '+bestT[0]+' leads ('+usd0(bestT[1])+'). Per hour, '+best[0]+' leads ('+usd0(best[2])+'). SBQ earns $2 a ton more than rebar but $4,382 less every rolling hour: when the mill is full, the hour is what we sell.';
+    Object.assign(toolS('bhour'),V);save()}
+  q('#bhour-h').addEventListener('input',e=>{V.h=+e.target.value;draw()});
+  draw();
+};
+
+/* 8 · ROA = DC ÷ assets (example numbers) */
+TOOLS.roabar=function(el){
+  const BASE={dc:50,assets:250},V=Object.assign({},BASE,toolS('broa'));
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Division ROA = DC ÷ assets</h4><p class="muted" style="margin:0">Example numbers, not NSTX’s: $50 million of DC a year on $250 million of assets. Pull a lever to see which way ROA moves.</p>'
+   +'<div class="tgrid">'+numIn('broa-dc','DC a year ($ millions)',1,'Division contribution')+numIn('broa-assets','Assets ($ millions)',1,'What the division carries')+'</div>'
+   +'<div class="tlevers"><button type="button" class="btn sm" data-lv="earn">Earn more: +$2M DC</button><button type="button" class="btn sm" data-lv="carry">Carry less: −$10M inventory</button><button type="button" class="btn sm" data-lv="cea">New CEA: +$5M assets, +$0.6M DC a year</button><button type="button" class="btn ghost sm" data-lv="reset">Reset</button></div><div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);let msg='';
+  function draw(src){['dc','assets'].forEach(k=>{if(src!==k)q('#broa-'+k).value=V[k]});
+    const r=V.assets>0?V.dc/V.assets:null;q('.tout').innerHTML=tk('ROA',r==null?'—':pct1(r),r!=null&&r<0)+tk('DC',usd0(V.dc*1e6))+tk('Assets',usd0(V.assets*1e6));
+    q('.tmsg').textContent=msg||'Assets up, ROA down; assets down (depreciating, or carrying less), ROA up. A new project helps ROA only if its DC grows faster than the assets it adds.';msg='';
+    Object.assign(toolS('broa'),V);save()}
+  ['dc','assets'].forEach(k=>q('#broa-'+k).addEventListener('input',e=>{V[k]=+e.target.value;draw(k)}));
+  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{const k=b.dataset.lv,before=V.assets>0?V.dc/V.assets:0;
+    if(k==='reset')Object.assign(V,BASE);if(k==='earn')V.dc+=2;if(k==='carry')V.assets=Math.max(1,V.assets-10);if(k==='cea'){V.assets+=5;V.dc=Math.round((V.dc+0.6)*10)/10}
+    const after=V.assets>0?V.dc/V.assets:0;if(k!=='reset')msg='ROA moved from '+pct1(before)+' to '+pct1(after)+'.'+(k==='cea'?' This one returns 12% on its own ($0.6M on $5M), so it pulls ROA toward 12%.':'');draw()});
+  draw();
+};
+/* 9 · Should we buy it? Payback and NSTX's 12% hurdle (examples are made up) */
+TOOLS.paybar=function(el){
+  const PRE=[['up','$30,000 upgrade that saves $5,000 a month',{cost:30000,save:5000,life:5,safe:false}],
+             ['rb','$8,000 rebuild that saves $400 a month',{cost:8000,save:400,life:5,safe:false}],
+             ['big','$120,000 project that saves $2,500 a month',{cost:120000,save:2500,life:10,safe:false}],
+             ['sg','$6,000 safety guard, no savings',{cost:6000,save:0,life:10,safe:true}]];
+  const V=Object.assign({},PRE[0][2],toolS('bpb')),H=0.12;
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Should we buy it?</h4><p class="muted" style="margin:0">Enter what a purchase costs and what it would save a month, or pick a made-up example. See its payback, and its IRR against NSTX’s 12% hurdle.</p>'
+   +'<div class="tlevers" role="group" aria-label="Examples">'+PRE.map(p=>'<button type="button" class="btn ghost sm" data-pb="'+p[0]+'">'+p[1]+'</button>').join('')+'</div>'
+   +'<div class="tgrid">'+numIn('bpb-cost','What it costs ($)',100,'Price, freight and installation')+numIn('bpb-save','What it saves a month ($)',50,'Lower costs, less energy, fewer delays')+'</div>'
+   +'<div class="tgrid">'+slider('bpb-life','How long it will last',1,20,1,'Its useful life (production equipment: 12 years)')
+   +'<div class="tchk"><label for="bpb-safe"><input type="checkbox" id="bpb-safe">It makes us safer</label><div class="muted">NSTX: safety projects don’t require an IRR</div></div></div>'
+   +'<div class="tout"></div><div class="tmsg" aria-live="polite"></div>';
+  const q=s=>el.querySelector(s);
+  const npv=(r,yr)=>{let v=-V.cost;for(let t=1;t<=V.life;t++)v+=yr/Math.pow(1+r,t);return v};
+  const irr=yr=>{if(!(V.cost>0)||yr*V.life<=V.cost)return null;let lo=-0.99,hi=20;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(npv(m,yr)>0)lo=m;else hi=m}return (lo+hi)/2};
+  function draw(src){
+    if(src!=='cost')q('#bpb-cost').value=V.cost;if(src!=='save')q('#bpb-save').value=V.save;
+    q('#bpb-life').value=V.life;q('#bpb-life-o').textContent=V.life+(V.life===1?' year':' years');q('#bpb-safe').checked=!!V.safe;
+    el.querySelectorAll('[data-pb]').forEach(b=>{const p=PRE.find(x=>x[0]===b.dataset.pb);b.setAttribute('aria-pressed',String(!!p&&V.cost===p[2].cost&&V.save===p[2].save&&V.life===p[2].life&&!!V.safe===p[2].safe))});
+    const yr=V.save*12,pay=V.save>0?V.cost/V.save:Infinity,gain=yr*V.life-V.cost,r=irr(yr);
+    const payTxt=!(V.cost>0)?'—':!isFinite(pay)?'Never':pay<1?'Under a month':pay<24?(Math.round(pay*10)/10).toLocaleString('en-US')+' months':(Math.round(pay/12*10)/10).toLocaleString('en-US')+' years';
+    q('.tout').innerHTML=tk('Simple payback',payTxt)+tk('IRR over its life',r==null?'None':r>=19.99?'Over 1,000%':pct1(r),r==null||r<H)+tk('Net gain over its life',usd0(gain),gain<0);
+    const cap=V.cost>50000?' At over $50,000 with a life over a year, it’s capital: it needs a CEA.':'';let msg;
+    if(!(V.cost>0))msg='Enter what the purchase costs.';
+    else if(V.safe)msg=(V.save>0?'It makes us safer, and it pays back in '+payTxt.toLowerCase()+'. ':'It makes us safer. ')+'Safety projects don’t require an IRR at NSTX, so the case rests on safety. Still get three quotes when you can.'+cap;
+    else if(!(V.save>0))msg='With no savings, it never pays back. It needs another reason: safety, or because we have to have it to make steel.';
+    else if(r==null)msg='It won’t pay back before it wears out: '+payTxt.toLowerCase()+' to pay back, against a '+V.life+'-year life. Don’t buy it for the savings.';
+    else if(r>=H)msg='It pays back in '+payTxt.toLowerCase()+' and earns an IRR of '+(r>=19.99?'over 1,000%':pct1(r))+' over its '+V.life+'-year life, so it clears NSTX’s 12% hurdle. A measurable payback like this only helps approval.'+cap;
+    else msg='It pays back in '+payTxt.toLowerCase()+', but its IRR over a '+V.life+'-year life is '+pct1(r)+', under NSTX’s 12% hurdle. Look for a cheaper option or a bigger saving.'+cap;
+    q('.tmsg').textContent=msg;
+    Object.assign(toolS('bpb'),V);save();
+  }
+  ['cost','save'].forEach(k=>q('#bpb-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);V[k]=isFinite(v)&&v>=0?v:0;draw(k)}));
+  q('#bpb-life').addEventListener('input',e=>{V.life=+e.target.value;draw()});
+  q('#bpb-safe').addEventListener('change',e=>{V.safe=e.target.checked;draw()});
+  el.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>{const p=PRE.find(x=>x[0]===b.dataset.pb);if(p)Object.assign(V,p[2]);draw()});
+  draw();
+};
+/* 10 · Operating, investing or financing? (bar mill events; Nucor-wide 2025 figures from its results release) */
+TOOLS.cfsortbar=function(el){
+  const ITEMS=[
+    ['cust','A customer pays an invoice for rebar we shipped last month.','op','Operating. Collecting from customers is the biggest cash inflow from running the business. The revenue already counted last month, when the rebar shipped.'],
+    ['scrap','We pay DJJ for scrap delivered to the yard.','op','Operating. Paying for materials is part of running the business. DJJ and sister divisions are paid right away.'],
+    ['wages','We pay wages and the production bonus.','op','Operating. Paying teammates is part of running the business.'],
+    ['drives','We pay for new mill drives for TX 2, which will run for 12 years.','inv','Investing. Buying a long-term asset is capital spending: $3.4 billion at Nucor in 2025.'],
+    ['loader','We sell an old loader to an equipment dealer.','inv','Investing. Selling a long-term asset brings cash in through investing. Nucor got $45 million from selling plant and equipment in 2025.'],
+    ['div','Nucor pays its quarterly dividend to shareholders.','fin','Financing. It’s cash paid to owners: $512 million of dividends in 2025.'],
+    ['bond','Nucor sells bonds to investors to raise cash.','fin','Financing. Borrowing brings cash in from lenders: Nucor issued $1.2 billion of long-term debt in 2025.'],
+    ['buy','Nucor buys back some of its own shares.','fin','Financing. It’s cash paid to owners: $700 million of buybacks in 2025.'],
+    ['depr','A month’s depreciation on TX 2’s mill drives is recorded: $4,606 in a 4-week month.','none','No cash moves. Depreciation is an expense, but no cash goes out: the cash left when the drives were bought. That’s why the indirect method adds it back.'],
+    ['ship','A truckload of rebar ships to a customer on 0.5%/10 net 30 terms.','none','No cash moves yet. The revenue counts at shipment confirmation, but the cash comes when the customer pays. Until then it’s a receivable, which is why growing receivables reduce operating cash flow.']];
+  const NAME={op:'Operating',inv:'Investing',fin:'Financing',none:'No cash moves'},KEYS=['op','inv','fin','none'],A=toolS('bcfs');
+  el.innerHTML='<div class="eyebrow">Try it</div><h4>Operating, investing or financing?</h4><p class="muted" style="margin:0">Every movement of cash lands in one of the three sections of the statement of cash flows, and some events move no cash at all. Where does each one go?</p><div class="srt"></div><div class="capactions"><span class="tscore" aria-live="polite"></span><button type="button" class="btn ghost sm" data-sreset>Start over</button></div>';
+  const box=el.querySelector('.srt');
+  box.innerHTML=ITEMS.map(it=>'<div class="row" data-id="'+it[0]+'"><b>'+esc(it[1])+'</b><div class="opts" role="group" aria-label="'+esc(it[1])+'">'+KEYS.map(k=>'<button type="button" data-k="'+k+'">'+NAME[k]+'</button>').join('')+'</div><div class="why"></div></div>').join('');
+  function paint(){
+    let ok=0,n=0;
+    ITEMS.forEach(it=>{const row=box.querySelector('[data-id="'+it[0]+'"]'),ch=A[it[0]],good=ch===it[2];
+      row.querySelectorAll('button').forEach(b=>{b.className='';b.disabled=!!ch;if(ch){if(b.dataset.k===it[2])b.className='ok';else if(b.dataset.k===ch)b.className='bad'}});
+      row.querySelector('.why').innerHTML=ch?'<span class="verd '+(good?'ok':'bad')+'">'+(good?'✓ Right.':'✗ Not quite.')+'</span> '+esc(it[3]):'';
+      if(ch){n++;if(good)ok++}});
+    el.querySelector('.tscore').textContent=n?ok+' of '+n+' right'+(n<ITEMS.length?' · '+(ITEMS.length-n)+' to go':' · all done'):ITEMS.length+' events to sort';
+  }
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const id=b.closest('.row').dataset.id;A[id]=b.dataset.k;save();paint()});
+  el.querySelector('[data-sreset]').onclick=()=>{Object.keys(A).forEach(k=>delete A[k]);save();paint()};
+  paint();
+};
+})();
+
+/* BA101 comes in two editions. Show which one you're studying, with a switch to the same page in the other. */
+const EDS={'101':{lab:'Sheet Mill',sub:'Decatur'},'bar':{lab:'Bar Mill',sub:'Nucor Steel–Texas'}};
+function edBar(r){
+  if(!EDS[CUR]||!COURSES['101']||!COURSES['bar'])return;
+  const other=CUR==='101'?'bar':'101';let tr=r||'home';
+  const m=tr.match(/^chapter-(\d)(?:\/(\d+\.\d+))?$/);
+  if(m){const och=((COURSES[other].data||{}).ch||{})[m[1]];if(!och)tr='home';else if(m[2]&&!och.sections.some(x=>x.id===m[2]))tr='chapter-'+m[1]}
+  if(tr==='capstone'&&!(COURSES[other].data||{}).capstone)tr='home';
+  const b=id=>{const e=EDS[id];return id===CUR?'<span class="edbtn on" aria-current="true">'+e.lab+' <small>'+e.sub+'</small></span>':'<a class="edbtn" href="#'+id+'/'+tr+'">'+e.lab+' <small>'+e.sub+'</small></a>'};
+  $('#main').insertAdjacentHTML('afterbegin','<div class="edbar" role="navigation" aria-label="BA101 edition"><span class="edlbl">You’re studying BA101:</span>'+b('101')+b('bar')+'</div>');
+}
 function mountTools(root){(root||document).querySelectorAll('[data-tool]').forEach(el=>{const f=TOOLS[el.dataset.tool];if(f&&!el.dataset.ready){el.dataset.ready='1';try{f(el)}catch(e){el.innerHTML='<div class="muted">This tool could not load.</div>';console.error(e)}}})}
 /* start */
 go();

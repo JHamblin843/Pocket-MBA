@@ -4,8 +4,8 @@
 (function(){
   const ch201=(window.MBA201&&window.MBA201.ch)||{};
   window.ACADEMY_COURSES={
-    '101':{id:'101',code:'BA101',name:'Business Acumen',icon:'📘',store:'nucor-ba101-v1',data:window.MBA101||{},
-      tag:'Entry level · for supervisors and managers',
+    '101':{id:'101',code:'BA101',name:'Business Acumen · Sheet Mill',short:'Sheet Mill',icon:'📘',store:'nucor-ba101-v1',data:window.MBA101||{},
+      tag:'Sheet Mill edition · Nucor Steel Decatur · for supervisors and managers',
       blurb:'How a Nucor division makes money: profit math, the value of time, the monthly OA, spending wisely, order to cash, the financial statements and returns.',
       text:{start:'Start here',beyond:'goes beyond our training',
         howto:[['1 · Set the stage','Read the takeaways at the top of each lesson so you know what to look for.'],
@@ -38,5 +38,11 @@
                ['4 · Watch and connect','Click the red ▶ video cards when a concept needs another angle, read the green Nucor box, and follow the links to the matching BA101 and BA201 lessons.']],
         reviewHint:'Answer each day’s scenario and quiz as you read. Anything you miss lands here with the right answer and the lesson to re-read.',
         finSrc:'Questions come from the days’ scenarios and quizzes, mixed across all eight areas.'}}
-  };
+    };
+  // the Bar Mill edition of BA101, once its content is built into ba101bar/data/
+  if(window.MBABAR&&window.MBABAR.ch)window.ACADEMY_COURSES.bar={id:'bar',code:'BA101',name:'Business Acumen · Bar Mill',short:'Bar Mill',icon:'📗',store:'nucor-ba101-bar-v1',data:window.MBABAR,
+    tag:'Bar Mill edition · Nucor Steel–Texas · for supervisors and managers',
+    blurb:'How a Nucor bar mill makes money: metal margin and the profit line, the value of a rolling hour, the OA and Bluebooks, buying scrap, selling and freight, the statements and the 12% hurdle.',
+    text:window.ACADEMY_COURSES['101'].text};
+  window.ACADEMY_ORDER=['101','bar','201','tag'];
 })();

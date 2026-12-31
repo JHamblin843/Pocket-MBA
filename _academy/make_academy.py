@@ -69,6 +69,11 @@ TAGD = os.path.join(ROOT, 'batag', 'data')
 tag_ch = sorted((f for f in os.listdir(TAGD) if re.fullmatch(r'ch\d+\.js', f)), key=lambda f: int(f[2:-3]))
 tag_files = [f for f in ['course.js', 'glossary.js'] + tag_ch + ['videos.js'] if os.path.exists(os.path.join(TAGD, f))]
 assert tag_ch and 'course.js' in tag_files, 'BA-TAG data missing: run batag/_build/build.py first'
+BARD = os.path.join(ROOT, 'ba101bar', 'data')
+bar_files = []
+if os.path.isdir(BARD):
+    bar_ch = sorted((f for f in os.listdir(BARD) if re.fullmatch(r'ch\d+\.js', f)), key=lambda f: int(f[2:-3]))
+    bar_files = [f for f in ['course.js', 'glossary.js'] + bar_ch + ['videos.js', 'capstone.js'] if os.path.exists(os.path.join(BARD, f))]
 block = ('<!-- BA201 Pocket MBA content (data/) -->\n'
          '<script src="data/glossary.js"></script>\n'
          + ''.join(f'<script src="data/ch{n}.js"></script>' for n in range(1, 8)) + '\n'
@@ -77,7 +82,10 @@ block = ('<!-- BA201 Pocket MBA content (data/) -->\n'
          '<!-- BA101 Business Acumen content (ba101/data/) -->\n'
          + ''.join(f'<script src="ba101/data/{f}"></script>' for f in ba101_files) + '\n'
          '<script>window.MBA101=window.MBA;window.MBA={};</script>\n'
-         '<!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->\n'
+         + (('<!-- BA101 Bar Mill edition, Nucor Steel–Texas (ba101bar/data/) -->\n'
+             + ''.join(f'<script src="ba101bar/data/{f}"></script>' for f in bar_files) + '\n'
+             '<script>window.MBABAR=window.MBA;window.MBA={};</script>\n') if bar_files else '')
+         + '<!-- BA-TAG, The Aldridge Group 30-day program (batag/data/) -->\n'
          + ''.join(f'<script src="batag/data/{f}"></script>' for f in tag_files) + '\n'
          '<script>window.MBATAG=window.MBA;window.MBA={};</script>\n'
          '<!-- IQ Brain Puzzles (iq/puzzles.js): original puzzles, generated from fixed seeds -->\n'
@@ -93,7 +101,7 @@ rep("const M=window.MBA||{};const CH=M.ch||{};const GL=M.glossary||[];const VIDS
     "const COURSE=M.course||{chapters:[]};const CMETA={};COURSE.chapters.forEach(c=>{CMETA[c.n]=c});\n"
     "const CHN=COURSE.chapters.map(c=>c.n).filter(n=>CH[n]);\n",
     "/* ---------- courses: one page holds both; the engine switches between their content and saved progress ---------- */\n"
-    "const COURSES=window.ACADEMY_COURSES||{},CIDS=Object.keys(COURSES);\n"
+    "const COURSES=window.ACADEMY_COURSES||{},CIDS=(window.ACADEMY_ORDER||Object.keys(COURSES)).filter(id=>COURSES[id]);\n"
     "let CUR=null,CFG=null,M,CH,GL,VIDS,COURSE,CMETA,CHN,LASTN,S,KEY,idxCache,POP,QB,QI,flashPool,flashI=0,sidx=null;\n")
 rep("const LASTN=Math.max(...COURSE.chapters.map(c=>c.n));\n", "")
 rep("let S={theme:null,done:{},ans:{},last:null,allOcc:false,hl:true,deep:false};\n"
@@ -170,7 +178,7 @@ side_new = nav + (
     "  CIDS.forEach(id=>{\n"
     "    const cfg=COURSES[id],open=!!A.open[id],here=CUR===id&&route!=='academy';\n"
     "    const r=withCourse(id,()=>({p:coursePct(),nav:open?courseNav(here):''}));\n"
-    "    const head='<span class=\"code\">'+esc(cfg.code)+'</span><span class=\"nm\">'+esc(cfg.name)+'</span><span class=\"pg\">'+r.p+'%</span><span class=\"chev\" aria-hidden=\"true\">▾</span>';\n"
+    "    const head='<span class=\"code\">'+esc(cfg.code)+'</span><span class=\"nm\">'+esc(cfg.short||cfg.name)+'</span><span class=\"pg\">'+r.p+'%</span><span class=\"chev\" aria-hidden=\"true\">▾</span>';\n"
     "    // the course you're in: its heading minimizes or shows its list. Any other course: its heading takes you there\n"
     "    h+='<div class=\"crs'+(here?' here':'')+'\">'+(here\n"
     "      ?'<button type=\"button\" class=\"crs-h'+(open?'':' shut')+'\" data-crs=\"'+id+'\" aria-expanded=\"'+open+'\" aria-controls=\"crs-'+id+'\" title=\"'+(open?'Minimize ':'Show ')+esc(cfg.code)+'\">'+head+'</button>'\n"
@@ -215,6 +223,8 @@ rep("let route='home',glFilter='';\nfunction go(){\n  const h=(location.hash||'#
     "  if(p.c!==CUR){useCourse(p.c);curCh=null;CIDS.forEach(id=>{A.open[id]=id===p.c});saveA()}\n"
     "  document.title=CFG.code+' · '+CFG.name+' · Nucor Team Academy';\n"
     "  const h=p.r;\n")
+rep("  else{route='home';curCh=null;renderHome()}\n  renderSide();document.body.classList.remove('nav-open');",
+    "  else{route='home';curCh=null;renderHome()}\n  edBar(p.r);\n  renderSide();document.body.classList.remove('nav-open');")
 rep("else if(h==='capstone'&&CAP){route='capstone';curCh=null;renderCapstone()}",
     "else if(h==='capstone'&&CAPM()){route='capstone';curCh=null;CAPM().render()}")
 rep("if(location.hash!=='#final'&&history.replaceState)history.replaceState(null,'','#final');",
@@ -248,12 +258,27 @@ rep("'<a class=\"btn\" href=\"#chapter-'+CHN[0]+'\">Start here →</a>'",
 rep("<li>Questions come from the lessons’ quick checks, mixed across every chapter. Go deeper questions are included only while go deeper mode is on.</li>",
     "<li>'+esc(CFG.text.finSrc)+'</li>")
 
+# ------------------------------------------------------------------ BA101 Bar Mill edition: its try-it tools and the edition switch
+EDBAR_JS = (
+    "/* BA101 comes in two editions. Show which one you're studying, with a switch to the same page in the other. */\n"
+    "const EDS={'101':{lab:'Sheet Mill',sub:'Decatur'},'bar':{lab:'Bar Mill',sub:'Nucor Steel–Texas'}};\n"
+    "function edBar(r){\n"
+    "  if(!EDS[CUR]||!COURSES['101']||!COURSES['bar'])return;\n"
+    "  const other=CUR==='101'?'bar':'101';let tr=r||'home';\n"
+    "  const m=tr.match(/^chapter-(\\d)(?:\\/(\\d+\\.\\d+))?$/);\n"
+    "  if(m){const och=((COURSES[other].data||{}).ch||{})[m[1]];if(!och)tr='home';else if(m[2]&&!och.sections.some(x=>x.id===m[2]))tr='chapter-'+m[1]}\n"
+    "  if(tr==='capstone'&&!(COURSES[other].data||{}).capstone)tr='home';\n"
+    "  const b=id=>{const e=EDS[id];return id===CUR?'<span class=\"edbtn on\" aria-current=\"true\">'+e.lab+' <small>'+e.sub+'</small></span>':'<a class=\"edbtn\" href=\"#'+id+'/'+tr+'\">'+e.lab+' <small>'+e.sub+'</small></a>'};\n"
+    "  $('#main').insertAdjacentHTML('afterbegin','<div class=\"edbar\" role=\"navigation\" aria-label=\"BA101 edition\"><span class=\"edlbl\">You’re studying BA101:</span>'+b('101')+b('bar')+'</div>');\n"
+    "}\n")
+rep('function mountTools(root){', read('bartools.js') + '\n' + EDBAR_JS + 'function mountTools(root){')
+
 # ------------------------------------------------------------------ academy home
 rep("function renderHome(){",
     "/* ---------- academy home: both courses ---------- */\n"
     "function renderAcademy(){\n"
     "  let h='<div class=\"hero\"><div class=\"eyebrow\">Nucor team edition</div><h1>Nucor Team Academy</h1><p>Three study guides on one page. "
-    "Start with BA101 to learn how a Nucor division makes money, go wider with BA201, the Pocket MBA, or take BA-TAG one day at a time. "
+    "Start with BA101 to learn how a Nucor division makes money, in the Sheet Mill or the Bar Mill edition; go wider with BA201, the Pocket MBA; or take BA-TAG one day at a time. "
     "Each course has its own lessons, quick checks, review plan and final assessment.</p></div>';\n"
     "  h+='<div class=\"grid acgrid\">'+CIDS.map(id=>withCourse(id,()=>{\n"
     "    const q=qStats(),t=CHN.reduce((a,n)=>a+lessons(n).length,0),d=CHN.reduce((a,n)=>a+chProgress(n).d,0),pc=t?Math.round(100*d/t):0,last=S.last&&CH[S.last.n]?S.last:null;\n"
@@ -267,7 +292,7 @@ rep("function renderHome(){",
     "['3 · Progress is kept per course','Each course remembers your lessons and answers in this browser. Nothing is sent anywhere.'],"
     "['4 · Share a lesson','Use 🔗 Copy link at the top of any lesson. The link opens that lesson in the right course.']]"
     ".map(x=>'<div class=\"card\"><h3>'+x[0]+'</h3><div class=\"muted\">'+x[1]+'</div></div>').join('')+'</div>';\n"
-    "  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';\n"
+    "  h+='<footer>BA101 is built from Nucor’s internal Business Acumen training: the Sheet Mill edition from Nucor Steel Decatur’s classes, the Bar Mill edition from Nucor Steel–Texas’s. BA201 is built from the Pocket MBA. BA-TAG is built from The Aldridge Group’s Business Acumen 30-Day Program. Your progress is saved in this browser only.</footer>';\n"
     "  $('#main').innerHTML=h;\n"
     "}\n"
     "function renderHome(){")
@@ -321,10 +346,14 @@ src = src[:i] + ("/* ---------- capstones: each course has its own case and engi
     "const CAP=(COURSES['201']&&COURSES['201'].data.capstone)||null;if(!CAP)return null;\n" + cap201 +
     "return {render:renderCapstone,card:capCard,nav:(COURSES['201'].text&&COURSES['201'].text.capNav)||'Capstone'};\n"
     "})();\n"
+    "CAPMODS['bar']=(function(){\n"
+    "const CAP=(COURSES['bar']&&COURSES['bar'].data.capstone)||null;if(!CAP)return null;\n" + read('capbar.js') +
+    "return {render:renderCapstone,card:capCard,nav:CAP.navTitle||'Capstone'};\n"
+    "})();\n"
     "const CAPM=()=>CAPMODS[CUR]||null;\n" + read('iq.js') + "let iqRoute='home';\n") + src[j:]
 
 # ------------------------------------------------------------------ sanity: nothing outside the capstone wrappers still uses the old globals
-outside = re.sub(r"CAPMODS\['\d{3}'\]=\(function\(\)\{.*?\n\}\)\(\);\n", '', src, flags=re.S)
+outside = re.sub(r"CAPMODS\['[a-z0-9]{3}'\]=\(function\(\)\{.*?\n\}\)\(\);\n", '', src, flags=re.S)
 for bad in (r'\bCAP\b', r'\bcapCard\(', r'\brenderCapstone\(', r'window\.MBA\b(?!\d)', r'COURSE\.next'):
     hits = [mm.start() for mm in re.finditer(bad, outside)]
     hits = [h for h in hits if 'window.MBA={}' not in outside[max(0, h - 30):h + 30]]  # the lines that hand each course its data
